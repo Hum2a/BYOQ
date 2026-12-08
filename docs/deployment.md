@@ -109,7 +109,7 @@ A git-check bypass (`SKIP_GIT_CHECK=true` or `--skip-git-check` on `release.ts`)
 
 `npm run test:release` runs `release.ts` and `release.sh` against fake git, npm, npx, curl and gh, on Windows as well as Linux. It refuses to run a release command unless those fakes answer, and sets an invalid `CLOUDFLARE_API_TOKEN` so a real Wrangler could not use a saved login. The `release.sh` tests use a throwaway repository with a local bare remote.
 
-The Vite environment directory stays `apps/web/dist/26_humza_website_local` because that name comes from the top-level Worker. The script opens `apps/web/dist/26_humza_website_local/wrangler.json` and refuses to continue unless `"name"` is `byoq-staging` and `"targetEnvironment"` is `staging`. A build that still has `"name": "byoq-local"` is the local build. Do not deploy it as staging.
+The Vite environment directory stays `apps/web/dist/byoq_local` because that name comes from the top-level Worker. The script opens `apps/web/dist/byoq_local/wrangler.json` and refuses to continue unless `"name"` is `byoq-staging` and `"targetEnvironment"` is `staging`. A build that still has `"name": "byoq-local"` is the local build. Do not deploy it as staging.
 
 Wrangler warns that the secret names are missing from `env.staging.vars`. That warning is expected. Those names are `secrets.required`, not vars. The build also warns that the secrets are not in the local environment. That does not mean they were created.
 

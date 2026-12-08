@@ -13,7 +13,7 @@ export function RouteError() {
   const stale = isStaleBuildError(error);
 
   useEffect(() => {
-    document.title = stale ? "Updating · 26" : "Something went wrong · 26";
+    document.title = stale ? "Updating · BYOQ" : "Something went wrong · BYOQ";
     if (stale) reloadForNewBuild();
   }, [stale]);
 

@@ -47,23 +47,23 @@ Files live in `apps/web/public/assets/`. The asset pack's files keep their pack 
 
 Phone gags take their sound from `TrollSoundContext` (`apps/web/src/troll/troll-sound.ts`), one Web Audio output that any tap unlocks. `useTrollClip` plays one clip and stops it when the gag ends. `useTrollLayer` lets short repeated sounds overlap within a voice cap and minimum gap, and tries a fallback file only when the first fails to load. A stage cue plays its `audioAsset` once on the stage screen when the cue starts, under the stage's Start show and mute controls. Guests never hear stage sounds; only the target's phone plays a phone gag. A missing or blocked file is silent and never stops the gag.
 
-| Troll              | Where | Sound and image                                                         |
-| ------------------ | ----- | ----------------------------------------------------------------------- |
-| Benjamin Netanyahu | Phone | `netanyahu.webp` face, `netanyahu.mp3` music while he floods            |
-| Cracked screen     | Phone | `glass-crack.mp3` as it cracks                                          |
-| Call from Mum      | Phone | `03` photo; `01` ringtone until answered or declined; `02` voice once   |
-| Bubble wrap        | Phone | `04` pop on every press, up to 4 overlapping                            |
-| Notification storm | Phone | `05b` ding per notification (`05` if 05b fails), 2 at once, 0.3 s gap   |
-| Confetti cannon    | Phone | `06` party horn as it fires                                             |
-| Fake crash         | Phone | `07` error blip as it appears                                           |
-| AirDrop spam       | Phone | `08` generic chime per request, 2 at once, 0.5 s gap                    |
-| 1% battery         | Phone | `09` chirp as the warning appears                                       |
-| Fake last place    | Phone | `10` sad trombone as the LAST row lands                                 |
-| Fake exit          | Phone | `11` door slam as "You have left the party" appears                     |
-| Theme song         | Stage | `theme-song.mp3` at each of the target's score reveals                  |
-| Sponsor break      | Stage | `12` jingle as the sponsor cue starts                                   |
-| Speech!            | Stage | `13` drumroll with the 8 s floor, then a queued applause cue with `13b` |
-| Zoom and enhance   | Stage | `14` beep as the zoom cue starts                                        |
+| Troll              | Where | Sound and image                                                             |
+| ------------------ | ----- | --------------------------------------------------------------------------- |
+| Uninvited guest    | Phone | `netanyahu.webp` stand-in silhouette, `netanyahu.mp3` sting while it floods |
+| Cracked screen     | Phone | `glass-crack.mp3` as it cracks                                              |
+| Call from Mum      | Phone | `03` photo; `01` ringtone until answered or declined; `02` voice once       |
+| Bubble wrap        | Phone | `04` pop on every press, up to 4 overlapping                                |
+| Notification storm | Phone | `05b` ding per notification (`05` if 05b fails), 2 at once, 0.3 s gap       |
+| Confetti cannon    | Phone | `06` party horn as it fires                                                 |
+| Fake crash         | Phone | `07` error blip as it appears                                               |
+| AirDrop spam       | Phone | `08` generic chime per request, 2 at once, 0.5 s gap                        |
+| 1% battery         | Phone | `09` chirp as the warning appears                                           |
+| Fake last place    | Phone | `10` sad trombone as the LAST row lands                                     |
+| Fake exit          | Phone | `11` door slam as "You have left the party" appears                         |
+| Theme song         | Stage | `theme-song.mp3` at each of the target's score reveals                      |
+| Sponsor break      | Stage | `12` jingle as the sponsor cue starts                                       |
+| Speech!            | Stage | `13` drumroll with the 8 s floor, then a queued applause cue with `13b`     |
+| Zoom and enhance   | Stage | `14` beep as the zoom cue starts                                            |
 
 Every other troll is drawn in CSS, SVG or text and has no file. Invasion uses the troller's own driver face and the voice clip uses the guest's recording.
 
@@ -91,27 +91,27 @@ Captioned photos use the same cue card. An accepted photo can show there with th
 
 Drawn by `apps/web/src/troll` (`screen-trolls.tsx`, `classic-trolls.tsx`, `chrome-trolls.tsx`). The target's own view carries `fromPlayerId` so a gag can use the troller's name or driver face; the stage already announces who sent it.
 
-| Effect             | What the target sees                                      |
-| ------------------ | --------------------------------------------------------- |
-| Benjamin Netanyahu | His face covering the screen for 4 seconds, with music    |
-| Australia mode     | The whole page upside down                                |
-| Mirror world       | The page mirrored                                         |
-| Jelly phone        | The page wobbling                                         |
-| Comic Sans         | Every font in Comic Sans                                  |
-| Lights out         | Dark except a torch under the finger                      |
-| Bubble wrap        | Pop all 24 bubbles to escape                              |
-| Fake crash         | A blue crash screen                                       |
-| Forced update      | A fake system update                                      |
-| Prove you're human | A captcha box that runs away four times                   |
-| Notification storm | Fake notifications piling up                              |
-| Confetti cannon    | Confetti and HAPPY BIRTHDAY                               |
-| DVD logo           | A bouncing logo; tap it to escape                         |
-| Screen recording   | A recording pill and red edge                             |
-| 1% battery         | A dimmed screen and a low battery alert                   |
-| AirDrop spam       | AirDrop requests from the troller that keep coming back   |
-| Overheating        | "Your phone needs to cool down" with a rising temperature |
-| Fake audience      | "People are watching you answer", climbing                |
-| Always typing      | "{troller} is typing" that never sends                    |
+| Effect             | What the target sees                                                |
+| ------------------ | ------------------------------------------------------------------- |
+| Uninvited guest    | A stand-in silhouette covering the screen for 4 seconds, with music |
+| Australia mode     | The whole page upside down                                          |
+| Mirror world       | The page mirrored                                                   |
+| Jelly phone        | The page wobbling                                                   |
+| Comic Sans         | Every font in Comic Sans                                            |
+| Lights out         | Dark except a torch under the finger                                |
+| Bubble wrap        | Pop all 24 bubbles to escape                                        |
+| Fake crash         | A blue crash screen                                                 |
+| Forced update      | A fake system update                                                |
+| Prove you're human | A captcha box that runs away four times                             |
+| Notification storm | Fake notifications piling up                                        |
+| Confetti cannon    | Confetti and HAPPY BIRTHDAY                                         |
+| DVD logo           | A bouncing logo; tap it to escape                                   |
+| Screen recording   | A recording pill and red edge                                       |
+| 1% battery         | A dimmed screen and a low battery alert                             |
+| AirDrop spam       | AirDrop requests from the troller that keep coming back             |
+| Overheating        | "Your phone needs to cool down" with a rising temperature           |
+| Fake audience      | "People are watching you answer", climbing                          |
+| Always typing      | "{troller} is typing" that never sends                              |
 
 ## Input sabotage
 

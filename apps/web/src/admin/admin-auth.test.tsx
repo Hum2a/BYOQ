@@ -206,7 +206,7 @@ describe("admin entry", () => {
     mount("/admin/confirm?token=test-token");
     fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     expect(await screen.findByText("Rooms destination")).toBeTruthy();
-    expect(localStorage.getItem("26-admin-return")).toBeNull();
+    expect(localStorage.getItem("byoq-admin-return")).toBeNull();
   });
 
   it.each([
@@ -233,13 +233,13 @@ describe("admin entry", () => {
     );
   });
   it("allows a question deep link after signing in", () => {
-    const path = "/admin/content/example-draft/favourite-pokemon";
+    const path = "/admin/content/example-draft/trivia-capital";
     expect(safeAdminReturnTo(path)).toBe(path);
     rememberAdminReturn(path);
-    expect(localStorage.getItem("26-admin-return")).toBe(path);
+    expect(localStorage.getItem("byoq-admin-return")).toBe(path);
   });
   it("allows a full-screen rehearsal after signing in on another device", () => {
-    const path = "/admin/phone-preview/example-draft/favourite-pokemon";
+    const path = "/admin/phone-preview/example-draft/trivia-capital";
     expect(safeAdminReturnTo(path)).toBe(path);
   });
 });

@@ -35,8 +35,8 @@ export function QuestionPage() {
   }, [question]);
   useEffect(() => {
     document.title = question
-      ? `${question.title} · Question packs · 26`
-      : "Question details · 26";
+      ? `${question.title} · Question packs · BYOQ`
+      : "Question details · BYOQ";
   }, [question]);
   return (
     <section className="admin-section admin-question-page admin-question-detail-page">

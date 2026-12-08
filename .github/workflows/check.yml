@@ -1,8 +1,12 @@
 name: Check
 
+# Automatic checks on main and on pull requests into main.
+# The e2e job is manual (workflow_dispatch) and stays skipped on push/PR.
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:

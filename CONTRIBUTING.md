@@ -30,6 +30,8 @@ Do not add Playwright or other end-to-end browser runners.
 
 ## Questions and packs
 
+Scaffold a pack with `npm run new-pack -- your-night`, then:
+
 1. Put questions in `apps/api/src/questions/packs/<pack>/`.
 2. Use a helper from `apps/api/src/questions/authoring.ts`.
 3. Register the export on `catalogue` in that pack's `manifest.ts`.

@@ -124,7 +124,7 @@ export function StagePresentation({
                 compact
               />
             ) : (
-              <p>{lobby ? "Join the party" : "26"}</p>
+              <p>{lobby ? "Join the party" : "BYOQ"}</p>
             )}
           </header>
           {!connected ? (

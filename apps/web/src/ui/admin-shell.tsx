@@ -81,7 +81,7 @@ export function AdminShell({
   useEffect(() => {
     // The question inspector owns its title, including loading and error states.
     if (location.pathname.startsWith("/admin/content/")) return;
-    document.title = `${feature?.label ?? "Admin"} · 26`;
+    document.title = `${feature?.label ?? "Admin"} · BYOQ`;
   }, [location.pathname, feature?.label]);
 
   return (

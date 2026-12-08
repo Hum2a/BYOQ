@@ -175,10 +175,10 @@ change there alters a game that has already started.
 
 Two rounds remain drafts (catalogue only):
 
-| Round         | Material needed                                     |
-| ------------- | --------------------------------------------------- |
-| Where are we? | Credited clue photo, place name and coordinates     |
-| Who said it?  | Speaker (`ed` or `humza`) for each of the 18 quotes |
+| Round         | Material needed                                                            |
+| ------------- | -------------------------------------------------------------------------- |
+| Where are we? | Credited clue photo, place name and coordinates                            |
+| Who said it?  | Speaker ids from the question’s own tiers (example pack uses Alex and Sam) |
 
 `tribunal-reddit` and `council-ferrier-sector` were retired on 16 November.
 Figurine and Cursed Search History are **in** the default order. Property price

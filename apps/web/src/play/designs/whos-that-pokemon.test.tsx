@@ -45,7 +45,7 @@ const handlers = () => ({
   onBallot: vi.fn(),
   onDuel: vi.fn(),
 });
-const reveal = { kind: "choice" as const, correctOptionId: "mudkip" };
+const reveal = { kind: "choice" as const, correctOptionId: "pine" };
 
 it("shows only the blacked-out picture and four names while answers are open", () => {
   for (const surface of ["phone", "stage"] as const) {
@@ -60,8 +60,8 @@ it("shows only the blacked-out picture and four names while answers are open", (
     expect(pictures).toEqual([
       "/assets/questions/whos-that-pokemon-preview/silhouette.png",
     ]);
-    expect(screen.getByAltText("A blacked-out Pokémon")).toBeTruthy();
-    for (const name of ["Turtwig", "Mudkip", "Tepig", "Piplup"]) {
+    expect(screen.getByAltText("A blacked-out silhouette")).toBeTruthy();
+    for (const name of ["Oak", "Pine", "Maple", "Willow"]) {
       expect(screen.getByText(name)).toBeTruthy();
     }
     expect(view.container.textContent).not.toContain("It’s");
@@ -71,20 +71,20 @@ it("shows only the blacked-out picture and four names while answers are open", (
 
 it("falls back to a question mark when the silhouette is not supplied yet", async () => {
   render(<StagePlay snapshot={snapshot()} />);
-  fireEvent.error(screen.getByAltText("A blacked-out Pokémon"));
-  expect(await screen.findByRole("img", { name: "A mystery Pokémon" })).toBeTruthy();
+  fireEvent.error(screen.getByAltText("A blacked-out silhouette"));
+  expect(await screen.findByRole("img", { name: "A mystery silhouette" })).toBeTruthy();
 });
 
 it("picks a name on the phone and sends it through the dock button", () => {
   const actions = handlers();
   const view = render(<GuestPlay snapshot={snapshot()} pending={false} {...actions} />);
-  fireEvent.click(screen.getByRole("button", { name: "Tepig" }));
-  expect(actions.onSelect).toHaveBeenCalledWith("tepig");
+  fireEvent.click(screen.getByRole("button", { name: "Maple" }));
+  expect(actions.onSelect).toHaveBeenCalledWith("maple");
   view.rerender(
-    <GuestPlay snapshot={snapshot()} selectedId="tepig" pending={false} {...actions} />,
+    <GuestPlay snapshot={snapshot()} selectedId="maple" pending={false} {...actions} />,
   );
   expect(
-    screen.getByRole("button", { name: "Tepig" }).getAttribute("aria-pressed"),
+    screen.getByRole("button", { name: "Maple" }).getAttribute("aria-pressed"),
   ).toBe("true");
   fireEvent.click(screen.getByRole("button", { name: "I choose you!" }));
   expect(actions.onSubmit).toHaveBeenCalled();
@@ -92,10 +92,7 @@ it("picks a name on the phone and sends it through the dock button", () => {
 
 it("keeps the names closed during the prompt", () => {
   render(<GuestPlay snapshot={snapshot("prompt")} pending={false} {...handlers()} />);
-  expect(screen.getByRole("button", { name: "Mudkip" })).toHaveProperty(
-    "disabled",
-    true,
-  );
+  expect(screen.getByRole("button", { name: "Pine" })).toHaveProperty("disabled", true);
 });
 
 it("reveals the answer in colour with its name on both screens", () => {
@@ -106,13 +103,13 @@ it("reveals the answer in colour with its name on both screens", () => {
       {...handlers()}
     />,
   );
-  expect(screen.getByAltText("Mudkip").getAttribute("src")).toBe(
-    "/assets/questions/favourite-pokemon/mudkip.png",
+  expect(screen.getByAltText("Pine").getAttribute("src")).toBe(
+    "/assets/questions/whos-that-pokemon-preview/pine.png",
   );
-  expect(screen.getByText("It’s Mudkip!")).toBeTruthy();
-  expect(screen.getByRole("button", { name: "Mudkip, the answer" })).toBeTruthy();
+  expect(screen.getByText("It’s Pine!")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Pine, the answer" })).toBeTruthy();
   phone.unmount();
   render(<StagePlay snapshot={snapshot("reveal", { reveal })} />);
-  expect(screen.getByAltText("Mudkip")).toBeTruthy();
-  expect(screen.getByText("It’s Mudkip!")).toBeTruthy();
+  expect(screen.getByAltText("Pine")).toBeTruthy();
+  expect(screen.getByText("It’s Pine!")).toBeTruthy();
 });

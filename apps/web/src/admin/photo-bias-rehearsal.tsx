@@ -28,7 +28,7 @@ export function PhotoBiasRehearsal() {
     setNotice("");
     const timeout = window.setTimeout(() => request.abort(), 15_000);
     try {
-      const source = await fetch("/assets/questions/favourite-pokemon/turtwig.png", {
+      const source = await fetch("/assets/questions/samples/green.png", {
         signal: request.signal,
       });
       if (!source.ok) throw new Error();

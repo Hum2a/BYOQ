@@ -91,7 +91,7 @@ function Mystery({ view, size }: { view: View; size: "phone" | "stage" }) {
             key="unknown"
             className="poke-unknown"
             role="img"
-            aria-label="A mystery Pokémon"
+            aria-label="A mystery silhouette"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -104,7 +104,7 @@ function Mystery({ view, size }: { view: View; size: "phone" | "stage" }) {
             key="silhouette"
             className="poke-art"
             src={silhouetteSrc(view.question.id)}
-            alt="A blacked-out Pokémon"
+            alt="A blacked-out silhouette"
             decoding="async"
             draggable={false}
             onError={() => setMissing(true)}

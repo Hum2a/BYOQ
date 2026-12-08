@@ -15,18 +15,18 @@ function control(overrides: Partial<TrendControl> = {}): TrendControl {
     hiddenCards: [],
     history: [],
     current: {
-      questionId: "favourite-pokemon",
-      prompt: "Favourite Pokémon",
+      questionId: "trivia-capital",
+      prompt: "Capital city",
       responses: 24,
       classified: 22,
       cards: [
         {
-          id: "favourite-pokemon:platform:pick:mudkip:iphone",
+          id: "trivia-capital:platform:pick:paris:iphone",
           facet: "platform",
           tone: "device",
           icon: "apple",
-          headline: "Team iPhone picked Mudkip",
-          detail: "71% of iPhone users picked Mudkip; only 30% of Android users did.",
+          headline: "Team iPhone picked Paris",
+          detail: "71% of iPhone users picked Paris; only 30% of Android users did.",
           figure: { value: "71%", caption: "of iPhone users" },
           bars: [],
           score: 72,
@@ -34,12 +34,12 @@ function control(overrides: Partial<TrendControl> = {}): TrendControl {
           onStage: true,
         },
         {
-          id: "favourite-pokemon:theme:pick:tepig:dark",
+          id: "trivia-capital:theme:pick:rome:dark",
           facet: "theme",
           tone: "device",
           icon: "moon",
-          headline: "The dark side picked Tepig",
-          detail: "60% of dark-mode people picked Tepig.",
+          headline: "The dark side picked Rome",
+          detail: "60% of dark-mode people picked Rome.",
           figure: null,
           bars: [],
           score: 40,
@@ -50,10 +50,10 @@ function control(overrides: Partial<TrendControl> = {}): TrendControl {
     },
     recent: [
       {
-        questionId: "car-name",
-        prompt: "What do I call my car?",
+        questionId: "icebreaker-poll",
+        prompt: "Icebreaker",
         responses: 20,
-        headlines: ["Near-unanimous: 80% picked Hagakure"],
+        headlines: ["Near-unanimous: 80% picked crisps"],
       },
     ],
     ...overrides,
@@ -69,12 +69,12 @@ beforeEach(() => setupControls(fixture(control())));
 it("lists every candidate card and what the big screen shows, with earlier questions", async () => {
   await mountControls(<AnalyticsPage />);
   const current = screen.getByRole("region", { name: "Trends for this question" });
-  expect(within(current).getByText("Team iPhone picked Mudkip")).toBeTruthy();
+  expect(within(current).getByText("Team iPhone picked Paris")).toBeTruthy();
   expect(within(current).getByText("On the big screen")).toBeTruthy();
   expect(within(current).getByText("Hidden")).toBeTruthy();
   expect(within(current).getByText("24 answers · 22 with a known device")).toBeTruthy();
   const earlier = screen.getByRole("region", { name: "Earlier questions" });
-  expect(within(earlier).getByText("Near-unanimous: 80% picked Hagakure")).toBeTruthy();
+  expect(within(earlier).getByText("Near-unanimous: 80% picked crisps")).toBeTruthy();
 });
 
 it("does not claim a card is on the big screen while the projector switch is off", async () => {
@@ -115,7 +115,7 @@ it("hides and restores a card by its id", async () => {
     expect(playRoom).toHaveBeenCalledWith(
       expect.objectContaining({
         action: "trends-card-hide",
-        trendCardId: "favourite-pokemon:platform:pick:mudkip:iphone",
+        trendCardId: "trivia-capital:platform:pick:paris:iphone",
       }),
     ),
   );
@@ -124,7 +124,7 @@ it("hides and restores a card by its id", async () => {
     expect(playRoom).toHaveBeenCalledWith(
       expect.objectContaining({
         action: "trends-card-restore",
-        trendCardId: "favourite-pokemon:theme:pick:tepig:dark",
+        trendCardId: "trivia-capital:theme:pick:rome:dark",
       }),
     ),
   );

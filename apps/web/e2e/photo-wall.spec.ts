@@ -52,7 +52,7 @@ test("a phone sends a wall photo, the host approves it, the room reacts, and pul
 
   const photo = stage.getByRole("img", { name: "Cake o'clock, a photo from Amina" });
   await expect(photo).toBeVisible();
-  await expect(stage.getByText("THE DAILY 26 · EXCLUSIVE")).toBeVisible();
+  await expect(stage.getByText("THE DAILY QUIZ · EXCLUSIVE")).toBeVisible();
   await expect(amina.getByText("On screen now!")).toBeVisible();
 
   await bilal.getByRole("button", { name: "Snap", exact: true }).click();

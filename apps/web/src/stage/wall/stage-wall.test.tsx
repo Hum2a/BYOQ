@@ -40,7 +40,7 @@ describe("projector photo wall", () => {
     expect(document.querySelector(".wall-corner")).toBeNull();
     const image = screen.getByRole("img", { name: "Cake o'clock, a photo from Amina" });
     expect(image.getAttribute("src")).toBe(`/api/rooms/ROOM/media/${id(2)}`);
-    expect(screen.getByText("THE DAILY 26 · EXCLUSIVE")).toBeTruthy();
+    expect(screen.getByText("THE DAILY QUIZ · EXCLUSIVE")).toBeTruthy();
     expect(screen.getByLabelText("Reactions").textContent).toContain("3");
   });
 

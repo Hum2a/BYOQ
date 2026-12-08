@@ -4,7 +4,7 @@ test("Who said it sourced rounds have usable private A/B phone rehearsals", asyn
   page,
 }) => {
   test.setTimeout(180_000);
-  await page.goto("/admin/phone-preview/example-draft/who-said-it-empathy");
+  await page.goto("/admin/phone-preview/example-draft/who-said-it");
   await page.getByRole("link", { name: "Admin sign in →" }).click();
   await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
@@ -13,26 +13,15 @@ test("Who said it sourced rounds have usable private A/B phone rehearsals", asyn
     .first()
     .click();
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  for (const slug of [
-    "empathy",
-    "freedom",
-    "sleep",
-    "salvation",
-    "crying-ceo",
-    "nihilism",
-    "technology",
-    "performance-review",
-    "absolute-force",
-    "grief-pipeline",
-  ]) {
-    await page.goto(`/admin/phone-preview/example-draft/who-said-it-${slug}`);
+  for (const slug of ["who-said-it"]) {
+    await page.goto(`/admin/phone-preview/example-draft/${slug}`);
     await expect(page.getByRole("heading", { name: "Who said it?" })).toBeVisible();
     await expect(
       page.getByText(/quote and its attribution are unverified/),
     ).toHaveCount(0);
     await expect(page.locator("button.who-said-it-option")).toHaveCount(2);
     const payload = await page.request.get(
-      `/api/admin/content/example-draft/questions/who-said-it-${slug}/preview`,
+      `/api/admin/content/example-draft/questions/${slug}/preview`,
     );
     const data = await payload.json();
     for (const field of ["correctOption", "correctOptionId", "notes", "explanation"])

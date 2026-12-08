@@ -8,7 +8,7 @@ import "./wall.css";
 /** Names and short descriptions for the frame chips. */
 export const frameLabels: Record<WallFrame, string> = {
   polaroid: "Polaroid",
-  birthday: "Party",
+  party: "Party",
   wanted: "Wanted",
   tabloid: "Tabloid",
   magazine: "Magazine",
@@ -88,10 +88,10 @@ export function FramedPhoto({
     <figure className={`wall-frame wall-frame--${frame} wall-frame--${size}`}>
       {frame === "wanted" ? <p className="wall-frame-banner">WANTED</p> : null}
       {frame === "tabloid" ? (
-        <p className="wall-frame-banner">THE DAILY 26 · EXCLUSIVE</p>
+        <p className="wall-frame-banner">THE DAILY QUIZ · EXCLUSIVE</p>
       ) : null}
       {frame === "magazine" ? (
-        <p className="wall-frame-banner">26 MAGAZINE · {nickname.toUpperCase()}</p>
+        <p className="wall-frame-banner">PARTY MAGAZINE · {nickname.toUpperCase()}</p>
       ) : null}
       <div className="wall-frame-image">
         {failedSource === src ? (
@@ -129,9 +129,9 @@ export function FramedPhoto({
             ● REC
           </span>
         ) : null}
-        {frame === "birthday" ? (
+        {frame === "party" ? (
           <span className="wall-frame-badge" aria-hidden="true">
-            26
+            ★
           </span>
         ) : null}
       </div>

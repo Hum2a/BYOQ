@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("guest shell is the phone join screen", async ({ page }) => {
   await page.goto("/join");
-  await expect(page).toHaveTitle("Guest · 26");
+  await expect(page).toHaveTitle("Guest · BYOQ");
   await expect(
     page.getByRole("heading", { level: 1, name: "Join the room" }),
   ).toBeVisible();
@@ -38,7 +38,7 @@ test("guest shell fits a phone width", async ({ page }) => {
 
 test("stage shell is a preview, not a live round", async ({ page }) => {
   await page.goto("/host");
-  await expect(page).toHaveTitle("Projector setup · 26");
+  await expect(page).toHaveTitle("Projector setup · BYOQ");
   await expect(
     page.getByRole("heading", { level: 1, name: "Projector setup" }),
   ).toBeVisible();
@@ -52,7 +52,7 @@ test("stage shell is a preview, not a live round", async ({ page }) => {
 
 test("admin can request a local sign-in link and confirm it", async ({ page }) => {
   await page.goto("/admin");
-  await expect(page).toHaveTitle("Admin sign in · 26");
+  await expect(page).toHaveTitle("Admin sign in · BYOQ");
   await expect(page.getByLabel("Administrator email")).toBeVisible();
   await expect(
     page.getByRole("button", { name: /pause|advance|recover/i }),
@@ -67,7 +67,7 @@ test("admin can request a local sign-in link and confirm it", async ({ page }) =
     .getByRole("link", { name: "Open the sign-in confirmation" })
     .first()
     .click();
-  await expect(page).toHaveTitle("Confirm sign-in · 26");
+  await expect(page).toHaveTitle("Confirm sign-in · BYOQ");
   await expect(page.getByRole("status")).toContainText(
     "This page does not sign you in until you confirm.",
   );
@@ -147,7 +147,7 @@ test("an administrator can open a lobby and a guest can join it", async ({ page 
 
 test("results shell distinguishes a shaped id from other text", async ({ page }) => {
   await page.goto("/r/ABCDEFGH");
-  await expect(page).toHaveTitle("Results · 26");
+  await expect(page).toHaveTitle("Results · BYOQ");
   await expect(
     page.getByRole("heading", { name: "Results are unavailable." }),
   ).toBeVisible();

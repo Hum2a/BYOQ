@@ -19,6 +19,6 @@ How this keeps ~80 phones and the projector feeling instant. Say what you measur
 
 ## Guardrails
 
-- [ ] Not targeting `master` for a direct push; no force-push
+- [ ] Targeting `main`; no force-push
 - [ ] No deploy, no Playwright specs, no unrelated rewrite
 - [ ] Folder moves follow `.agents/rules/05-structure.md` and are not mixed with behaviour changes

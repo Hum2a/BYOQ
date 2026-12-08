@@ -43,7 +43,7 @@ function ResultsDetail({ gameId }: { gameId: string }) {
   );
   const result = useSection(read);
   useEffect(() => {
-    document.title = "Results · 26";
+    document.title = "Results · BYOQ";
   }, []);
   useEffect(() => {
     if (result.data?.state !== "ready") return;

@@ -123,7 +123,7 @@ export function RehearsalSetup() {
         stage.location.href = `/host?code=${result.joinCode}&rehearsal=1`;
       }
       try {
-        localStorage.setItem("26-admin-room-change", crypto.randomUUID());
+        localStorage.setItem("byoq-admin-room-change", crypto.randomUUID());
       } catch {
         /* Optional hint. */
       }

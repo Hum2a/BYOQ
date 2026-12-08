@@ -3,13 +3,13 @@ import { expect, it } from "vitest";
 import { PhonePreviewPanel } from "./phone-preview-panel";
 
 it("keeps both real preview routes on the same selected question, phase and reset", () => {
-  render(<PhonePreviewPanel version="example-draft" questionId="favourite-pokemon" />);
+  render(<PhonePreviewPanel version="example-draft" questionId="trivia-capital" />);
   const source = (title: string) => screen.getByTitle(title).getAttribute("src");
   expect(source("Big-screen preview")).toBe(
-    "/admin/stage-preview/example-draft/favourite-pokemon?phase=collect&take=0",
+    "/admin/stage-preview/example-draft/trivia-capital?phase=collect&take=0",
   );
   expect(source("Interactive phone preview")).toBe(
-    "/admin/phone-preview/example-draft/favourite-pokemon?phase=collect&take=0",
+    "/admin/phone-preview/example-draft/trivia-capital?phase=collect&take=0",
   );
   fireEvent.click(screen.getByRole("button", { name: "Get ready" }));
   expect(source("Big-screen preview")).toContain("phase=prompt&take=0");

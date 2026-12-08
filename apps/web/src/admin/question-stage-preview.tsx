@@ -27,7 +27,7 @@ export function QuestionStagePreview() {
   const content = useSection(reader);
   const data = !content.loading && !content.error ? content.data : undefined;
   useEffect(() => {
-    document.title = "Big-screen preview · 26";
+    document.title = "Big-screen preview · BYOQ";
   }, []);
   if (!data?.question)
     return (

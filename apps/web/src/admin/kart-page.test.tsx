@@ -91,7 +91,7 @@ it("opens the playable circuit from its own active admin tab without needing roo
   expect(screen.getByRole("link", { name: "Kart" }).getAttribute("aria-current")).toBe(
     "page",
   );
-  expect(document.title).toBe("Kart · 26");
+  expect(document.title).toBe("Kart · BYOQ");
   expect(screen.getByTitle("Solo kart practice").getAttribute("src")).toBe(
     "/kart-engine/index.html",
   );
@@ -101,7 +101,7 @@ it("opens the playable circuit from its own active admin tab without needing roo
   expect(readContent).not.toHaveBeenCalled();
 });
 
-it("unloads the driving iframe and discovers the birthday kart for the existing screen comparison", async () => {
+it("unloads the driving iframe and discovers the example kart for the existing screen comparison", async () => {
   const question = {
     id: "kart-sprint",
     title: "Kart sprint",

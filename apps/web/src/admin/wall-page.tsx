@@ -291,7 +291,7 @@ export function WallPage() {
 }
 
 /** A picture already shipped with the questions, used only for frame previews. */
-const samplePhoto = "/assets/questions/favourite-pokemon/mudkip.png";
+const samplePhoto = "/assets/questions/samples/red.png";
 
 function PendingCard({
   item,

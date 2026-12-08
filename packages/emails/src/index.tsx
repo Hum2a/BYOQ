@@ -173,7 +173,7 @@ export function PartyEmail({ message }: { message: EmailMessage }) {
                     letterSpacing: "-5px",
                   }}
                 >
-                  26<span style={{ color: brand.gold }}>.</span>
+                  BYOQ
                 </Text>
               </Column>
               <Column align="right">
@@ -186,9 +186,9 @@ export function PartyEmail({ message }: { message: EmailMessage }) {
                     fontWeight: 700,
                   }}
                 >
-                  HUMZA’S BIRTHDAY
+                  BRING YOUR OWN QUESTIONS
                   <br />
-                  ONE NIGHT. FULL CHAOS.
+                  PHONES. PROJECTOR. CHAOS.
                 </Text>
               </Column>
             </Row>

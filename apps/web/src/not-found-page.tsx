@@ -4,7 +4,7 @@ import { LinkButton } from "./ui/primitives";
 
 export function NotFoundPage() {
   useEffect(() => {
-    document.title = "Not found · 26";
+    document.title = "Not found · BYOQ";
   }, []);
 
   return (

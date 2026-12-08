@@ -416,7 +416,7 @@ it("authenticates individual question details, keeps them uncached, and rejects 
     );
     const denied = await app.request(path, { headers: { cookie } }, bindings);
     expect(denied.status).toBe(401);
-    expect(await denied.text()).not.toContain("Mudkip");
+    expect(await denied.text()).not.toContain("Paris");
   }
 });
 it("handles missing question/pack and drafts without guessing an answer", async () => {

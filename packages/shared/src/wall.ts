@@ -6,7 +6,7 @@ import { z } from "zod";
  */
 export const wallFrames = [
   "polaroid",
-  "birthday",
+  "party",
   "wanted",
   "tabloid",
   "magazine",
@@ -15,6 +15,19 @@ export const wallFrames = [
 ] as const;
 
 export type WallFrame = (typeof wallFrames)[number];
+
+/** Older rooms stored `birthday`; treat it as `party`. */
+export const wallFrameAliases = { birthday: "party" } as const;
+
+export function canonicalWallFrame(value: string): WallFrame | undefined {
+  const mapped =
+    value in wallFrameAliases
+      ? wallFrameAliases[value as keyof typeof wallFrameAliases]
+      : value;
+  return (wallFrames as readonly string[]).includes(mapped)
+    ? (mapped as WallFrame)
+    : undefined;
+}
 
 export const wallCaptionMax = 60;
 
@@ -33,7 +46,10 @@ export const wallPostStatuses = [
 
 export type WallPostStatus = (typeof wallPostStatuses)[number];
 
-export const wallFrameSchema = z.enum(wallFrames);
+export const wallFrameSchema = z.preprocess(
+  (value) => (typeof value === "string" ? (canonicalWallFrame(value) ?? value) : value),
+  z.enum(wallFrames),
+);
 
 /**
  * Phases where a photo would compete with what is on stage: a question, or the

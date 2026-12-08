@@ -69,13 +69,13 @@ function player(
 }
 
 const choice: TrendQuestion = {
-  questionId: "favourite-pokemon",
+  questionId: "trivia-capital",
   kind: "choice",
-  prompt: "Favourite Pokémon",
+  prompt: "Favourite fruit",
   options: [
-    { id: "mudkip", label: "Mudkip" },
-    { id: "tepig", label: "Tepig" },
-    { id: "turtwig", label: "Turtwig" },
+    { id: "apple", label: "Apple" },
+    { id: "banana", label: "Banana" },
+    { id: "pear", label: "Pear" },
   ],
   pickVerb: "picked",
   numeric: null,
@@ -102,7 +102,7 @@ function response(
   };
 }
 
-/** Six iPhones who all pick Mudkip (right), six Androids who all pick Tepig. */
+/** Six iPhones who all pick Apple (right), six Androids who all pick Banana. */
 function splitRoom(): TrendInput {
   const iphones = Array.from({ length: 6 }, (_, i) => player(i, iphone));
   const androids = Array.from({ length: 6 }, (_, i) => player(i + 6, android));
@@ -110,8 +110,8 @@ function splitRoom(): TrendInput {
     question: choice,
     players: [...iphones, ...androids],
     responses: [
-      ...iphones.map((p, i) => response(p, "mudkip", true, 2_000 + i * 500)),
-      ...androids.map((p, i) => response(p, "tepig", false, 12_000 + i * 500)),
+      ...iphones.map((p, i) => response(p, "apple", true, 2_000 + i * 500)),
+      ...androids.map((p, i) => response(p, "banana", false, 12_000 + i * 500)),
     ],
     history: [
       { questionId: "earlier-a", accuracy: 0.7 },
@@ -128,7 +128,7 @@ describe("answer trends", () => {
       "Team iPhone out-thought Team Android",
     );
     const pick = platform.find((card) => card.id.includes(":pick:"));
-    expect(pick?.detail).toMatch(/100% of iPhone users picked Mudkip/);
+    expect(pick?.detail).toMatch(/100% of iPhone users picked Apple/);
     expect(pick?.bars.map((bar) => bar.value)).toEqual([100, 0]);
   });
 

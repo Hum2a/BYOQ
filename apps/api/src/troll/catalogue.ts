@@ -110,8 +110,8 @@ export const trollDefinitions: Record<TrollKind, TrollDefinition> = {
   },
   netanyahu: {
     kind: "netanyahu",
-    label: "Benjamin Netanyahu",
-    assetLabel: "Benjamin Netanyahu",
+    label: "Uninvited guest",
+    assetLabel: "Uninvited guest",
     slot: "transient",
     durationMs: 4_000,
     phases: showPhases,

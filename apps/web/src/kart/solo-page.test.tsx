@@ -20,6 +20,6 @@ it("links kart rehearsal to playable solo practice without changing its preview 
   );
 });
 it("keeps solo kart out of other question rehearsals", () => {
-  render(<PhonePreviewPanel version="example-draft" questionId="favourite-pokemon" />);
+  render(<PhonePreviewPanel version="example-draft" questionId="trivia-capital" />);
   expect(screen.queryByRole("link", { name: "Play standalone kart ↗" })).toBeNull();
 });

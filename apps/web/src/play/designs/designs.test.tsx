@@ -137,7 +137,7 @@ describe("custom question designs", () => {
 
   it("keeps choices locked before answers open", () => {
     phone(lobby("prompt", play(previewQuestions["number-plate"])));
-    expect(screen.getByRole("button", { name: /hagakure/i })).toHaveProperty(
+    expect(screen.getByRole("button", { name: /blue/i })).toHaveProperty(
       "disabled",
       true,
     );
