@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
-import type { PracticeStanding } from "@26/shared";
+import type { PracticeStanding } from "@byoq/shared";
 import { KartPracticeStandings } from "./KartPracticeStandings";
 
 const standings: PracticeStanding[] = [

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import type { KartRaceView } from "@26/shared";
+import type { KartRaceView } from "@byoq/shared";
 import { ordinal, selfCues, stageCallouts } from "./race-callouts";
 
 type Row = { id: string; place: number; lap?: number; status?: "RACING" | "FINISHED" };

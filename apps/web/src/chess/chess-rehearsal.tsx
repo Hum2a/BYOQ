@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { GuestChess } from "./guest-chess";
 import {
   applySoloMove,

@@ -6,7 +6,7 @@ import {
   pickKartItem,
   stepKartPowers,
   type KartItem,
-} from "@26/shared";
+} from "@byoq/shared";
 
 const all: KartItem[] = ["turbo", "shield", "oil", "tennis", "bomb", "homing", "treat"];
 const catchUp = new Set<KartItem>(["turbo", "homing", "bomb", "treat"]);

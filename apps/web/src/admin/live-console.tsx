@@ -3,7 +3,7 @@ import { phaseLabel } from "../live/phase-label";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { RoomPhaseName } from "@26/shared";
+import type { RoomPhaseName } from "@byoq/shared";
 import { issueProjectorPairing } from "../live/room-api";
 import {
   Button,
@@ -47,7 +47,7 @@ export function LiveConsole() {
     snapshot.adminPlayers?.filter((player) => player.connected && !player.removed)
       .length ?? snapshot.players.length;
   /** Starting is one-way, so every start asks first and says what will happen. */
-  function askStart(action: "start-birthday" | "start-kart" | "start") {
+  function askStart(action: "start-party" | "start-kart" | "start") {
     if (locked) return;
     const people = snapshot.players?.length ?? 0;
     const joined = `${people} ${people === 1 ? "player is" : "players are"} in.`;
@@ -55,20 +55,20 @@ export function LiveConsole() {
       command: { action },
       context,
       title:
-        action === "start-birthday"
-          ? "Start the birthday game?"
+        action === "start-party"
+          ? "Start the party pack?"
           : action === "start-kart"
             ? "Start the kart race?"
             : "Start the illustrative demo instead?",
       detail:
-        action === "start-birthday"
+        action === "start-party"
           ? `${joined} The running order freezes now and every phone moves to the first question.`
           : action === "start-kart"
             ? `${joined} The starting grid freezes now. Anyone who joins later watches this race.`
-            : `${joined} This plays the illustrative demo questions, not the birthday game. Use it only for a rehearsal.`,
+            : `${joined} This plays the illustrative demo questions, not the party pack. Use it only for a rehearsal.`,
       label:
-        action === "start-birthday"
-          ? "Start birthday game"
+        action === "start-party"
+          ? "Start party pack"
           : action === "start-kart"
             ? "Start kart race"
             : "Start the demo",
@@ -244,9 +244,9 @@ export function LiveConsole() {
         {phase === "lobby" ? (
           <Button
             disabled={locked}
-            onClick={() => askStart(kartLobby ? "start-kart" : "start-birthday")}
+            onClick={() => askStart(kartLobby ? "start-kart" : "start-party")}
           >
-            {kartLobby ? "Start kart race" : "Start birthday game"}
+            {kartLobby ? "Start kart race" : "Start party pack"}
           </Button>
         ) : null}
         {import.meta.env.DEV && phase === "lobby" && !kartLobby ? (
@@ -397,7 +397,7 @@ export function LiveConsole() {
                   {countdown.value}
                 </p>
               ) : phase === "intro" || phase === "prompt" || phase === "scores" ? (
-                <p className="admin-meta">Waiting for your cue or Baseer’s.</p>
+                <p className="admin-meta">Waiting for your cue or the presenter's.</p>
               ) : null}
             </div>
             <h2>
@@ -667,7 +667,7 @@ function PairingCard({
       setBusy(false);
     }
   }
-  const title = presenter ? "Baseer’s presenter phone" : "Projector pairing";
+  const title = presenter ? "Presenter phone" : "Projector pairing";
   return (
     <section className="admin-card" aria-label={title}>
       <div className="admin-card-header">
@@ -707,7 +707,7 @@ function PairingCard({
                   minute: "2-digit",
                 })}
                 {presenter
-                  ? ". Open the presenter page on Baseer’s phone and enter this code."
+                  ? ". Open the presenter page on the presenter phone and enter this code."
                   : ". On the projector laptop, open /host, type the join code and this code, then choose Pair this screen."}
               </p>
             </motion.div>

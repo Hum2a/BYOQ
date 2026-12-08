@@ -7,7 +7,7 @@ import {
   publicResultsSchema,
   resultsEmailSchema,
   type PersonalResults,
-} from "@26/shared";
+} from "@byoq/shared";
 import { clientApiHeaders } from "../api/client-key";
 import { EntryFrame, EntryNotice } from "../ui/entry-frame";
 import { Button, TextField } from "../ui/primitives";

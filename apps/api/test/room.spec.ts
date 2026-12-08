@@ -2,7 +2,7 @@ import { env, runInDurableObject } from "cloudflare:test";
 import { apiFetch } from "./api-fetch.ts";
 import { withClientApiKeyHeaders, withClientApiQuery } from "./client-api-key.ts";
 import { describe, expect, it } from "vitest";
-import { movedSessionMessage, newerTabMessage } from "@26/shared";
+import { movedSessionMessage, newerTabMessage } from "@byoq/shared";
 import { payloadDigest } from "../src/room/digest.ts";
 import type { GuestJoinResult } from "../src/room/party-room.ts";
 
@@ -352,7 +352,7 @@ describe("durable lobby", () => {
     expect(text).not.toContain(created.presentation.secret);
     expect(text).not.toContain("secretHash");
     expect(text).not.toContain("codeHash");
-    expect(text).not.toContain("humza@");
+    expect(text).not.toContain("admin@");
     expect(Object.keys(snapshot).sort()).toEqual([
       "cloud",
       "deadlineAt",
@@ -412,7 +412,7 @@ describe("durable lobby", () => {
     expect(response.status).toBe(200);
     const cookie = response.headers
       .getSetCookie()
-      .find((value) => value.startsWith("26_guest="));
+      .find((value) => value.startsWith("byoq_guest="));
     expect(cookie).toContain("Path=/");
     expect(cookie).not.toContain("Secure");
     const body = await response.text();
@@ -495,7 +495,7 @@ async function postJoin(code: string, nickname: string, address: string) {
 }
 
 function guestCookie(joined: Extract<GuestJoinResult, { ok: true }>): string {
-  return `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
+  return `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
 }
 
 function socketRequest(gameId: string, cookie: string, role: string): Request {

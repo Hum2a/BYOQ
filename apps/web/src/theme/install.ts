@@ -8,7 +8,7 @@ import {
   type ThemeId,
 } from "./themes";
 
-const themeStorageKey = "26-theme";
+const themeStorageKey = "byoq-theme";
 
 export function themeIdFromSearch(search: string): ThemeId {
   const requested = new URLSearchParams(search).get("theme");
@@ -39,7 +39,7 @@ function rememberTheme(id: ThemeId) {
 }
 
 /** Fired on `window` after a theme is applied, so mounted components can follow it. */
-export const themeChangeEvent = "26-theme-change";
+export const themeChangeEvent = "byoq-theme-change";
 
 export function applyTheme(id: ThemeId) {
   const theme = themes[id];

@@ -5,7 +5,7 @@ import {
   projectorPairingIssuedSchema,
   projectorPairedSchema,
   roomClientErrorSchema,
-} from "@26/shared";
+} from "@byoq/shared";
 import type { Hono } from "hono";
 import { authFailure, jsonData } from "../auth/http.ts";
 import { rejectUnlessRoomCreator } from "../room/access.ts";

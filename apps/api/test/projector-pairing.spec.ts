@@ -248,7 +248,7 @@ it("serves issue to the signed-in admin and sets the presentation cookie on rede
     return app.request(request, undefined, bindings);
   };
   const issuePath = `/api/admin/rooms/${created.gameId}/projector-pairing`;
-  const controlCookie = `26_room_control=${control.credentialId}.${control.secret}`;
+  const controlCookie = `byoq_room_control=${control.credentialId}.${control.secret}`;
   // Not signed in to admin.
   expect(
     (
@@ -291,7 +291,7 @@ it("serves issue to the signed-in admin and sets the presentation cookie on rede
     joinCode: created.joinCode,
   });
   const setCookie = paired.headers.get("set-cookie") ?? "";
-  expect(setCookie).toMatch(/^26_room_presentation=/);
+  expect(setCookie).toMatch(/^byoq_room_presentation=/);
   expect(setCookie).toContain("HttpOnly");
   expect(setCookie).toContain("SameSite=Strict");
   const presented = readCredentialCookie(setCookie.split(";")[0], "presentation");
@@ -317,7 +317,7 @@ it("serves issue to the signed-in admin and sets the presentation cookie on rede
   ).toBe(400);
 });
 
-it("pairs Baseer separately, lets his phone advance the visible beat and revokes access", async () => {
+it("pairs the presenter separately, lets that phone advance the visible beat and revokes access", async () => {
   const { created, control, stub, issue } = await createRoom();
   const app = new Hono<{ Bindings: Env }>();
   registerRoomPairingRoutes(app);
@@ -341,7 +341,7 @@ it("pairs Baseer separately, lets his phone advance the visible beat and revokes
       );
     return app.request(request, undefined, bindings);
   };
-  const controlCookie = `26_room_control=${control.credentialId}.${control.secret}`;
+  const controlCookie = `byoq_room_control=${control.credentialId}.${control.secret}`;
   const issuePath = `/api/admin/rooms/${created.gameId}/presenter-pairing`;
   const presenterCode = async () => {
     const response = await post(
@@ -370,7 +370,7 @@ it("pairs Baseer separately, lets his phone advance the visible beat and revokes
   const paired = await pair(code);
   expect(paired.status).toBe(200);
   const cookie = paired.headers.get("set-cookie")?.split(";")[0];
-  expect(cookie).toMatch(/^26_room_presenter=/);
+  expect(cookie).toMatch(/^byoq_room_presenter=/);
   if (!cookie) throw new Error("Presenter cookie missing");
   expect((await pair(code)).status).toBe(400);
   const presenter = readCredentialCookie(cookie, "presenter")!;

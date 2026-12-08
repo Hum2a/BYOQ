@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import type { PublicResults } from "@26/shared";
+import type { PublicResults } from "@byoq/shared";
 import { MediaPreview } from "../ui/media-preview";
 import { FunFactReport } from "../play/fun-fact";
 import { Scoreboard } from "../ui/scoreboard";

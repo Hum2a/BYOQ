@@ -1,4 +1,4 @@
-import { adminMediaSchema } from "@26/shared";
+import { adminMediaSchema } from "@byoq/shared";
 
 export function adminMedia(sql: SqlStorage, before?: number) {
   const rows = sql

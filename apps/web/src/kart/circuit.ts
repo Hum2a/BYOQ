@@ -11,17 +11,17 @@ import {
   parkRibbon,
   parkWalls,
   parkSurfaceAt,
-} from "@26/shared";
-import type { KartRaceView } from "@26/shared";
+} from "@byoq/shared";
+import type { KartRaceView } from "@byoq/shared";
 import { driftEffectDescription, driftStrength } from "./drift-effects";
 import { blendKartPose, smoothKartPose, type KartPose } from "./presentation";
 import { createDriverRig } from "./driver-rig";
-import { kartAssetPaths } from "@26/shared";
+import { kartAssetPaths } from "@byoq/shared";
 import { vehiclePose } from "./vehicle-pose";
 import { createVehicleRig } from "./vehicle-model";
 import { createKartVfxPool, type VfxActor } from "./vfx-budget";
 import { createNativeKartVfx } from "./vfx-renderer";
-import type { KartVfxPreset, KartVfxKind } from "@26/shared";
+import type { KartVfxPreset, KartVfxKind } from "@byoq/shared";
 import {
   importedSurfaceAt,
   importedGroundAt,

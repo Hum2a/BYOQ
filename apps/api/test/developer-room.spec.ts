@@ -208,7 +208,7 @@ it("uses bot-only scoped WebSocket credentials, persists the answer before ack a
   expect((await stub.fetch(request())).status).toBe(401);
 });
 
-it("refuses to add bots to the live birthday game but still removes them, and allows them in a rehearsal room", async () => {
+it("refuses to add bots to the live party pack but still removes them, and allows them in a rehearsal room", async () => {
   const { stub } = await setup();
   await runInDurableObject(stub, async (_instance, state) => {
     const { setBotCount, liveBirthdayGame } = await import("../src/developer/bots.ts");
@@ -219,9 +219,9 @@ it("refuses to add bots to the live birthday game but still removes them, and al
     expect(liveBirthdayGame(sql)).toBe(false);
     setBotCount(sql, 2, now);
     // Once the birthday script is frozen into the room, adding bots is refused.
-    writeRoundState(sql, "__pack", "birthday-script", { order: [] });
+    writeRoundState(sql, "__pack", "party-script", { order: [] });
     expect(liveBirthdayGame(sql)).toBe(true);
-    expect(() => setBotCount(sql, 5, now + 1)).toThrow("live birthday game");
+    expect(() => setBotCount(sql, 5, now + 1)).toThrow("live party pack");
     // Removing bots that were already there still works.
     expect(() => setBotCount(sql, 0, now + 2)).not.toThrow();
     // A dedicated rehearsal room with the same script may use bots.
@@ -239,7 +239,7 @@ it("lets a waiting kart-only lobby take bots, and refuses more once its race sta
     const sql = state.storage.sql;
     const now = Date.now();
     // A kart lobby freezes its one-race script at creation (kart-lobby.ts).
-    writeRoundState(sql, "__pack", "birthday-script", { order: [] });
+    writeRoundState(sql, "__pack", "party-script", { order: [] });
     writeRoundState(sql, "__room", "kart-lobby", {});
     expect(sql.exec<{ phase: string }>(`SELECT phase FROM room`).one().phase).toBe(
       "lobby",
@@ -248,7 +248,7 @@ it("lets a waiting kart-only lobby take bots, and refuses more once its race sta
     expect(() => setBotCount(sql, 80, now)).not.toThrow();
     sql.exec(`UPDATE room SET phase = 'collect'`);
     expect(liveBirthdayGame(sql)).toBe(true);
-    expect(() => setBotCount(sql, 81, now + 1)).toThrow("live birthday game");
+    expect(() => setBotCount(sql, 81, now + 1)).toThrow("live party pack");
     expect(() => setBotCount(sql, 0, now + 2)).not.toThrow();
   });
 });

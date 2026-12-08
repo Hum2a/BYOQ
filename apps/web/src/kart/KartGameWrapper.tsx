@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { isOpenKartRace, type KartCompletion, type KartRaceView } from "@26/shared";
+import { isOpenKartRace, type KartCompletion, type KartRaceView } from "@byoq/shared";
 import { KartStageView } from "./KartStageView";
 import { KartLeaderboard } from "./KartLeaderboard";
 import { KartRecapPanel } from "./KartRecapPanel";

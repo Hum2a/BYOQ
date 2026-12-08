@@ -1,4 +1,4 @@
-import { clientApiKeyHeader, clientApiKeyQueryParam } from "@26/shared";
+import { clientApiKeyHeader, clientApiKeyQueryParam } from "@byoq/shared";
 import { timingSafeEqual } from "node:crypto";
 import { presentBinding } from "../auth/bindings.ts";
 

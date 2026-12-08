@@ -1,4 +1,4 @@
-import { trollKinds, trollZoomCueLabel } from "@26/shared";
+import { trollKinds, trollZoomCueLabel } from "@byoq/shared";
 import type { RoomPhase } from "../room/lifecycle.ts";
 
 export const implementedTrollKinds = trollKinds;

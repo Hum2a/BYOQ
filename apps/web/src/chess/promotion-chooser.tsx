@@ -4,7 +4,7 @@
  */
 
 import { motion, useReducedMotion } from "motion/react";
-import type { ChessColor, ChessPromotionPiece } from "@26/shared";
+import type { ChessColor, ChessPromotionPiece } from "@byoq/shared";
 import { pieceSrc } from "./board-model";
 
 type PromotionChooserProps = {

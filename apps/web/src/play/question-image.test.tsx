@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
-import type { PlaySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
 import { QuestionImage } from "./question-image";
 
 afterEach(cleanup);
@@ -51,7 +51,7 @@ it("falls back to a map-clue alt for map-guess rounds without a named alt", () =
   render(
     <QuestionImage
       question={{
-        id: "where-are-we",
+        id: "map-clue",
         index: 1,
         total: 1,
         kind: "map-guess",

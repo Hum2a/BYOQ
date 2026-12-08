@@ -154,7 +154,7 @@ if [[ "$skip_checks" != true ]]; then
   checks_ok=true
   npm run typecheck && npm run content:check && npm run test:unit && npx eslint . && npm run test:release || checks_ok=false
   if [[ "$checks_ok" == true && "$full_checks" == true ]]; then
-    npm run test -w @26/api || checks_ok=false
+    npm run test -w @byoq/api || checks_ok=false
   fi
   if [[ "$checks_ok" != true ]]; then
     git checkout -- package.json package-lock.json packages/shared/src/version.ts
@@ -207,10 +207,10 @@ if [[ "$deploy" != none ]]; then
   say "Checking the live sites"
   ok=true
   if [[ "$deploy" == both || "$deploy" == staging ]]; then
-    check_live "https://26-staging.humza.website/api/health" || ok=false
+    check_live "https://byoq-staging.example.com/api/health" || ok=false
   fi
   if [[ "$deploy" == both || "$deploy" == production ]]; then
-    check_live "https://26.humza.website/api/health" || ok=false
+    check_live "https://byoq.example.com/api/health" || ok=false
   fi
   [[ "$ok" == true ]] || fail "Deployed, but a site is not reporting v$next yet. Check it, then rerun the deploy."
 fi

@@ -3,7 +3,7 @@ import {
   kartRaceSchema,
   type KartDriver,
   type KartRaceView,
-} from "@26/shared";
+} from "@byoq/shared";
 
 export const vfxScripts = [
   "start",

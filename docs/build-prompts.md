@@ -1,10 +1,8 @@
-# 26.humza.website - build prompts
+# BYOQ build prompts
 
 [Home](../README.md) · [Documentation](README.md) · [Event runbook](event-runbook.md)
 
-Prepared: 22 September 2026  
-Source: `26-birthday-party-game-plan.md`  
-Purpose: A sequential set of implementation prompts for building the birthday game in its own repository.
+Historical implementation sequence. New work follows `.agents` and `docs/question-authoring.md`, not these numbered party prompts.
 
 <details>
 <summary>On this page</summary>
@@ -95,7 +93,7 @@ Prompt 01 writes these into the new repository's `AGENTS.md`. Every later prompt
 ## Prompt 01 - Establish the separate project
 
 ```text
-Build the foundation of 26.humza.website, my birthday party game, in this separate project folder.
+Build the foundation of byoq.example.com, my birthday party game, in this separate project folder.
 
 Read the attached 26-birthday-party-game-plan.md and 26-birthday-build-prompts.md. Save them unchanged as docs/party-game-plan.md and docs/build-prompts.md. Treat the plan's agreed decisions as the product requirements.
 

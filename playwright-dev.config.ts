@@ -12,7 +12,7 @@ export default defineConfig({
   },
   timeout: 30000,
   webServer: {
-    command: "npm run dev -w @26/web",
+    command: "npm run dev -w @byoq/web",
     url: "http://localhost:5173",
     reuseExistingServer: true,
     timeout: 60000,

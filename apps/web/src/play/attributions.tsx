@@ -1,4 +1,4 @@
-import type { PlaySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
 
 export function AnswerNames({ play }: { play: PlaySnapshot }) {
   if (play.liveSample && play.liveSample.length > 0) {

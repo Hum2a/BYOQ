@@ -3,7 +3,7 @@ import {
   type AdminTrolls,
   type LobbySnapshot,
   type TrollKindName,
-} from "@26/shared";
+} from "@byoq/shared";
 import { Link } from "react-router";
 import { GuestTrolls } from "../troll/guest-troll";
 import { trollGroupOf, trollMeta } from "../troll/troll-meta";

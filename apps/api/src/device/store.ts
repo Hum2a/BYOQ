@@ -9,7 +9,7 @@ import {
   rttSampleCap,
   telemetryRetentionJobId,
   type NormalisedDeviceReport,
-} from "@26/shared";
+} from "@byoq/shared";
 import type { ScheduledJob } from "../room/lifecycle.ts";
 import { createSqlStore } from "../room/sql-store.ts";
 

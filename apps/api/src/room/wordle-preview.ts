@@ -1,4 +1,4 @@
-import { emptyWordleBoard, reduceWordle, wordlePreviewInputSchema } from "@26/shared";
+import { emptyWordleBoard, reduceWordle, wordlePreviewInputSchema } from "@byoq/shared";
 import { isKnown, type AuthoredQuestion } from "../questions/definition.ts";
 import { isWordleWord } from "../questions/wordle/wordle.ts";
 

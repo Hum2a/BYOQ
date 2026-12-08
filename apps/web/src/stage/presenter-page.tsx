@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { gameIdSchema, joinCodeSchema, type LobbySnapshot } from "@26/shared";
+import { gameIdSchema, joinCodeSchema, type LobbySnapshot } from "@byoq/shared";
 import { Link, useSearchParams } from "react-router";
 import { EntryFrame, EntryHeading, EntryNotice } from "../ui/entry-frame";
 import { Button, TextField } from "../ui/primitives";
@@ -72,7 +72,7 @@ export function PresenterPage() {
       ) : (
         <>
           <EntryHeading eyebrow="Presenter" title="Pair your phone">
-            Ask Humza for the presenter code in Live controls.
+            Ask the host for the presenter code in Live controls.
           </EntryHeading>
           <EntryNotice message={message} />
           <form className="entry-form" onSubmit={(event) => void pair(event)}>
@@ -182,14 +182,14 @@ function PresenterControls({
     <>
       <EntryHeading
         eyebrow={snapshot ? `Presenter · ${snapshot.joinCode}` : "Presenter"}
-        title="Baseer’s controls"
+        title="Presenter controls"
       >
         {snapshot?.phase === "lobby"
-          ? `${snapshot.players.length} joined. You’ll get the first cue when Humza starts the show.`
+          ? `${snapshot.players.length} joined. You’ll get the first cue when the host starts the show.`
           : snapshot?.phase === "podium"
             ? "The podium is up."
             : snapshot?.paused
-              ? "Humza has paused the room."
+              ? "The host has paused the room."
               : snapshot?.play
                 ? [
                     `Question ${snapshot.play.question.index} of ${snapshot.play.question.total}`,

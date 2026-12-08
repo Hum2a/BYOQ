@@ -4,9 +4,9 @@ test("a large birthday catalogue retains ready rehearsals and labels concept pla
   page,
 }) => {
   test.setTimeout(150_000);
-  await page.goto("/admin/phone-preview/birthday-draft/subculture-gurners");
+  await page.goto("/admin/phone-preview/example-draft/subculture-gurners");
   await page.getByRole("link", { name: "Admin sign in →" }).click();
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -19,7 +19,7 @@ test("a large birthday catalogue retains ready rehearsals and labels concept pla
     "subculture-puddle-stompers",
     "subculture-ranters-muggletonians",
   ]) {
-    await page.goto(`/admin/phone-preview/birthday-draft/${id}`);
+    await page.goto(`/admin/phone-preview/example-draft/${id}`);
     await expect(page.getByRole("button", { name: "Real", exact: true })).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Made up", exact: true }),
@@ -41,7 +41,7 @@ test("a large birthday catalogue retains ready rehearsals and labels concept pla
     await page.getByRole("button", { name: "Send answer", exact: true }).click();
     await expect(page.getByRole("button", { name: "Locked in ✓" })).toBeDisabled();
   }
-  await page.goto("/admin/phone-preview/birthday-draft/ai-turing-test");
+  await page.goto("/admin/phone-preview/example-draft/ai-turing-test");
   await expect(page.getByText(/No genuine Humza response/)).toHaveCount(0);
   await expect(
     page.getByRole("button", {
@@ -49,10 +49,10 @@ test("a large birthday catalogue retains ready rehearsals and labels concept pla
       exact: true,
     }),
   ).toBeEnabled();
-  await page.goto("/admin/phone-preview/birthday-draft/dial-pop-culture");
+  await page.goto("/admin/phone-preview/example-draft/dial-pop-culture");
   await expect(page.getByRole("slider", { name: "Estimate" })).toBeEnabled();
   await page.goto(
-    "/admin/phone-preview/birthday-draft/heathrow-search-query?phase=vote",
+    "/admin/phone-preview/example-draft/heathrow-search-query?phase=vote",
   );
   await expect(
     page.getByRole("button", { name: "Sample line 1", exact: true }),
@@ -60,8 +60,8 @@ test("a large birthday catalogue retains ready rehearsals and labels concept pla
   await expect(
     page.getByRole("button", { name: "Sample line 2", exact: true }),
   ).toBeEnabled();
-  await page.goto("/admin/phone-preview/birthday-draft/guess-tab-oyster");
+  await page.goto("/admin/phone-preview/example-draft/guess-tab-oyster");
   await expect(page.getByLabel("Your price (£)")).toBeEnabled();
-  await page.goto("/admin/phone-preview/birthday-draft/favourite-pokemon");
+  await page.goto("/admin/phone-preview/example-draft/favourite-pokemon");
   await expect(page.getByRole("button", { name: "Mudkip", exact: true })).toBeVisible();
 });

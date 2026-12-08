@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
-import { createKartRace, projectKartRace } from "@26/shared";
+import { createKartRace, projectKartRace } from "@byoq/shared";
 vi.mock("./sections-api", () => ({ readKartPreview: vi.fn() }));
 vi.mock("../kart/KartDriverView", () => ({
   KartDriverView: () => <p>Actual viewport adapter boundary</p>,

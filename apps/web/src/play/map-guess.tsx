@@ -7,7 +7,7 @@ import {
   map,
   type Map as LeafletMap,
 } from "leaflet";
-import { pinDistanceKm, type MapPin, type PlaySnapshot } from "@26/shared";
+import { pinDistanceKm, type MapPin, type PlaySnapshot } from "@byoq/shared";
 import { SubmitButton } from "./controls/SubmitButton";
 import { roundSubmitState } from "./controls/submit-state";
 import "leaflet/dist/leaflet.css";

@@ -1,4 +1,4 @@
-import { emailVerifyTtlMs, recapLinkTtlMs } from "@26/shared";
+import { emailVerifyTtlMs, recapLinkTtlMs } from "@byoq/shared";
 
 export function verificationMessage(input: {
   origin: string;

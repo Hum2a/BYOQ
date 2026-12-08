@@ -13,7 +13,7 @@ Changes: removed the upstream landing page, multiplayer provider, time-trial man
 
 The isolated upstream Zustand store is ephemeral solo practice state only. It has no room credentials, sockets, multiplayer telemetry, scores, lap validation or persistence. It is intentionally not an alternative authority for the existing party race. This mode is free driving with ground-following visuals and static scenery collisions, with local collectable power-ups and no opponents. `src/track/colliders.json` is derived from the pinned circuit GLB by `scripts/kart-colliders.mjs`; it retains the asset provenance and notices. See [docs/kart-minigame.md](../../docs/kart-minigame.md) for extraction choices and recovery behaviour.
 
-Three 0.176.0, Fiber 9.1.2 and Drei 10.0.7 are pinned together in this workspace. The party renderer keeps its separate Three version. `npm run dev` and `npm run build` build this workspace first and serve its generated files under `/kart-engine/`; `/kart` embeds it. After editing the engine while the web dev server runs, run `npm run build -w @26/kart-solo` and reload `/kart`.
+Three 0.176.0, Fiber 9.1.2 and Drei 10.0.7 are pinned together in this workspace. The party renderer keeps its separate Three version. `npm run dev` and `npm run build` build this workspace first and serve its generated files under `/kart-engine/`; `/kart` embeds it. After editing the engine while the web dev server runs, run `npm run build -w @byoq/kart-solo` and reload `/kart`.
 
 See the root `THIRD_PARTY_NOTICES.md` and `public/draco/LICENSE` for attribution and notices.
 

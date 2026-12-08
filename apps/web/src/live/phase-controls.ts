@@ -1,4 +1,4 @@
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 
 /** Labels describe what the next server transition actually opens. */
 export function nextPhaseLabel(snapshot: LobbySnapshot): string {

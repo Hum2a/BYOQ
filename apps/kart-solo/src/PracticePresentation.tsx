@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { driverStyles } from "@26/shared";
+import { driverStyles } from "@byoq/shared";
 import { readPracticePresentation } from "../../web/src/kart/practice-presentation";
 import { useGameStore } from "./upstream/store.js";
 

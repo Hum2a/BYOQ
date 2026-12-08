@@ -1,14 +1,14 @@
 import { Hono } from "hono";
 import { beforeEach, expect, it, vi } from "vitest";
 vi.mock("../src/auth/routes.ts", () => ({ administratorForRequest: vi.fn() }));
-import * as shared from "@26/shared";
+import * as shared from "@byoq/shared";
 import { administratorForRequest } from "../src/auth/routes";
 import { registerAdminRoomRoutes } from "../src/room/admin-routes";
 import { registerAdminContentRoutes, adminContent } from "../src/room/admin-content";
 import { questionPacks } from "../src/questions/registry";
 import { adminQuestion } from "../src/room/admin-question";
 import { sliderQuestion } from "../src/questions/authoring.ts";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
 import { questionPreview } from "../src/room/question-preview";
 const app = new Hono<{ Bindings: Env }>();
 registerAdminRoomRoutes(app);
@@ -16,18 +16,18 @@ registerAdminContentRoutes(app);
 const listRooms = vi.fn().mockResolvedValue({ rooms: [], nextCursor: null });
 const order = {
   revision: 0,
-  ids: [...birthdayPack.order],
+  ids: [...examplePack.order],
   updatedAt: null,
   history: [],
 };
-const updateBirthdayOrder = vi.fn().mockResolvedValue(order);
+const updatePartyOrder = vi.fn().mockResolvedValue(order);
 const bindings = {
   APP_ENV: "staging",
   ROOM_CODE_REGISTRY: {
     getByName: () => ({
       listRooms,
-      birthdayOrder: async () => order,
-      updateBirthdayOrder,
+      partyOrder: async () => order,
+      updatePartyOrder,
     }),
   },
 } as unknown as Env;
@@ -64,7 +64,7 @@ it("replaces old HTTP readers before returning new private course metadata, and 
       announcement: null,
     },
     connections: { guests: 0, stage: 0, control: 1 },
-    kartLobby: { createdAt: 1, trackId: "26-park-v1", history: [] },
+    kartLobby: { createdAt: 1, trackId: "park-v1", history: [] },
   };
   const env = {
     ...bindings,
@@ -73,7 +73,7 @@ it("replaces old HTTP readers before returning new private course metadata, and 
       getByName: () => ({ adminRoom: async () => ({ ok: true, snapshot }) }),
     },
   } as unknown as Env;
-  const cookie = "26_room_control=id.secret; 26_admin_room=ABCDEFGH";
+  const cookie = "byoq_room_control=id.secret; byoq_admin_room=ABCDEFGH";
   for (const path of ["/api/admin/rooms/ABCDEFGH", "/api/admin/rooms/current"]) {
     const old = await app.request(
       `https://example.com${path}`,
@@ -84,7 +84,7 @@ it("replaces old HTTP readers before returning new private course metadata, and 
     expect(old.headers.get("cache-control")).toBe("no-store");
     const body = await old.text();
     expect(body).toContain("Refresh");
-    expect(body).not.toContain("26-park-v1");
+    expect(body).not.toContain("park-v1");
     expect(body).not.toContain("sourceVersion");
     const current = await app.request(
       `https://example.com${path}`,
@@ -133,7 +133,7 @@ it("rehearses real public kart projections with labelled stand-ins and rejects i
 
 it("checks admin and origin before Wordle rehearsal; returns feedback without the target", async () => {
   const path =
-    "https://example.com/api/admin/content/birthday-draft/questions/complete-a-wordle/preview/wordle";
+    "https://example.com/api/admin/content/example-draft/questions/wordle-party/preview/wordle";
   const post = (origin = "https://example.com") =>
     app.request(
       path,
@@ -198,13 +198,13 @@ it("protects a read-only content projection and excludes answer/reveal fields", 
   const content = adminContent(order);
   expect(content).not.toBeNull();
   expect(await response.json()).toEqual(content);
-  const birthday = content!.packs.find((pack) => pack.id === "birthday")!;
+  const birthday = content!.packs.find((pack) => pack.id === "example")!;
   expect(birthday.release).toBe("draft");
   expect(birthday.questions.find((q) => q.id === "kart-sprint")?.order).toBe(
-    birthdayPack.order.length - 1,
+    examplePack.order.length - 1,
   );
   expect(birthday.questions.find((q) => q.id === "best-dressed")?.order).toBe(
-    birthdayPack.order.length,
+    examplePack.order.length,
   );
   for (const pack of content!.packs)
     for (const question of pack.questions) {
@@ -249,7 +249,7 @@ it("validates the analytics scope and requires the room control cookie", async (
     PARTY_ROOM: { getByName: () => ({ adminAnalytics }) },
   } as unknown as Env;
   const url = "https://example.com/api/admin/rooms/ABCDEFGH/analytics";
-  const headers = { cookie: "26_room_control=id.secret" };
+  const headers = { cookie: "byoq_room_control=id.secret" };
   expect((await app.request(url, {}, env)).status).toBe(401);
   expect(
     (await app.request(`${url}?question=invalid:query`, { headers }, env)).status,
@@ -333,7 +333,8 @@ it("requires scoped operator access for preview even when another guest cookie e
     `https://example.com/api/admin/rooms/ABCDEFGH/media/${mediaId}`,
     {
       headers: {
-        cookie: "26_room_control=operator.secret; 26_guest=ABCDEFGH.someone.revoked",
+        cookie:
+          "byoq_room_control=operator.secret; byoq_guest=ABCDEFGH.someone.revoked",
       },
     },
     mediaEnv,
@@ -383,13 +384,13 @@ it("rejects a cross-origin read and mutation before issuing room access", async 
 
 it("authenticates individual question details, keeps them uncached, and rejects cross-origin/guest reads", async () => {
   const path =
-    "https://example.com/api/admin/content/birthday-draft/questions/favourite-pokemon";
+    "https://example.com/api/admin/content/example-draft/questions/trivia-capital";
   const response = await app.request(path, {}, bindings);
   expect(response.status).toBe(200);
   expect(response.headers.get("cache-control")).toBe("no-store");
   const body = shared.adminQuestionDetailSchema.parse(await response.json());
-  expect(body.question.options.map((option) => option.label)).toContain("Mudkip");
-  expect(body.question.answer).toEqual({ status: "recorded", lines: ["Mudkip"] });
+  expect(body.question.options.map((option) => option.label)).toContain("Paris");
+  expect(body.question.answer).toEqual({ status: "recorded", lines: ["Paris"] });
   expect(body.question.settings).toContainEqual({ label: "Points", value: "100" });
   expect(body.question).not.toHaveProperty("correctOption");
   expect(body.question).not.toHaveProperty("truth");
@@ -407,8 +408,8 @@ it("authenticates individual question details, keeps them uncached, and rejects 
   );
   for (const cookie of [
     "",
-    "26_guest=ABCDEFGH.guest.secret",
-    "26_room_stage=projector.secret",
+    "byoq_guest=ABCDEFGH.guest.secret",
+    "byoq_room_stage=projector.secret",
   ]) {
     vi.mocked(administratorForRequest).mockResolvedValueOnce(
       Response.json({ error: "unauthenticated" }, { status: 401 }),
@@ -420,8 +421,8 @@ it("authenticates individual question details, keeps them uncached, and rejects 
 });
 it("handles missing question/pack and drafts without guessing an answer", async () => {
   for (const path of [
-    "unknown-pack/questions/favourite-pokemon",
-    "birthday-draft/questions/unknown-question",
+    "unknown-pack/questions/trivia-capital",
+    "example-draft/questions/unknown-question",
   ]) {
     const response = await app.request(
       `https://example.com/api/admin/content/${path}`,
@@ -432,17 +433,17 @@ it("handles missing question/pack and drafts without guessing an answer", async 
     expect(response.headers.get("cache-control")).toBe("no-store");
   }
   const response = await app.request(
-    "https://example.com/api/admin/content/birthday-draft/questions/inflation-freddo",
+    "https://example.com/api/admin/content/example-draft/questions/inflation-estimate",
     {},
     bindings,
   );
   const body = shared.adminQuestionDetailSchema.parse(await response.json());
   expect(body.question.status).toBe("ready");
-  expect(body.question.answer).toEqual({ status: "recorded", lines: ["35 p"] });
+  expect(body.question.answer).toEqual({ status: "recorded", lines: ["30 seconds"] });
   expect(body.question.missing).toEqual([]);
   expect(body.question.settings).toContainEqual({ label: "Minimum", value: "5" });
   const draft = adminQuestion(
-    birthdayPack,
+    examplePack,
     sliderQuestion({ id: "missing-scale", title: "Missing scale", prompt: "Estimate" }),
   );
   expect(draft?.question.answer.status).toBe("missing");
@@ -506,7 +507,7 @@ it("rehearses authored public fields without leaking answers, notes, truth or fu
       } else expect(preview.limitation).toContain("No placeholder values");
     }
   const response = await app.request(
-    "https://example.com/api/admin/content/birthday-draft/questions/favourite-pokemon/preview",
+    "https://example.com/api/admin/content/example-draft/questions/trivia-capital/preview",
     {},
     bindings,
   );
@@ -517,25 +518,21 @@ it("rehearses authored public fields without leaking answers, notes, truth or fu
   expect(data.question?.presentation).toBe("standard");
 });
 it("requires administrator access to previews and reports incomplete/placeholder mechanics honestly", async () => {
-  const base = "https://example.com/api/admin/content/birthday-draft/questions";
-  const unsupported = await app.request(
-    `${base}/christianity-branches/preview`,
-    {},
-    bindings,
-  );
+  const base = "https://example.com/api/admin/content/example-draft/questions";
+  const unsupported = await app.request(`${base}/true-fruits/preview`, {}, bindings);
   const multi = shared.adminQuestionPreviewSchema.parse(await unsupported.json());
   expect(multi.interactive).toBe(true);
   expect(multi.question).toMatchObject({ kind: "choice", outcome: "multiple" });
   expect(multi.question).not.toHaveProperty("correctOptionIds");
   const incomplete = await app.request(
-    `${base}/inflation-freddo/preview`,
+    `${base}/inflation-estimate/preview`,
     {},
     bindings,
   );
   const ready = shared.adminQuestionPreviewSchema.parse(await incomplete.json());
   expect(ready.question).toMatchObject({ kind: "slider", minimum: 5, maximum: 100 });
   const draft = questionPreview(
-    birthdayPack,
+    examplePack,
     sliderQuestion({ id: "missing-scale", title: "Missing scale", prompt: "Estimate" }),
   );
   expect(draft.question).toBeNull();
@@ -544,7 +541,7 @@ it("requires administrator access to previews and reports incomplete/placeholder
   expect(
     (
       await app.request(
-        `${base}/favourite-pokemon/preview`,
+        `${base}/trivia-capital/preview`,
         { headers: { origin: "https://other.example" } },
         bindings,
       )
@@ -553,7 +550,7 @@ it("requires administrator access to previews and reports incomplete/placeholder
   vi.mocked(administratorForRequest).mockResolvedValue(
     Response.json({ error: "unauthenticated" }, { status: 401 }),
   );
-  const denied = await app.request(`${base}/favourite-pokemon/preview`, {}, bindings);
+  const denied = await app.request(`${base}/trivia-capital/preview`, {}, bindings);
   expect(denied.status).toBe(401);
   expect(await denied.text()).not.toContain("options");
 });
@@ -561,7 +558,7 @@ it("requires administrator access to previews and reports incomplete/placeholder
 it("authenticates order writes, bounds chunked bodies and returns revision conflicts", async () => {
   const post = (body: string, origin = "https://example.com") =>
     app.request(
-      "https://example.com/api/admin/content/birthday/order",
+      "https://example.com/api/admin/content/example/order",
       { method: "POST", headers: { origin, "content-type": "application/json" }, body },
       bindings,
     );
@@ -575,10 +572,10 @@ it("authenticates order writes, bounds chunked bodies and returns revision confl
   expect(
     (await post(JSON.stringify({ ...input, padding: "x".repeat(17000) }))).status,
   ).toBe(400);
-  expect(updateBirthdayOrder).not.toHaveBeenCalled();
+  expect(updatePartyOrder).not.toHaveBeenCalled();
   expect((await post(JSON.stringify(input))).status).toBe(200);
-  expect(updateBirthdayOrder).toHaveBeenCalledWith(input, expect.any(Number));
-  updateBirthdayOrder.mockResolvedValueOnce({
+  expect(updatePartyOrder).toHaveBeenCalledWith(input, expect.any(Number));
+  updatePartyOrder.mockResolvedValueOnce({
     error: "invalid",
     message: "The running order changed in another tab.",
   });

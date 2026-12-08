@@ -24,7 +24,7 @@ export default defineConfig({
   ],
   webServer: {
     ...base.webServer,
-    command: "npm run preview -w @26/web",
+    command: "npm run preview -w @byoq/web",
     url: "http://localhost:4173",
     reuseExistingServer: false,
     timeout: 120_000,

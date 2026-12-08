@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { ChessGame } from "./chess-game";
 import { ChessGuide } from "./chess-guide";
 import { QuestionExperience } from "../play/question-experience";

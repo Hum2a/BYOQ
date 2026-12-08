@@ -1,7 +1,7 @@
 import "./analytics-explorer.css";
 import { useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import type { AnalyticsAnswer, RoomAnalytics } from "@26/shared";
+import type { AnalyticsAnswer, RoomAnalytics } from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import {
   ChoiceDistribution,

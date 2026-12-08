@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { trollCooldown, trollCooldownMs } from "@26/shared";
+import { trollCooldown, trollCooldownMs } from "@byoq/shared";
 
 describe("troll cooldown", () => {
   it("is ready before a guest has sent a troll", () => {

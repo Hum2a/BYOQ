@@ -1,6 +1,6 @@
 import { TextField } from "../ui/primitives";
 import { useState } from "react";
-import type { PlaySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
 import { SubmitButton } from "./controls/SubmitButton";
 import { roundSubmitState } from "./controls/submit-state";
 import { SliderField } from "./controls/Slider";

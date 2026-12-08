@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { LobbyPlayer } from "@26/shared";
+import type { LobbyPlayer } from "@byoq/shared";
 import { withClientApiKey } from "../api/client-key";
 
 /** One player as any screen draws them: nickname and profile photo URL. */

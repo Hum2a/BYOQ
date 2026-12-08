@@ -5,8 +5,8 @@
         "origins": [
           "http://localhost:5173",
           "http://localhost:4173",
-          "https://26-staging.humza.website",
-          "https://26.humza.website"
+          "https://byoq-staging.example.com",
+          "https://byoq.example.com"
         ],
         "methods": ["GET", "PUT", "HEAD"],
         "headers": ["Content-Type"]

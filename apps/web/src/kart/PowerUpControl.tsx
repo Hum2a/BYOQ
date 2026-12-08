@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { kartItemNames, type KartItem } from "@26/shared";
+import { kartItemNames, type KartItem } from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { usePrefersReducedMotion } from "../anim/use-reduced-motion";
 import { buzz } from "../device/haptics";

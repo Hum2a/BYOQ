@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const birthdayOrderSchema = z
+export const partyOrderSchema = z
   .object({
     revision: z.number().int().nonnegative(),
     ids: z
@@ -21,12 +21,12 @@ export const birthdayOrderSchema = z
       .max(20),
   })
   .strict();
-export type BirthdayOrder = z.infer<typeof birthdayOrderSchema>;
-export const saveBirthdayOrderSchema = z
+export type PartyOrder = z.infer<typeof partyOrderSchema>;
+export const savePartyOrderSchema = z
   .object({
     requestId: z.uuid(),
     expectedRevision: z.number().int().nonnegative(),
-    ids: birthdayOrderSchema.shape.ids,
+    ids: partyOrderSchema.shape.ids,
   })
   .strict();
 
@@ -39,7 +39,7 @@ export const adminContentSchema = z
           version: z.string(),
           release: z.enum(["draft", "released"]),
           illustrative: z.boolean(),
-          runningOrder: birthdayOrderSchema.optional(),
+          runningOrder: partyOrderSchema.optional(),
           questions: z.array(
             z
               .object({

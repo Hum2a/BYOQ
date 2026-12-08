@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import { kartAssetManifest, kartAssetManifestSchema } from "@26/shared";
+import { kartAssetManifest, kartAssetManifestSchema } from "@byoq/shared";
 import { checkKartAssets } from "./asset-readiness";
 
 it("rejects remote paths, stale manifests, duplicate assets and unknown metadata", () => {

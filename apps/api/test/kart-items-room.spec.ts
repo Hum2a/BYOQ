@@ -5,7 +5,7 @@ import { createSqlStore } from "../src/room/sql-store.ts";
 import { readKart, useKartItem } from "../src/questions/kart/kart.ts";
 import { questionFor } from "../src/questions/registry.ts";
 import { writeRoundState } from "../src/questions/round-state.ts";
-import { createKartPowers, createDrivingBody } from "@26/shared";
+import { createKartPowers, createDrivingBody } from "@byoq/shared";
 import { onAlarm } from "../src/room/lifecycle.ts";
 import { createGameStore } from "../src/questions/multiple-choice.ts";
 it("freezes an active bomb fuse through pause and eviction, then resolves it once on resumed active time", async () => {

@@ -25,7 +25,7 @@ it("lets a phone answer after a long run of drafts, and throttles a burst withou
         Upgrade: "websocket",
         Connection: "Upgrade",
         Origin: "http://example.com",
-        Cookie: `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`,
+        Cookie: `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`,
       },
     }),
   );
@@ -89,7 +89,7 @@ it("measures socket messages in bytes, so emoji cannot slip past the size limit"
         Upgrade: "websocket",
         Connection: "Upgrade",
         Origin: "http://example.com",
-        Cookie: `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`,
+        Cookie: `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`,
       },
     }),
   );

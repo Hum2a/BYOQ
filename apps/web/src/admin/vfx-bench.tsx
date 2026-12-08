@@ -8,7 +8,7 @@ import {
   type KartVfxPreset,
   kartVfxBudgets,
   kartVfxKinds,
-} from "@26/shared";
+} from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { EntryNotice } from "../ui/entry-frame";
 import { readKartPreview } from "./sections-api";

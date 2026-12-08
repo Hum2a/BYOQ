@@ -5,7 +5,7 @@ import type { ItemBox } from "./kart-powers.ts";
 
 /** Original 26 Park: sweeping 40m bends, wide straights and a gentle S section.
  * Geometry, road edge and walls have one source; no imported track/model asset. */
-export const parkTrackId = "26-park-v1" as const;
+export const parkTrackId = "park-v1" as const;
 export const parkRoadHalfWidth = 12;
 function centreline(): readonly (readonly [number, number])[] {
   const points: [number, number][] = [

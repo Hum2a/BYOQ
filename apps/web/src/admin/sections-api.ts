@@ -4,7 +4,7 @@ import {
   kartTracksSectionSchema,
   type KartTrackSelection,
   wordlePreviewResultSchema,
-  birthdayOrderSchema,
+  partyOrderSchema,
   adminContentSchema,
   adminMediaSchema,
   adminTrollsSchema,
@@ -15,7 +15,7 @@ import {
   type AdminQuestionDetail,
   type AdminContent,
   type AdminMedia,
-} from "@26/shared";
+} from "@byoq/shared";
 
 export { readSection } from "../api/read-data";
 import { readSection } from "../api/read-data";
@@ -34,7 +34,7 @@ export const saveRunningOrder = (request: {
   requestId: string;
   expectedRevision: number;
   ids: string[];
-}) => readSection("/api/admin/content/birthday/order", birthdayOrderSchema, request);
+}) => readSection("/api/admin/content/example/order", partyOrderSchema, request);
 export const readTrolls = (): Promise<AdminTrolls | { error: string }> =>
   readSection("/api/admin/trolls", adminTrollsSchema);
 export const readQuestion = (

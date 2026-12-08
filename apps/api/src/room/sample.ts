@@ -71,7 +71,7 @@ const wallPosts: [
   "shown" | "queued" | "pending",
   Record<string, number>,
 ][] = [
-  [0, "Happy birthday Humza!", "birthday", "shown", { fire: 9, love: 6, clap: 3 }],
+  [0, "Happy quiz night!", "party", "shown", { fire: 9, love: 6, clap: 3 }],
   [4, "Caught in the act", "wanted", "shown", { laugh: 4, skull: 2 }],
   [7, "The best one yet", "polaroid", "shown", { love: 2 }],
   [2, "Cake o'clock", "tabloid", "queued", {}],

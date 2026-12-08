@@ -14,7 +14,7 @@ import {
 } from "../../web/src/kart/drift-effects";
 import { themes, DEFAULT_THEME_ID } from "../../web/src/theme/themes";
 import { useGameStore } from "./upstream/store.js";
-import type { DrivingBody } from "@26/shared";
+import type { DrivingBody } from "@byoq/shared";
 import { useGraphicsTier } from "../../web/src/kart/graphics-preferences";
 import { graphicsProfiles } from "../../web/src/kart/graphics";
 import { SoloVfx } from "./SoloVfx";

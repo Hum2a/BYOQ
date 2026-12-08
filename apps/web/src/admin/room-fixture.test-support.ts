@@ -1,4 +1,4 @@
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 export const roomFixture: LobbySnapshot = {
   gameId: "ABCDEFGH",
   joinCode: "ABCDEF",

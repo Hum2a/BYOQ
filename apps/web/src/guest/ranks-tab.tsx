@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import NumberFlow from "@number-flow/react";
-import type { LobbySnapshot, PlaySnapshot } from "@26/shared";
+import type { LobbySnapshot, PlaySnapshot } from "@byoq/shared";
 import { PlayerAvatar } from "../ui/player-avatar";
 import "./ranks-tab.css";
 

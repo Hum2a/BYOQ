@@ -3,7 +3,7 @@ import {
   trendChangeSchema,
   type TrendChange,
   type TrendDisplay,
-} from "@26/shared";
+} from "@byoq/shared";
 
 /**
  * The host's answer-trend switches, stored on the room row: whether the

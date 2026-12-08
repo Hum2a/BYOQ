@@ -5,7 +5,7 @@ import {
   type WallFrame,
   type WallReaction,
   type WallSnapshot,
-} from "@26/shared";
+} from "@byoq/shared";
 import {
   wallClosedMessage,
   wallCooldownMessage,

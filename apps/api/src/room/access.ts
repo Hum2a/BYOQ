@@ -1,4 +1,4 @@
-import { adminSessionSchema, clientApiKeyHeader } from "@26/shared";
+import { adminSessionSchema, clientApiKeyHeader } from "@byoq/shared";
 import { presentBinding } from "../auth/bindings.ts";
 import { authFailure } from "../auth/http.ts";
 import { administratorForRequest } from "../auth/routes.ts";

@@ -344,5 +344,5 @@ function control(created: Awaited<ReturnType<typeof createRoom>>) {
 }
 
 function guestCookie(gameId: string, guest: { playerId: string; secret: string }) {
-  return `26_guest=${gameId}.${guest.playerId}.${guest.secret}`;
+  return `byoq_guest=${gameId}.${guest.playerId}.${guest.secret}`;
 }

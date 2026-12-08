@@ -1,7 +1,7 @@
 # Developer tools and live rehearsal
 
 Start locally with `npm run dev`, sign in at `/admin` and use **Fresh rehearsal**
-on Home or Rooms. Choose the demo or saved birthday running order, bot count,
+on Home or Rooms. Choose the demo or saved party running order, bot count,
 answer pace, participation and runner settings. **Start fresh rehearsal** creates
 an isolated room, opens the stage and starts the runner when its bots are connected.
 The birthday order must already be playable; no draft or answer key is invented.

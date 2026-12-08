@@ -29,7 +29,7 @@ it("shows committed course/history, sends the scoped receipted choice and links 
   );
   expect(await screen.findByText(/Saved course: Mario circuit/)).toBeTruthy();
   fireEvent.change(screen.getByLabelText("Course for this race"), {
-    target: { value: "26-park-v1" },
+    target: { value: "park-v1" },
   });
   update({
     ...playingFixture,
@@ -42,12 +42,12 @@ it("shows committed course/history, sends the scoped receipted choice and links 
   });
   expect(
     (screen.getByLabelText("Course for this race") as HTMLSelectElement).value,
-  ).toBe("26-park-v1");
+  ).toBe("park-v1");
   expect(screen.getByText(/Saved course: Mario circuit/)).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Save course" }));
   await waitFor(() =>
     expect(playRoom).toHaveBeenCalledWith(
-      expect.objectContaining({ action: "kart-track", kartTrack: "26-park-v1" }),
+      expect.objectContaining({ action: "kart-track", kartTrack: "park-v1" }),
     ),
   );
   expect(
@@ -65,9 +65,9 @@ it("sends the chosen laps with the course and shows the longer race window", asy
     phase: "lobby",
     kartLobby: {
       createdAt: 100,
-      trackId: "26-park-v1",
+      trackId: "park-v1",
       laps: 3,
-      history: [{ atMs: 200, trackId: "26-park-v1", laps: 3, source: "host" }],
+      history: [{ atMs: 200, trackId: "park-v1", laps: 3, source: "host" }],
     },
   });
   await mountControls(
@@ -90,7 +90,7 @@ it("sends the chosen laps with the course and shows the longer race window", asy
     expect(playRoom).toHaveBeenCalledWith(
       expect.objectContaining({
         action: "kart-track",
-        kartTrack: "26-park-v1",
+        kartTrack: "park-v1",
         kartLaps: 2,
         kartCpu: 3,
       }),
@@ -100,7 +100,7 @@ it("sends the chosen laps with the course and shows the longer race window", asy
 it("freezes controls after the start while preserving committed course and history", async () => {
   setupControls({
     ...playingFixture,
-    kartLobby: { createdAt: 100, trackId: "26-park-v1", history: [] },
+    kartLobby: { createdAt: 100, trackId: "park-v1", history: [] },
   });
   await mountControls(
     <>
@@ -131,13 +131,13 @@ it("keeps an unsaved choice through fresh-lobby snapshots and follows an accepte
     </>,
   );
   const select = screen.getByLabelText("Course for this race") as HTMLSelectElement;
-  fireEvent.change(select, { target: { value: "26-park-v1" } });
+  fireEvent.change(select, { target: { value: "park-v1" } });
   update({ ...lobby, stateVersion: lobby.stateVersion + 1 });
-  expect(select.value).toBe("26-park-v1");
+  expect(select.value).toBe("park-v1");
   fireEvent.click(screen.getByRole("button", { name: "Save course" }));
   await waitFor(() =>
     expect(playRoom).toHaveBeenCalledWith(
-      expect.objectContaining({ action: "kart-track", kartTrack: "26-park-v1" }),
+      expect.objectContaining({ action: "kart-track", kartTrack: "park-v1" }),
     ),
   );
   update({ ...lobby, kartLobby: { createdAt: 100, trackId: "party-ring-v1" } });

@@ -5,7 +5,7 @@ import {
   kartNeutral,
   type LobbySnapshot,
   type KartControls,
-} from "@26/shared";
+} from "@byoq/shared";
 import { KartDriverView } from "../kart/KartDriverView";
 import { KartCountdown } from "../kart/KartCountdown";
 import { TouchController } from "../kart/TouchController";

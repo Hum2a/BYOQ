@@ -6,7 +6,7 @@ import {
   publicTrendCard,
   selfTrendLines,
   type TrendControl,
-} from "@26/shared";
+} from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { PhoneTrends, StageTrends, TrendCardView } from "../play/trends";
 import { useAdminRoom } from "./room-provider";

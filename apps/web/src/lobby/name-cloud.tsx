@@ -1,5 +1,5 @@
 import type { ComponentProps, CSSProperties } from "react";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { PlayerAvatar, looksLikeBot, playerHue } from "../ui/player-avatar";
 import "./name-cloud.css";

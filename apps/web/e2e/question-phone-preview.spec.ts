@@ -4,9 +4,9 @@ test("a full-size phone preview supports signing in on another device", async ({
   page,
 }) => {
   test.setTimeout(90_000);
-  await page.goto("/admin/phone-preview/birthday-draft/favourite-pokemon");
+  await page.goto("/admin/phone-preview/example-draft/favourite-pokemon");
   await page.getByRole("link", { name: "Admin sign in →" }).click();
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -14,7 +14,7 @@ test("a full-size phone preview supports signing in on another device", async ({
     .click();
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(
-    /\/admin\/phone-preview\/birthday-draft\/favourite-pokemon$/,
+    /\/admin\/phone-preview\/example-draft\/favourite-pokemon$/,
   );
   await expect(page.getByRole("region", { name: "Question experience" })).toBeVisible();
 });
@@ -37,7 +37,7 @@ test("pack phone rehearsal draws real designs, isolates inputs and explains draf
   const retry = page.getByRole("button", { name: "Try again", exact: true });
   await expect(email.or(retry)).toBeVisible({ timeout: 20_000 });
   if (await retry.isVisible()) await retry.click();
-  await email.fill("humzab1711@hotmail.com");
+  await email.fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -153,7 +153,7 @@ test("pack phone rehearsal draws real designs, isolates inputs and explains draf
   expect(sockets).toEqual([]);
   const anonymous = await browser.newContext();
   const denied = await anonymous.request.get(
-    "http://localhost:4173/api/admin/content/birthday-draft/questions/favourite-pokemon/preview",
+    "http://localhost:4173/api/admin/content/example-draft/questions/favourite-pokemon/preview",
   );
   expect([401, 403]).toContain(denied.status());
   expect(await denied.text()).not.toContain("options");

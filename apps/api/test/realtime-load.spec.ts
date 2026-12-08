@@ -1,5 +1,5 @@
 import { env, runInDurableObject } from "cloudflare:test";
-import type { KartRaceView } from "@26/shared";
+import type { KartRaceView } from "@byoq/shared";
 import { describe, expect, it } from "vitest";
 import { withClientApiQuery } from "./client-api-key.ts";
 import { payloadDigest } from "../src/room/digest.ts";
@@ -486,11 +486,11 @@ function credentialCookie(
   role: "control" | "presentation",
 ): string {
   const value = role === "control" ? created.control : created.presentation;
-  return `26_room_${role}=${value.credentialId}.${value.secret}`;
+  return `byoq_room_${role}=${value.credentialId}.${value.secret}`;
 }
 
 function guestCookie(joined: { gameId: string; playerId: string; secret: string }) {
-  return `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
+  return `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
 }
 
 /** Mean race-tick lateness over the whole run, and how many ticks started over 250 ms late. */

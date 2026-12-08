@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from "react";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { KartDriversContext, type KartDrivers } from "./drivers-context";
 
 /** Makes each player's chosen driver available to the kart views below it. */

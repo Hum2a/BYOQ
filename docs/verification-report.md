@@ -112,7 +112,7 @@ These supersede the September command results above for the current code. Local 
 
 - `npm run test:unit`: 146 files, 588 tests passed.
 - `npm run typecheck`: passed.
-- API suite (`npm run safe-env -- npm run test -w @26/api`): 106 files, 552 tests passed. This is the first recorded full pass; the September run covered 33 files and 166 tests, and the failures listed below for `archive-room.spec.ts` no longer reproduce.
+- API suite (`npm run safe-env -- npm run test -w @byoq/api`): 106 files, 552 tests passed. This is the first recorded full pass; the September run covered 33 files and 166 tests, and the failures listed below for `archive-room.spec.ts` no longer reproduce.
 - Script tests (`npm run test:release`): passed.
 - `npm run build` (with secret stripping, artifact and content checks): passed.
 - `npx eslint .`: 0 errors, 27 warnings (`react-refresh/only-export-components`, development-only). Five files are not Prettier-formatted (unchanged pre-existing files).
@@ -219,8 +219,8 @@ the repository's default branch, `master`. It was pushed before either release.
 
 | Target     | Worker version                         | Public origin                    |
 | ---------- | -------------------------------------- | -------------------------------- |
-| Staging    | `7fc3c509-19bd-4010-a572-2886f6c0e5d8` | https://26-staging.humza.website |
-| Production | `930e1efb-2019-4827-b36f-ca319c404c0e` | https://26.humza.website         |
+| Staging    | `7fc3c509-19bd-4010-a572-2886f6c0e5d8` | https://byoq-staging.example.com |
+| Production | `930e1efb-2019-4827-b36f-ca319c404c0e` | https://byoq.example.com         |
 
 Both normal deployment scripts passed their environment builds, artifact scans,
 content preflights and generated target assertions. No migration or secret sync
@@ -235,7 +235,7 @@ errors and 23 warnings, with errors in unchanged wall files. The full format
 check still reports 101 unchanged files. Changed-file lint/format, the 403-test
 unit suite and selected Worker/browser checks above passed; the full API suite
 was not established. GitHub CI did not start because of the account's billing or
-spending limit ([release run](https://github.com/Hum2a/26/actions/runs/41193270942)).
+spending limit ([release run](https://github.com/example/byoq/actions/runs/41193270942)).
 
 ## 6 November 2026: browser suite (partial)
 

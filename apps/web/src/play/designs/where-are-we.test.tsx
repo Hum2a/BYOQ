@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { Browser } from "leaflet";
-import type { LobbySnapshot, PlaySnapshot } from "@26/shared";
+import type { LobbySnapshot, PlaySnapshot } from "@byoq/shared";
 import { GuestPlay } from "../guest-play";
 import { StagePlay } from "../stage-play";
 import { previewQuestions, previewReveal } from "./preview/fixtures";

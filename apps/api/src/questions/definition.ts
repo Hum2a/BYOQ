@@ -1,4 +1,4 @@
-import { contentLimits, type MapPin } from "@26/shared";
+import { contentLimits, type MapPin } from "@byoq/shared";
 
 /**
  * Server-side question documents. Guest JavaScript must not import this module.
@@ -44,7 +44,7 @@ export type MediaRef = {
 
 export type PackProfile = "illustrative" | "party";
 
-export type QuestionPackId = "demo" | "birthday";
+export type QuestionPackId = "demo" | "example";
 
 type AuthorFields = {
   id: string;
@@ -127,7 +127,7 @@ export type RankBody = {
   mode: "complete" | "partial";
   ties: "forbidden" | "shared";
   items: { id: string; label: string }[];
-  tiers: { id: string; label: string }[];
+  tiers: { id: string; label: string; image?: string }[];
 };
 
 /**
@@ -255,7 +255,7 @@ export type AuthoredFinale = AuthorFields &
 
 export type KartBody = {
   kind: "kart";
-  trackId: "party-ring-v1" | "mario-circuit-v1" | "26-park-v1";
+  trackId: "party-ring-v1" | "mario-circuit-v1" | "park-v1";
   /** Packs use the course window; kart-only lobbies multiply it by `laps`. */
   timeLimitMs: number;
   /** Only room-owned kart-lobby copies set this; packs stay one lap. */

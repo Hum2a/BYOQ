@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import type { KartRecap } from "@26/shared";
+import type { KartRecap } from "@byoq/shared";
 import { trialTime } from "./trial-time";
 import "./recap.css";
 

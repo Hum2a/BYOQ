@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { kartNeutral, type KartControls } from "@26/shared";
+import { kartNeutral, type KartControls } from "@byoq/shared";
 import {
   controlSteering,
   readKartGamepad,

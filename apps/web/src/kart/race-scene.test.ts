@@ -1,4 +1,4 @@
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { expect, it } from "vitest";
 import { kartRaceScene } from "./race-scene";
 

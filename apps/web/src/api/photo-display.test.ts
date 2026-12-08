@@ -24,9 +24,9 @@ it("selects the matching environment client API key by hostname for shared build
     VITE_CLIENT_API_KEY_STAGING: "staging-key",
     VITE_CLIENT_API_KEY_PRODUCTION: "production-key",
   };
-  expect(resolveConfiguredClientKey("26-staging.humza.website", env)).toBe(
+  expect(resolveConfiguredClientKey("byoq-staging.example.com", env)).toBe(
     "staging-key",
   );
-  expect(resolveConfiguredClientKey("26.humza.website", env)).toBe("production-key");
+  expect(resolveConfiguredClientKey("byoq.example.com", env)).toBe("production-key");
   expect(resolveConfiguredClientKey("localhost", env)).toBe("default-key");
 });

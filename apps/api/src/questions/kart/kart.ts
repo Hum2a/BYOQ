@@ -1,4 +1,4 @@
-import { kartFinishSchema, createDrivingBody } from "@26/shared";
+import { kartFinishSchema, createDrivingBody } from "@byoq/shared";
 import {
   kartInputSchema,
   kartStageModeSchema,
@@ -31,7 +31,7 @@ import {
   type KartItemRules,
   type KartHandling,
   type KartHandlingHistory,
-} from "@26/shared";
+} from "@byoq/shared";
 import {
   advance,
   type GameStore,

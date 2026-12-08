@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { drivingDriftLevel, type DrivingBody, type KartVfxPreset } from "@26/shared";
+import { drivingDriftLevel, type DrivingBody, type KartVfxPreset } from "@byoq/shared";
 import { createKartVfxPool, type VfxTone } from "../../web/src/kart/vfx-budget";
 import { createNativeKartVfx } from "../../web/src/kart/vfx-renderer";
 import { usePrefersReducedMotion } from "../../web/src/anim/use-reduced-motion";

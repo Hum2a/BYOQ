@@ -76,7 +76,7 @@ export const Wordmark = memo(function Wordmark() {
           <path d="M8 5.3v5.4M5.3 8h5.4" />
         </svg>
       </span>
-      26
+      BYOQ
     </p>
   );
 });

@@ -23,7 +23,7 @@ test("a fresh kart lobby goes directly to the Mario circuit with normal room con
 }) => {
   test.setTimeout(180_000);
   await page.goto("/admin");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -37,7 +37,7 @@ test("a fresh kart lobby goes directly to the Mario circuit with normal room con
     page.getByRole("heading", { name: "Kart-only lobby", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Start birthday game", exact: true }),
+    page.getByRole("button", { name: "Start party pack", exact: true }),
   ).toHaveCount(0);
   const code = (
     await page.locator(".admin-live-side .admin-side-code").innerText()
@@ -209,7 +209,7 @@ test("a fresh kart lobby goes directly to the Mario circuit with normal room con
     fullPage: true,
   });
   expect(publicFrames.join("\n")).not.toContain('"kartLobby"');
-  expect(publicFrames.join("\n")).not.toContain('"birthday-script"');
+  expect(publicFrames.join("\n")).not.toContain('"party-script"');
   await page.goto(liveUrl.replace(/\/live$/, ""));
   await expect(
     page.getByRole("heading", { name: "Kart-only lobby", exact: true }),

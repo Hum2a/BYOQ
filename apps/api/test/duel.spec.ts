@@ -81,7 +81,7 @@ describe("simultaneous duels and a spectated finale", () => {
     ).toBe(true);
     const paused = await connect(stub, created.gameId, guestCookie(opponentPlayer));
     await nextMatching(paused, (message) => message.kind === "snapshot");
-    expect((await send(paused, { name: "duel", value: 26 })).error).toBe(
+    expect((await send(paused, { name: "duel", value: 10 })).error).toBe(
       answerPausedMessage,
     );
     paused.close();
@@ -100,14 +100,14 @@ describe("simultaneous duels and a spectated finale", () => {
     expect((await send(playing, { name: "duel", value: "26" })).error).toBe(
       duelInvalidMessage,
     );
-    expect((await send(playing, { name: "duel", value: 26 })).accepted).toBe(true);
+    expect((await send(playing, { name: "duel", value: 10 })).accepted).toBe(true);
     expect((await send(playing, { name: "duel", value: 20 })).error).toBe(
       answerDuplicateMessage,
     );
     playing.close();
     await evictDurableObject(stub);
     const answered = await stub.snapshotFor("guest", opponentPlayer.playerId);
-    expect(answered.play?.selfAnswer).toEqual({ kind: "duel", value: 26 });
+    expect(answered.play?.selfAnswer).toEqual({ kind: "duel", value: 10 });
     expect(answered.play?.selfAward).toBeNull();
 
     const late = await join(stub, "Dara");
@@ -116,7 +116,7 @@ describe("simultaneous duels and a spectated finale", () => {
     expect((await stub.snapshotFor("guest", late.playerId)).play?.duel?.role).toBe(
       "late",
     );
-    expect((await send(lateSocket, { name: "duel", value: 26 })).error).toBe(
+    expect((await send(lateSocket, { name: "duel", value: 10 })).error).toBe(
       duelLateMessage,
     );
     lateSocket.close();
@@ -162,7 +162,7 @@ describe("simultaneous duels and a spectated finale", () => {
     for (const player of [amina, bilal]) {
       const socket = await connect(stub, created.gameId, guestCookie(player));
       await nextMatching(socket, (message) => message.kind === "snapshot");
-      expect((await send(socket, { name: "duel", value: 26 })).accepted).toBe(true);
+      expect((await send(socket, { name: "duel", value: 10 })).accepted).toBe(true);
       socket.close();
     }
     await reach(stub, created, "clash", "reveal");
@@ -217,14 +217,14 @@ describe("simultaneous duels and a spectated finale", () => {
     expect(
       (await send(closed, { name: "ballot", candidateId: bilal.playerId })).error,
     ).toBe(predictionClosedMessage);
-    expect((await send(closed, { name: "duel", value: 26 })).error).toBe(
+    expect((await send(closed, { name: "duel", value: 10 })).error).toBe(
       duelRoleMessage,
     );
     closed.close();
 
     const aminaSocket = await connect(stub, created.gameId, guestCookie(amina));
     await nextMatching(aminaSocket, (message) => message.kind === "snapshot");
-    expect((await send(aminaSocket, { name: "duel", value: 26 })).accepted).toBe(true);
+    expect((await send(aminaSocket, { name: "duel", value: 10 })).accepted).toBe(true);
     aminaSocket.close();
     const bilalSocket = await connect(stub, created.gameId, guestCookie(bilal));
     await nextMatching(bilalSocket, (message) => message.kind === "snapshot");
@@ -458,7 +458,7 @@ function guestCookie(joined: {
   playerId: string;
   secret: string;
 }): string {
-  return `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
+  return `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
 }
 
 async function connect(

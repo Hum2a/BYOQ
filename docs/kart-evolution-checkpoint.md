@@ -124,7 +124,7 @@ format/whitespace/results/hash and commit. Public practice/audio/offline still p
 
 ## Current verified stage — original 26 Park, 7 November 2026, 00:59 UTC
 
-Original26-park-v1 is implemented through the existing shared driving/lap/recovery/
+Originalpark-v1 is implemented through the existing shared driving/lap/recovery/
 items/projection/prediction/render paths and is available in isolated Admin rehearsal.
 It is not yet a public/live course choice. Catalogue v2 has all three courses,
 all80 starting/recovery slots, a finite actual3-second driving sample, real SVG/3D,
@@ -176,7 +176,7 @@ Earlier work-in-progress statuses below are historical and superseded.
 Last completed commits on master:87a540f and b35a993. Clean at wake; all14 prior
 foundation gates/hashes inspected, no owned queue running. Ordinary usage available
 (primary26%/secondary82% used). No credit purchase/redemption. Implementing saved
-next action: original26-park-v1 geometry through the existing shared engine and
+next action: originalpark-v1 geometry through the existing shared engine and
 actual Admin catalogue/collision/render previews. No public/live selection yet:
 public question track schema deliberately still accepts only the two existing IDs.
 Frozen live choice/old-client compatibility, hub modes, audio/offline remain next.

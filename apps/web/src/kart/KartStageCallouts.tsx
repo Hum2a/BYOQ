@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import type { KartRaceView } from "@26/shared";
+import type { KartRaceView } from "@byoq/shared";
 import { usePrefersReducedMotion } from "../anim/use-reduced-motion";
 import { stageCallouts, type StageCallout } from "./race-callouts";
 import { createRaceAudio, type RaceAudio, type RaceSound } from "./race-audio";

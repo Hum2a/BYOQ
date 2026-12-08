@@ -8,7 +8,7 @@ import {
   type LobbySnapshot,
   type WallFrame,
   type WallReaction,
-} from "@26/shared";
+} from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import {
   FramedPhoto,

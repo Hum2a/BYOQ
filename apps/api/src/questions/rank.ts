@@ -313,7 +313,11 @@ export function publicRankQuestion(
     ...(question.input ? { input: question.input } : {}),
     ties: question.ties,
     items: question.items.map((item) => ({ id: item.id, label: item.label })),
-    tiers: question.tiers.map((tier) => ({ id: tier.id, label: tier.label })),
+    tiers: question.tiers.map((tier) => ({
+      id: tier.id,
+      label: tier.label,
+      ...(tier.image ? { image: tier.image } : {}),
+    })),
   };
 }
 

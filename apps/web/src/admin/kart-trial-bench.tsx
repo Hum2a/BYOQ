@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createKartTrial, type KartTrial } from "@26/shared";
+import { createKartTrial, type KartTrial } from "@byoq/shared";
 import { KartTimeTrial } from "../kart/KartTimeTrial";
 import { KartTrialRecords } from "../kart/KartTrialRecords";
 import { emptyKartRecords } from "../kart/kart-records";

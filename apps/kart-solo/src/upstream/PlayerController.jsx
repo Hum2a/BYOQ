@@ -39,7 +39,7 @@ import {
   stepSlipstream,
   slipstreamPhase,
   slipstreamTuning,
-} from "@26/shared";
+} from "@byoq/shared";
 import {
   addKartRecord,
   browserKartRecordStorage,

@@ -69,7 +69,7 @@ describe("public results and email delivery", () => {
       token: "verify-token",
     });
     expect(message.text).toContain("verify=verify-token");
-    expect(message.text).not.toContain("26_guest");
+    expect(message.text).not.toContain("byoq_guest");
     expect(message.subject).toContain("Confirm");
   });
 
@@ -170,7 +170,7 @@ describe("public results and email delivery", () => {
       nowMs: Date.now(),
     });
     expect(guessed).toBe("invalid");
-    expect(sender.bodies[1]).not.toContain("26_guest");
+    expect(sender.bodies[1]).not.toContain("byoq_guest");
     expect(sender.bodies[1]).toContain("position 1");
   });
 });

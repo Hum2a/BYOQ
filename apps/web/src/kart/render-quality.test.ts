@@ -5,7 +5,7 @@ import {
   kartLookPresetSchema,
   kartLookPresets,
   neutralKartLook,
-} from "@26/shared";
+} from "@byoq/shared";
 import { gradeKartColour } from "./look-grade";
 import { kartLookPolicy } from "./look-policy";
 it("bypasses neutral at every quality and bounds the grading target without optional assets", () => {

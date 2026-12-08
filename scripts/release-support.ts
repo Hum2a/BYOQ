@@ -30,7 +30,7 @@ export type SecretCollection = {
   envText: string;
 };
 
-const GENERATED_WORKER_DIRECTORY = "26_humza_website_local";
+const GENERATED_WORKER_DIRECTORY = "byoq_local";
 
 export function resolveDeployableEnvironment(
   value: string | undefined,
@@ -71,7 +71,7 @@ export function resolveReleaseTargets(
 }
 
 export function publicHostname(environment: DeployableEnvironment): string {
-  return environment === "staging" ? "26-staging.humza.website" : "26.humza.website";
+  return environment === "staging" ? "byoq-staging.example.com" : "byoq.example.com";
 }
 
 export function publicOrigin(environment: DeployableEnvironment): string {
@@ -85,8 +85,7 @@ export function workerRelease(
   return {
     environment,
     cloudflareEnv: environment,
-    workerName:
-      environment === "staging" ? "26-humza-website-staging" : "26-humza-website",
+    workerName: environment === "staging" ? "byoq-staging" : "byoq",
     hostname: publicHostname(environment),
     origin: publicOrigin(environment),
     generatedConfigPath: path.join(
@@ -163,12 +162,12 @@ export function retargetGeneratedWorkerConfig(
   environment: DeployableEnvironment,
 ): GeneratedWorkerConfig {
   if (
-    config.name === "26-humza-website-local" ||
+    config.name === "byoq-local" ||
     (config.targetEnvironment !== "staging" &&
       config.targetEnvironment !== "production")
   ) {
     throw new Error(
-      "The generated Worker is still 26-humza-website-local. Build with CLOUDFLARE_ENV set before deploying.",
+      "The generated Worker is still byoq-local. Build with CLOUDFLARE_ENV set before deploying.",
     );
   }
   const parsed = parseJsonc<{
@@ -195,9 +194,9 @@ export function assertGeneratedWorkerConfig(
   config: GeneratedWorkerConfig,
   release: WorkerRelease,
 ): void {
-  if (config.name === "26-humza-website-local") {
+  if (config.name === "byoq-local") {
     throw new Error(
-      "The generated Worker is still 26-humza-website-local. Build with CLOUDFLARE_ENV set before deploying.",
+      "The generated Worker is still byoq-local. Build with CLOUDFLARE_ENV set before deploying.",
     );
   }
   if (config.name !== release.workerName) {
@@ -259,6 +258,6 @@ export function releaseCheckSteps(fullChecks: boolean): string[][] {
     ["run", "lint"],
     ["run", "test:release"],
   ];
-  if (fullChecks) steps.push(["run", "test", "-w", "@26/api"]);
+  if (fullChecks) steps.push(["run", "test", "-w", "@byoq/api"]);
   return steps;
 }

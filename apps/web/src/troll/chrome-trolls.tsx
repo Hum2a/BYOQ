@@ -55,7 +55,7 @@ const airdropFiles = [
   "IMG_0420.jpg",
   "your_baby_photos.zip",
   "Screenshot of your search history.png",
-  "humza_birthday_speech_DRAFT_47.docx",
+  "opening_remarks_DRAFT_47.docx",
   "definitely_not_a_virus.exe",
   "mum_voicenote_11min.m4a",
 ];

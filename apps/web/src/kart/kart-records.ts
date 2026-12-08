@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { kartTrialRecordSchema, type KartTrialRecord } from "@26/shared";
+import { kartTrialRecordSchema, type KartTrialRecord } from "@byoq/shared";
 
 export const kartRecordsKey = "26-kart-trials-v1";
 const schema = z

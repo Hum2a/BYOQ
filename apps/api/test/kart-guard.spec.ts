@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { PartyRoom } from "../src/room/party-room.ts";
-import { kartInputSchema, kartNeutral } from "@26/shared";
+import { kartInputSchema, kartNeutral } from "@byoq/shared";
 
 it("refuses practice lap or record claims in the room's driving intent", () => {
   const intent = { raceId: "race", sequence: 1, ...kartNeutral };

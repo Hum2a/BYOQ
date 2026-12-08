@@ -45,7 +45,7 @@ Per GPL-3.0 requirements:
 - Recipients have the same rights to use, modify, and distribute under GPL-3.0-or-later
 - No warranty is provided
 
-The 26 birthday game project uses Stockfish as a separate work; the entire project is not licensed under GPL. Only the Stockfish chess engine components are GPL-licensed.
+The 26 party pack project uses Stockfish as a separate work; the entire project is not licensed under GPL. Only the Stockfish chess engine components are GPL-licensed.
 
 ## Chess board artwork and sounds
 

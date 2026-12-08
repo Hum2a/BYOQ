@@ -149,7 +149,7 @@ describe("admin entry", () => {
   });
 
   it("signs a named agent in with an operator code without requesting an email", async () => {
-    const email = "codex.staging@agents.26.humza.invalid";
+    const email = "codex.staging@agents.byoq.invalid";
     vi.mocked(confirmEmailCode).mockResolvedValueOnce({ signedIn: true, email });
     mount("/admin/login?agent=1&returnTo=%2Fadmin%2Frooms");
     fireEvent.change(await screen.findByLabelText("Agent account email"), {
@@ -219,11 +219,11 @@ describe("admin entry", () => {
     "/admin/%2e%2e/join",
     "/admin/rooms?token=secret",
     "/admin\\evil",
-    "/admin/content/birthday-draft/question?token=secret",
-    "/admin/content/birthday-draft/../settings",
-    "/admin/content/birthday-draft/question/extra",
-    "/admin/phone-preview/birthday-draft/question?token=secret",
-    "/admin/phone-preview/birthday-draft/../settings",
+    "/admin/content/example-draft/question?token=secret",
+    "/admin/content/example-draft/../settings",
+    "/admin/content/example-draft/question/extra",
+    "/admin/phone-preview/example-draft/question?token=secret",
+    "/admin/phone-preview/example-draft/../settings",
   ])("rejects unsafe return path %s", (path) => {
     expect(safeAdminReturnTo(path)).toBe("/admin");
   });
@@ -233,13 +233,13 @@ describe("admin entry", () => {
     );
   });
   it("allows a question deep link after signing in", () => {
-    const path = "/admin/content/birthday-draft/favourite-pokemon";
+    const path = "/admin/content/example-draft/favourite-pokemon";
     expect(safeAdminReturnTo(path)).toBe(path);
     rememberAdminReturn(path);
     expect(localStorage.getItem("26-admin-return")).toBe(path);
   });
   it("allows a full-screen rehearsal after signing in on another device", () => {
-    const path = "/admin/phone-preview/birthday-draft/favourite-pokemon";
+    const path = "/admin/phone-preview/example-draft/favourite-pokemon";
     expect(safeAdminReturnTo(path)).toBe(path);
   });
 });

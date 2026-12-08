@@ -11,7 +11,7 @@ import {
   voteShares,
   type PlaySnapshot,
   type VoteShare,
-} from "@26/shared";
+} from "@byoq/shared";
 import { RosterAvatar } from "../ui/roster";
 import { useRoster } from "../ui/roster-context";
 import { QuestionOptionImage } from "./question-option-image";

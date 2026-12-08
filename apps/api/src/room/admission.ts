@@ -1,4 +1,4 @@
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { readRoundState, writeRoundState } from "../questions/round-state.ts";
 
 type Admission = NonNullable<LobbySnapshot["admission"]>;

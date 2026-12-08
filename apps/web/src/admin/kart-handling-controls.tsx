@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Link } from "react-router";
-import { kartHandlingNames, kartHandlingSchema } from "@26/shared";
+import { kartHandlingNames, kartHandlingSchema } from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { useAdminRoom } from "./room-provider";
 import { CommandFeedback } from "./command-feedback";

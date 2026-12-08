@@ -1,4 +1,4 @@
-import { clientApiKeyHeader, clientApiKeyQueryParam } from "@26/shared";
+import { clientApiKeyHeader, clientApiKeyQueryParam } from "@byoq/shared";
 import { describe, expect, it } from "vitest";
 import { app } from "../src/index.ts";
 import {
@@ -10,7 +10,7 @@ import {
 function testEnv(overrides: Partial<Env> = {}): Env {
   return {
     APP_ENV: "local",
-    ADMIN_EMAIL: "humzab1711@hotmail.com",
+    ADMIN_EMAIL: "admin@example.com",
     BETTER_AUTH_SECRET: "",
     BETTER_AUTH_URL: "",
     CLIENT_API_KEY: "",
@@ -21,7 +21,7 @@ function testEnv(overrides: Partial<Env> = {}): Env {
     R2_ACCESS_KEY_ID: "",
     R2_SECRET_ACCESS_KEY: "",
     EMAIL_TEST_RECIPIENT: "",
-    MEDIA_BUCKET_NAME: "26-humza-media-local",
+    MEDIA_BUCKET_NAME: "byoq-media-local",
     ASSETS: {
       fetch: () => Promise.resolve(new Response(null, { status: 404 })),
       connect: () => {

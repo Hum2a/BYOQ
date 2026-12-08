@@ -14,7 +14,7 @@ describe("deep skins", () => {
     for (const family of families) {
       expect(deepFamilies, family).toContain(family);
     }
-    expect(deepSkinFor(skinFor("26-basic"))).toEqual(plainDeep);
+    expect(deepSkinFor(skinFor("byoq-basic"))).toEqual(plainDeep);
   });
 
   it("makes families genuinely different, not just recoloured", () => {
@@ -29,7 +29,7 @@ describe("deep skins", () => {
   });
 
   it("writes the deep layer onto the document and adds one texture layer", () => {
-    applyTheme("humza-os");
+    applyTheme("host-os");
     const root = document.documentElement.dataset;
     expect(root).toMatchObject({
       type: "mono",
@@ -48,7 +48,7 @@ describe("deep skins", () => {
     expect(document.querySelector(".deep-texture")?.getAttribute("aria-hidden")).toBe(
       "true",
     );
-    applyTheme("26-basic");
+    applyTheme("byoq-basic");
     expect(document.documentElement.dataset.scene).toBe("none");
     expect(document.documentElement.dataset.texture).toBe("none");
   });

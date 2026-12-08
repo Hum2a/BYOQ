@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import NumberFlow from "@number-flow/react";
-import type { ChessControlSnapshot, ChessStageSnapshot } from "@26/shared";
+import type { ChessControlSnapshot, ChessStageSnapshot } from "@byoq/shared";
 import { Highlights, Progress } from "./chess-stage-extras";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { contentColours } from "../theme/themes";

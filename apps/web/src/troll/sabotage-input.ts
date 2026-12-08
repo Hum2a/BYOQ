@@ -44,7 +44,7 @@ export const autocorrections: Readonly<Record<string, string>> = {
   drink: "drank",
   food: "fud",
   definitely: "defiantly",
-  humza: "Hamza",
+  quiz: "kwiz",
   answer: "anser",
 };
 

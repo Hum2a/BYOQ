@@ -1,0 +1,26 @@
+---
+description: How to add BYOQ question packs from a plain-English prompt
+globs: apps/api/src/questions/**/*.ts
+alwaysApply: false
+---
+
+# BYOQ question packs
+
+BYOQ is a generic party quiz engine. Guests play on phones, a projector follows the room, and a host runs `/admin`. Questions are versioned TypeScript. There is no CMS.
+
+When the user says things like "add a question", "next question idea", "make a pack about …", or "who said it round with Alex and Sam":
+
+1. Read `docs/question-authoring.md` and `apps/api/src/questions/authoring.ts`.
+2. Put new files in `apps/api/src/questions/packs/<pack>/`. Duplicate `packs/example/` for a new event. Do not invent a second registry.
+3. Use an existing helper: `choiceQuestion`, `typedQuestion`, `sliderQuestion`, `rankQuestion`, `voteQuestion`, `guessQuestion`, `duelQuestion`, `finaleQuestion`, `wordleQuestion`, `mapGuessQuestion`, `kartQuestion`, `chessQuestion`.
+4. Id and filename are a stable lowercase slug with no running-order number.
+5. Apply defaults from `defaults.ts` for timings and points the user did not specify.
+6. Keep the user's wording. Record a material assumption in the question file only when it changes the mechanic.
+7. Unknown answers or assets use `{ missing: { code, name, detail } }`. Do not invent people, quotes, or photos.
+8. Import the question in that pack's `manifest.ts` `catalogue`. Add it to `order` only when it is ready and the user asked to include it.
+9. Event identity (party name, host, presenter, default theme) lives in `apps/api/src/questions/party-config.ts`. Speaker names for "Who said it?" / quote-sort come from the pack's `tiers`, not the design.
+10. Run `npm run content:check`.
+
+Do not copy personal facts about real people. Example pack names are placeholders (Alex, Sam). Demo pack prompts stay prefixed with "Illustrative demo:".
+
+Public snapshots must not include correct answers, scoring secrets, or future reveals.

@@ -11,7 +11,7 @@ import { damp } from "three/src/math/MathUtils.js";
 import { getDriftLevel } from "../constants.js";
 import { useGameStore } from "../store.js";
 import { Raycaster, Vector3 } from "three";
-import { kartAssetPaths } from "@26/shared";
+import { kartAssetPaths } from "@byoq/shared";
 import { vehiclePose } from "../../../../web/src/kart/vehicle-pose";
 import { SoloDriver } from "../../SoloDriver";
 const raycaster = new Raycaster();

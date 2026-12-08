@@ -1,5 +1,5 @@
 /**
- * Pure helpers for planning the birthday running order. Nothing here saves:
+ * Pure helpers for planning the party running order. Nothing here saves:
  * the host reviews a suggestion and presses Save as usual.
  */
 

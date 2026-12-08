@@ -4,7 +4,7 @@ import {
   kartHandlingSchema,
   kartNeutral,
   type KartControls,
-} from "@26/shared";
+} from "@byoq/shared";
 import { soloBotFrame } from "./bots-state";
 import { useGameStore } from "./upstream/store.js";
 

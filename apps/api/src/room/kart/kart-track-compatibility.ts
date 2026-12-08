@@ -3,7 +3,7 @@ import {
   kartTrackRefreshMessage,
   needsKartTrackUpdate,
   type LobbySnapshot,
-} from "@26/shared";
+} from "@byoq/shared";
 export function rejectOldKartTrackClient(
   request: Request,
   snapshot: LobbySnapshot,

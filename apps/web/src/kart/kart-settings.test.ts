@@ -5,7 +5,7 @@ import {
   kartSettingDefaults,
   kartSettingsSchema,
   resolveKartSettings,
-} from "@26/shared";
+} from "@byoq/shared";
 
 it("resolves absent settings to the defaults and keeps chosen ones", () => {
   expect(resolveKartSettings(undefined)).toEqual(kartSettingDefaults);

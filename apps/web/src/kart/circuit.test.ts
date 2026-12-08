@@ -7,7 +7,7 @@ import {
   defaultKartVfxPreset,
   parkRibbon,
   parkWalls,
-} from "@26/shared";
+} from "@byoq/shared";
 import { vfxRehearsalRace } from "./vfx-rehearsal";
 import {
   createCircuit,
@@ -41,7 +41,7 @@ it("builds the original park mesh and visible edge barriers from exactly the sha
       new THREE.Color(),
     ]),
   ) as Parameters<typeof createCircuit>[0];
-  const circuit = createCircuit(palette, true, "p", "26-park-v1");
+  const circuit = createCircuit(palette, true, "p", "park-v1");
   const road = circuit.scene.getObjectByName("kart-park-road") as THREE.Mesh;
   const positions = road.geometry.getAttribute("position"),
     normals = road.geometry.getAttribute("normal");
@@ -79,7 +79,7 @@ it("keeps original park geometry and procedural driving visible if the optional 
     palette,
     true,
     "p",
-    "26-park-v1",
+    "park-v1",
     undefined,
     (state) => trackStates.push(state),
     0,
@@ -87,7 +87,7 @@ it("keeps original park geometry and procedural driving visible if the optional 
   );
   const view = projectKartRace(
     createKartRace("park-fallback", [{ playerId: "p", name: "Stand-in" }], {
-      trackId: "26-park-v1",
+      trackId: "park-v1",
     }),
     "p",
     0,
@@ -575,7 +575,7 @@ describe("kart name tags", () => {
     const twoDrivers = projectKartRace(
       createKartRace("labels", [
         { playerId: "a", name: "Amina" },
-        { playerId: "b", name: "Baseer" },
+        { playerId: "b", name: "Sam" },
       ]),
       null,
       100,

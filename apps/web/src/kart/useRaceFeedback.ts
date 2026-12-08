@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { KartRaceView } from "@26/shared";
+import type { KartRaceView } from "@byoq/shared";
 import { buzz } from "../device/haptics";
 import {
   createRaceAudio,

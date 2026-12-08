@@ -1,7 +1,7 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "26-humza-website-local",
-  "account_id": "e6d408ebc85e159e6e22ee963641d342",
+  "name": "byoq-local",
+  // Leave account_id unset. Wrangler uses CLOUDFLARE_ACCOUNT_ID or `wrangler login`.
   "main": "./src/index.ts",
   "compatibility_date": "2026-09-22",
   "compatibility_flags": ["nodejs_compat"],
@@ -13,7 +13,7 @@
   // matching command for staging/production after updating that secret).
   "vars": {
     "APP_ENV": "local",
-    "ADMIN_EMAIL": "humzab1711@hotmail.com,adenreh@gmail.com",
+    "ADMIN_EMAIL": "you@example.com",
     "BETTER_AUTH_SECRET": "",
     "BETTER_AUTH_URL": "",
     "DATABASE_URL": "",
@@ -22,14 +22,14 @@
     "R2_ACCOUNT_ID": "",
     "R2_ACCESS_KEY_ID": "",
     "R2_SECRET_ACCESS_KEY": "",
-    "MEDIA_BUCKET_NAME": "26-humza-media-local",
+    "MEDIA_BUCKET_NAME": "byoq-media-local",
     "EMAIL_TEST_RECIPIENT": "",
     "CLIENT_API_KEY": "",
   },
   "r2_buckets": [
     {
       "binding": "MEDIA_BUCKET",
-      "bucket_name": "26-humza-media-local",
+      "bucket_name": "byoq-media-local",
     },
   ],
   "assets": {
@@ -56,11 +56,11 @@
   "env": {
     "staging": {
       "observability": { "enabled": true },
-      "name": "26-humza-website-staging",
+      "name": "byoq-staging",
       "workers_dev": false,
       "routes": [
         {
-          "pattern": "26-staging.humza.website",
+          "pattern": "byoq-staging.example.com",
           "custom_domain": true,
         },
       ],
@@ -72,7 +72,7 @@
       },
       "vars": {
         "APP_ENV": "staging",
-        "MEDIA_BUCKET_NAME": "26-humza-media-staging",
+        "MEDIA_BUCKET_NAME": "byoq-media-staging",
       },
       "secrets": {
         "required": [
@@ -92,7 +92,7 @@
       "r2_buckets": [
         {
           "binding": "MEDIA_BUCKET",
-          "bucket_name": "26-humza-media-staging",
+          "bucket_name": "byoq-media-staging",
         },
       ],
       "images": {
@@ -101,11 +101,11 @@
     },
     "production": {
       "observability": { "enabled": true },
-      "name": "26-humza-website",
+      "name": "byoq",
       "workers_dev": false,
       "routes": [
         {
-          "pattern": "26.humza.website",
+          "pattern": "byoq.example.com",
           "custom_domain": true,
         },
       ],
@@ -117,7 +117,7 @@
       },
       "vars": {
         "APP_ENV": "production",
-        "MEDIA_BUCKET_NAME": "26-humza-media",
+        "MEDIA_BUCKET_NAME": "byoq-media",
       },
       "secrets": {
         "required": [
@@ -136,7 +136,7 @@
       "r2_buckets": [
         {
           "binding": "MEDIA_BUCKET",
-          "bucket_name": "26-humza-media",
+          "bucket_name": "byoq-media",
         },
       ],
       "images": {

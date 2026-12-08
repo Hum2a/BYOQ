@@ -1,5 +1,5 @@
 import NumberFlow from "@number-flow/react";
-import type { ChessHighlights, ChessStageSnapshot } from "@26/shared";
+import type { ChessHighlights, ChessStageSnapshot } from "@byoq/shared";
 import { motion, AnimatePresence } from "motion/react";
 import { PlayerAvatar } from "../ui/player-avatar";
 

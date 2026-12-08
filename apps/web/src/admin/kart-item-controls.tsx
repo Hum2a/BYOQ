@@ -5,7 +5,7 @@ import {
   kartItemNames,
   type KartItem,
   type KartItemRules,
-} from "@26/shared";
+} from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { useAdminRoom } from "./room-provider";
 import { CommandFeedback } from "./command-feedback";

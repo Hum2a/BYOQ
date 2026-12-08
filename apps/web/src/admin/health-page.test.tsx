@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
-import { createKartRace, projectKartRace, type RoomDiagnostics } from "@26/shared";
+import { createKartRace, projectKartRace, type RoomDiagnostics } from "@byoq/shared";
 vi.mock("./rooms-api", () => ({ readAdminRoom: vi.fn() }));
 vi.mock("../live/room-socket", () => ({ openRoomSocket: vi.fn() }));
 vi.mock("../live/room-api", () => ({ playRoom: vi.fn(), issueTransfer: vi.fn() }));

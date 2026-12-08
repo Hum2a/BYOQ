@@ -207,7 +207,7 @@ describe("recoverable admin rooms", () => {
             Upgrade: "websocket",
             Connection: "Upgrade",
             Origin: "http://example.com",
-            Cookie: `26_room_control=${resumed.control.credentialId}.${resumed.control.secret}`,
+            Cookie: `byoq_room_control=${resumed.control.credentialId}.${resumed.control.secret}`,
           }),
         },
       ),

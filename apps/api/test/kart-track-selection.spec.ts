@@ -1,6 +1,6 @@
 import { env, evictDurableObject, runInDurableObject } from "cloudflare:test";
 import { expect, it } from "vitest";
-import { kartOpenRaceMs } from "@26/shared";
+import { kartOpenRaceMs } from "@byoq/shared";
 import { payloadDigest } from "../src/room/digest.ts";
 import { chooseKartLobbyTrack } from "../src/room/kart/kart-lobby.ts";
 import { createSqlStore } from "../src/room/sql-store.ts";
@@ -22,12 +22,12 @@ async function lobby() {
   };
 }
 it("persists a receipted choice once, freezes the room-owned script, preserves packs and refuses changes after start", async () => {
-  const before = await env.ROOM_CODE_REGISTRY.getByName("codes").birthdayOrder();
+  const before = await env.ROOM_CODE_REGISTRY.getByName("codes").partyOrder();
   const { room, credential, now } = await lobby();
   const command = {
     ...credential,
     action: "kart-track",
-    kartTrack: "26-park-v1",
+    kartTrack: "park-v1",
     requestId: crypto.randomUUID(),
     nowMs: now + 1,
   };
@@ -40,7 +40,7 @@ it("persists a receipted choice once, freezes the room-owned script, preserves p
     (await room.hostAction({ ...command, kartTrack: "mario-circuit-v1" })).ok,
   ).toBe(false);
   const control = await room.snapshotFor("control");
-  expect(control.kartLobby?.trackId).toBe("26-park-v1");
+  expect(control.kartLobby?.trackId).toBe("park-v1");
   expect(control.kartLobby?.history).toHaveLength(1);
   for (const role of ["stage", "guest"] as const)
     expect((await room.snapshotFor(role)).kartLobby).toBeUndefined();
@@ -55,10 +55,10 @@ it("persists a receipted choice once, freezes the room-owned script, preserves p
     ).ok,
   ).toBe(true);
   const stage = await room.snapshotFor("stage");
-  expect(stage.play?.kart?.trackId).toBe("26-park-v1");
+  expect(stage.play?.kart?.trackId).toBe("park-v1");
   expect(stage.play?.question).toMatchObject({
     kind: "kart",
-    trackId: "26-park-v1",
+    trackId: "park-v1",
     timeLimitMs: 180000,
   });
   await runInDurableObject(room, (_instance, state) => {
@@ -77,17 +77,15 @@ it("persists a receipted choice once, freezes the room-owned script, preserves p
       })
     ).ok,
   ).toBe(false);
-  expect(await env.ROOM_CODE_REGISTRY.getByName("codes").birthdayOrder()).toEqual(
-    before,
-  );
+  expect(await env.ROOM_CODE_REGISTRY.getByName("codes").partyOrder()).toEqual(before);
 });
 it("validates again in the domain and uses the selected ring clock without accumulating version suffixes", async () => {
   const { room, credential, now } = await lobby();
   await runInDurableObject(room, (_instance, state) => {
     expect(() => chooseKartLobbyTrack(state.storage.sql, "unknown", now)).toThrow();
-    expect(() => chooseKartLobbyTrack(state.storage.sql, "26-park-v1", NaN)).toThrow();
+    expect(() => chooseKartLobbyTrack(state.storage.sql, "park-v1", NaN)).toThrow();
   });
-  for (const track of ["26-park-v1", "mario-circuit-v1", "party-ring-v1"])
+  for (const track of ["park-v1", "mario-circuit-v1", "party-ring-v1"])
     expect(
       (
         await room.hostAction({
@@ -132,7 +130,7 @@ it("saves laps with the course, scales the race window, replays once and refuses
   const command = {
     ...credential,
     action: "kart-track",
-    kartTrack: "26-park-v1",
+    kartTrack: "park-v1",
     kartLaps: 3,
     requestId: crypto.randomUUID(),
     nowMs: now + 1,
@@ -148,11 +146,11 @@ it("saves laps with the course, scales the race window, replays once and refuses
   await runInDurableObject(room, (_instance, state) => {
     // The domain checks again, whoever calls it.
     expect(() =>
-      chooseKartLobbyTrack(state.storage.sql, "26-park-v1", now + 2, 5 as never),
+      chooseKartLobbyTrack(state.storage.sql, "park-v1", now + 2, 5 as never),
     ).toThrow();
   });
   const control = await room.snapshotFor("control");
-  expect(control.kartLobby).toMatchObject({ trackId: "26-park-v1", laps: 3 });
+  expect(control.kartLobby).toMatchObject({ trackId: "park-v1", laps: 3 });
   expect(control.kartLobby?.history?.at(-1)).toMatchObject({ laps: 3 });
   expect(control.questionSetVersion).toMatch(/-p1l3$/);
   expect(
@@ -180,7 +178,7 @@ it("saves laps with the course, scales the race window, replays once and refuses
   const cpuCommand = {
     ...cpuLobby.credential,
     action: "kart-track",
-    kartTrack: "26-park-v1",
+    kartTrack: "park-v1",
     kartCpu: 3,
     requestId: crypto.randomUUID(),
     nowMs: cpuLobby.now + 1,
@@ -222,7 +220,7 @@ it("saves laps with the course, scales the race window, replays once and refuses
   await single.room.hostAction({
     ...single.credential,
     action: "kart-track",
-    kartTrack: "26-park-v1",
+    kartTrack: "park-v1",
     requestId: crypto.randomUUID(),
     nowMs: single.now + 1,
   });
@@ -233,7 +231,7 @@ it("refreshes old sockets before any park snapshot/patch/frame and keeps capable
   await room.hostAction({
     ...credential,
     action: "kart-track",
-    kartTrack: "26-park-v1",
+    kartTrack: "park-v1",
     requestId: crypto.randomUUID(),
     nowMs: now + 1,
   });
@@ -292,7 +290,7 @@ it("refreshes old sockets before any park snapshot/patch/frame and keeps capable
   const view = await room.snapshotFor("stage");
   const rejected = rejectOldKartTrackClient(new Request("https://example.com"), view)!;
   expect(rejected.status).toBe(409);
-  expect(await rejected.text()).not.toContain("26-park-v1");
+  expect(await rejected.text()).not.toContain("park-v1");
   expect(
     rejectOldKartTrackClient(
       new Request("https://example.com", { headers: { "x-26-kart-tracks": "2" } }),

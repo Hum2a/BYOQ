@@ -1,4 +1,4 @@
-import type { NormalisedDeviceReport } from "@26/shared";
+import type { NormalisedDeviceReport } from "@byoq/shared";
 import { presentStats, type StatsSource } from "./aggregate.ts";
 import {
   selectFunFacts,

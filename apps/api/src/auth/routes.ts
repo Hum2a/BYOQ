@@ -9,7 +9,7 @@ import {
   presentationStatusSchema,
   roomCommandStubSchema,
   roomCredentialRoleSchema,
-} from "@26/shared";
+} from "@byoq/shared";
 import type { Hono } from "hono";
 import {
   authBindingsFromEnv,

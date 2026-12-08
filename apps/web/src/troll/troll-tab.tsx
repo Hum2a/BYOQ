@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Icon } from "@iconify/react/dist/offline";
-import { formatPhaseClock, trollCooldownMs, type LobbySnapshot } from "@26/shared";
+import { formatPhaseClock, trollCooldownMs, type LobbySnapshot } from "@byoq/shared";
 import { buzz } from "../device/haptics";
 import { useCooldownSeconds } from "../live/use-cooldown";
 import { uploadVoiceClip } from "../media/media-transfer";

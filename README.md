@@ -1,39 +1,14 @@
-# 26.humza.website
+# BYOQ — Bring Your Own Questions
 
-> **One birthday. One big screen. Everyone plays.**
->
-> A hosted party quiz for Humza’s 26th — Baseer presents, Humza runs the show, and guests play individually on their phones.
+A hosted party quiz engine: guests play on their phones, a projector follows the room, and a host runs the show from `/admin`. Fork it, fill in your own questions, and deploy it on your Cloudflare account.
 
-[Get started](#local-app) · [Browse the docs](docs/README.md) · [Night of](docs/night-of.md) · [Event runbook](docs/event-runbook.md) · [Build progress](docs/build-progress.md)
+| Play                            | Present                     | Control              |
+| :------------------------------ | :-------------------------- | :------------------- |
+| Guests join on phones (`/play`) | Projector stage (`/screen`) | Host desk (`/admin`) |
 
-| Play                        | Present                        | Control                                      |
-| :-------------------------- | :----------------------------- | :------------------------------------------- |
-| Guests join on their phones | The projector follows the room | The host manages and rehearses from `/admin` |
+Mechanics include multiple choice, polls, sliders, typed answers, rankings, quote-sort (“Who said it?”), votes, map guess, Wordle, chess, kart, trolls, and a photo wall. The shipped **example pack** is fake trivia plus one of each round type, with placeholder names (Alex, Sam).
 
-Humza's birthday party game. One Cloudflare Worker serves the React app and the API. Locally, an administrator can open a lobby, guests can play the illustrative pack, and the stage can follow the room. After deploy, staging is https://26-staging.humza.website and production is https://26.humza.website. Print [docs/night-of.md](docs/night-of.md) for the night. Deployment and rehearsal detail are in [docs/deployment.md](docs/deployment.md) and [docs/event-runbook.md](docs/event-runbook.md).
-
-The product requirements are in [docs/party-game-plan.md](docs/party-game-plan.md). The build sequence is in [docs/build-prompts.md](docs/build-prompts.md). Progress is in [docs/build-progress.md](docs/build-progress.md).
-
-<details>
-<summary>On this page</summary>
-
-- [Requirements](#requirements)
-- [Local app](#local-app)
-- [Checks](#checks)
-- [Administrator sign-in](#administrator-sign-in)
-- [Configuration](#configuration)
-- [Release commands](#release-commands)
-- [Agent instructions](#agent-instructions)
-- [Secrets](#secrets)
-
-</details>
-
-## Requirements
-
-- Node.js 22.12 or newer
-- npm 11
-
-## Local app
+## Quick start
 
 ```bash
 npm install
@@ -41,18 +16,25 @@ npm run setup
 npm run dev
 ```
 
-`npm run setup` prepares this machine. It installs dependencies, creates the gitignored environment files, generates a local client API key when one is missing, copies agent instructions, generates Worker types, installs Playwright Chromium, then migrates and seeds the local database. An existing local key is left unchanged. Staging and production files only gain missing keys. The command does not deploy or upload secrets.
-
 Open http://localhost:5173
 
-| Route         | What you should see                                                 |
-| ------------- | ------------------------------------------------------------------- |
-| `/`           | Guest phone. Enter a join code and a nickname to join a lobby.      |
-| `/host`       | Projector shell with a countdown preview.                           |
-| `/admin`      | Administrator magic-link sign-in. Local mail stays on this machine. |
-| `/r/ABCDEFGH` | A results shell for an example id. No archive is loaded.            |
+| Route     | What you should see                               |
+| --------- | ------------------------------------------------- |
+| `/`       | Guest phone. Join with a code and a nickname.     |
+| `/screen` | Projector. Pair with the code from Live controls. |
+| `/admin`  | Host sign-in. Local mail stays on this machine.   |
 
-`npm run dev` uses the Cloudflare Vite plugin, so the page and `/api/health` come from the same local Worker. The health line is a development check. It does not mean a player has joined.
+`npm run setup` installs dependencies, creates gitignored environment files from the example templates, generates a local client API key when one is missing, copies agent instructions, generates Worker types, then migrates and seeds the local database. It does not deploy.
+
+## Write questions
+
+1. Duplicate or edit `apps/api/src/questions/packs/example/`.
+2. Add `apps/api/src/questions/packs/<pack>/<id>.ts` using a helper in `apps/api/src/questions/authoring.ts`.
+3. Register it on `catalogue` in `manifest.ts`. Put the id in `order` when it is ready to play.
+4. Set the party name, host, presenter, and default theme in `apps/api/src/questions/party-config.ts`.
+5. Run `npm run content:check`. Optionally `npm run content:export` for offline answer keys.
+
+Coding agents: see [AGENTS.md](AGENTS.md), [docs/question-authoring.md](docs/question-authoring.md), and `.cursor/rules/byoq-packs.mdc`.
 
 ## Checks
 
@@ -60,100 +42,40 @@ Open http://localhost:5173
 npm run typecheck
 npm run lint
 npm run format:check
-npm test
+npm run test:unit
+npm run test -w @byoq/api
+npm run content:check
 npm run build
-npx playwright install chromium
-npm run smoke
 ```
 
-`npm run lint` runs ESLint and `scripts/check-structure.mjs` (folder allowlists and import boundaries). `npm run build` creates the production assets and then checks that the output does not contain secret files and that the web gzip budget still holds. `npm run smoke` opens the preview at http://localhost:4173 and needs that build first.
+`npm run lint` includes folder allowlists. `npm run build` also runs the web gzip budget check.
 
-`npm run preview` serves the production build locally.
+## Deploy your own (Cloudflare)
 
-## Administrator sign-in
+1. Create a Cloudflare account and run `npx wrangler login`.
+2. Copy `apps/api/.dev.vars.example` → `apps/api/.dev.vars` (and `.staging` / `.production` as needed). Fill secrets locally; never commit them.
+3. Copy `.env.example` the same way. `npm run env:sync` can create missing files without overwriting values.
+4. Edit `apps/api/wrangler.jsonc`: worker names, custom domains (`example.com` placeholders), and R2 bucket names. Leave `account_id` unset so Wrangler uses your login or `CLOUDFLARE_ACCOUNT_ID`.
+5. Provision Neon (auth/archive), R2 (photos), and Resend (magic links) for your account. Bindings are named in `wrangler.jsonc`.
+6. Seed an administrator: set `ADMIN_EMAIL` and run `npm run auth:seed -- --env local` (and the matching command after uploading staging/production secrets).
+7. Deploy with `npm run deploy:staging` or `npm run deploy:prod` when you are ready. This repository does not ship a Cloudflare account, zone, or Durable Object id.
 
-Local development uses the administrator address in `apps/api/.dev.vars`. When that file has `DATABASE_URL`, `npm run dev` uses the Neon development branch. With no `DATABASE_URL`, local auth uses PGlite. With no Resend key, the sign-in link is listed on `/admin` after you request it. A Resend key also needs `RESEND_FROM`, or the send fails and the inbox is not used. Open the confirmation page and press Sign in. Opening the page does not consume the link. During `npm run dev` and `npm run preview`, the administrator and room-credential API routes run in Node. The Worker still serves the pages and the other API routes.
-
-```bash
-npm run auth:migrate -- --env local
-npm run auth:seed -- --env local
-```
-
-Each command names one environment and reads only that environment's vars file. Local reads `apps/api/.dev.vars` and uses the Neon development branch when `DATABASE_URL` is set. Staging and production read their own files and their own Neon branches. They do not use the local inbox.
+See [docs/deployment.md](docs/deployment.md) for the secret list and Worker names.
 
 ## Configuration
 
-Runtime configuration is a Worker binding. The app reads `c.env.APP_ENV`. It does not keep a `process.env` singleton.
+| Environment | How it is selected                                            | `APP_ENV`    |
+| ----------- | ------------------------------------------------------------- | ------------ |
+| Local       | Top level of `apps/api/wrangler.jsonc`, used by `npm run dev` | `local`      |
+| Staging     | `CLOUDFLARE_ENV=staging` at build time                        | `staging`    |
+| Production  | `CLOUDFLARE_ENV=production` at build time                     | `production` |
 
-| Environment | How it is selected                                                         | `APP_ENV`    |
-| ----------- | -------------------------------------------------------------------------- | ------------ |
-| Local       | Top level of `apps/api/wrangler.jsonc`, used by `npm run dev`              | `local`      |
-| Staging     | `CLOUDFLARE_ENV=staging` at build time, then deploy the generated config   | `staging`    |
-| Production  | `CLOUDFLARE_ENV=production` at build time, only when a deploy is requested | `production` |
+One Worker serves the React app and the API. Durable Object classes are `PartyRoom` and `RoomCodeRegistry`.
 
-One Worker serves the React app and the API. `npm run deploy:staging` and `npm run deploy:prod` each publish both in a single `wrangler deploy`. Staging is https://26-staging.humza.website. Production is https://26.humza.website. Those hostnames are Worker custom domains. `workers.dev` is off for the remote environments.
+## License
 
-`wrangler.jsonc` pins Humza's personal Cloudflare `account_id`. It binds two SQLite Durable Object classes, `PartyRoom` and `RoomCodeRegistry`. Staging and production repeat those bindings, bind the remote R2 buckets, require the secret list in [docs/deployment.md](docs/deployment.md), and declare an `IMAGES` binding. The `humza.website` zone must be on that account before a deploy can attach the custom domains. Do not deploy the local build to staging.
+MIT. See [LICENSE](LICENSE). Copyright BYOQ contributors.
 
-Passing `--env` only on `wrangler deploy` does not retarget a Vite build. The deploy scripts set `CLOUDFLARE_ENV`, confirm the generated worker name, then deploy that file. Commands, rollback, migrations, and the missing account setup are in [docs/deployment.md](docs/deployment.md). The night-of sheet is [docs/night-of.md](docs/night-of.md). Rehearsal and recovery detail are in [docs/event-runbook.md](docs/event-runbook.md).
+## Contributing
 
-## Release commands
-
-**Recommended:** Use `bash release.sh` for production releases. It enforces clean working tree, version bumping, and runs all checks.
-
-These commands read `apps/api/.dev.vars.staging` or `apps/api/.dev.vars.production`. They do not print secret values. `--env both` runs staging and then production.
-
-| Command                        | What it does                                                                                       | Notes                                            |
-| ------------------------------ | -------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `npm run secrets-sync:staging` | Upload the required Worker secrets for staging                                                     |                                                  |
-| `npm run secrets-sync:prod`    | Upload the required Worker secrets for production                                                  | Not covered by deploy/full production guards     |
-| `npm run secrets-sync:both`    | Staging secrets, then production secrets                                                           | Not covered by deploy/full production guards     |
-| `npm run db:migrate:dev`       | Auth and archive migrations on the Neon development branch, or PGlite when `DATABASE_URL` is blank |                                                  |
-| `npm run db:migrate:staging`   | Auth and archive migrations against the staging database                                           |                                                  |
-| `npm run db:migrate:prod`      | Auth and archive migrations against the production database                                        | Not covered by deploy/full production guards     |
-| `npm run deploy:staging`       | Build and deploy to staging (skips test suite; use `--checks` to opt in)                           |                                                  |
-| `npm run deploy:prod`          | Build and deploy to production (skips test suite; use `--checks` to opt in)                        | **Requires clean master, outside freeze period** |
-| `npm run deploy:both`          | Build once, deploy staging then production (skips test suite; use `--checks` to opt in)            | **Requires clean master, outside freeze period** |
-| `npm run deploy:staging:full`  | Full test suite, staging migrate, then build and deploy with secrets attached                      |                                                  |
-| `npm run deploy:prod:full`     | Full test suite, production migrate, then build and deploy with secrets attached                   | **Requires clean master, outside freeze period** |
-| `npm run deploy:both:full`     | Full test suite, migrate staging & production, build once and deploy both with secrets attached    | **Requires clean master, outside freeze period** |
-
-Add `-- --dry-run` to a secrets-sync or deploy command to check the package or secret names without uploading. A dry-run full release skips migrations.
-
-**Production deploy/full safeguards:** `deploy:prod`, `deploy:both`, `deploy:prod:full`, `deploy:both:full` enforce:
-
-- Clean working tree (no uncommitted changes)
-- Master branch (no feature branches)
-- Freeze period check (20 Nov 00:00 to 22 Nov 12:00 UTC) unless `--override-freeze`
-
-**Note:** `secrets-sync` and standalone `migrate` (`db:migrate:*`) do not call `assertDeployAllowed`. They have no freeze or git checks, so run their production forms deliberately. Raw vendor commands such as `npx wrangler deploy` or `npx wrangler secret put` bypass every safeguard here.
-
-Example production deploy: `npm run deploy:prod`
-
-`bash release.sh --deploy=production` is the recommended wrapper: it requires master and a clean tree before bumping the version, then sets `SKIP_GIT_CHECK=true` on the deploy invocation so generated check artefacts do not fail the later git check. Freeze still applies. Direct `npm run deploy:*` routes keep the git check for a real production deploy; staging deploys and `--dry-run` do not read git. There is no `release.sh --skip-git-check` flag. Set `SKIP_GIT_CHECK=true` only from a trusted wrapper that has already enforced clean master.
-
-Do not deploy the local build to staging. The script refuses a generated name of `26-humza-website-local`.
-
-## Agent instructions
-
-`.agents` is the source of truth for coding-agent rules, skills, and the shared exclusion list. Edit those files, then run `npm run agents:sync`. The command copies them into the files Cursor, Antigravity, Claude, ChatGPT, and Copilot read. Those generated directories are gitignored; run the command after a clone. Destinations are listed in [.agents/README.md](.agents/README.md).
-
-Performance and workflow rules (`55-agent-workflow`, `60-perf-*`) tell agents how to keep ~80 guest phones and the projector feeling instant. After a web build, `npm run budget:web` checks Vite gzip budgets in `scripts/web-bundle-budget.json`.
-
-## Secrets
-
-`apps/api/.dev.vars.example` and `.env.example` list names that later stages may need. They contain no secrets.
-
-- Run `npm run env:sync` to create or update the per-environment files: `apps/api/.dev.vars`, `apps/api/.dev.vars.staging`, `apps/api/.dev.vars.production`, `.env.local`, `.env.staging`, and `.env.production`. Existing values are preserved; only missing keys are added.
-- Run `npm run client-api-key:rotate -- --env local` to generate the paired `CLIENT_API_KEY` and `VITE_CLIENT_API_KEY` values. Restart dev or rebuild after rotation. The same command works for staging and production; then run `npm run secrets-sync:staging` or upload `CLIENT_API_KEY` with Wrangler.
-- Do not commit `.dev.vars`, `.env`, or credential files. They are gitignored.
-- Fill in secrets only on your machine or in the deployed Worker environment.
-- Deployed secrets are set with `npm run secrets-sync:staging` or `npx wrangler secret put NAME --env staging` for this project only. The names are listed in [docs/deployment.md](docs/deployment.md). Do not put values in the bundle or in git. Staging and production `vars` do not contain empty secret placeholders, because an empty var would replace a secret on the next deploy.
-
-Regenerate Worker types after changing bindings:
-
-```bash
-npm run cf-typegen
-```
-
-aden was here
+See [CONTRIBUTING.md](CONTRIBUTING.md).

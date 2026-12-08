@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import type { LobbySnapshot } from "@26/shared";
-import { edOrHumzaPreloadPaths } from "./designs/ed-or-humza-photos";
+import type { LobbySnapshot } from "@byoq/shared";
+import { quoteSortPreloadPaths } from "./designs/quote-sort-photos";
 
 const requested = new Set<string>();
 
@@ -30,8 +30,8 @@ export function questionImages(
   surface: "phone" | "stage" = "phone",
 ): string[] {
   const question = snapshot?.play?.question;
-  if (question?.presentation === "ed-or-humza") {
-    return edOrHumzaPreloadPaths(surface);
+  if (question?.presentation === "quote-sort" && question.kind === "rank") {
+    return quoteSortPreloadPaths(question, surface);
   }
   if (question?.kind === "map-guess") return question.image ? [question.image.src] : [];
   if (!question || !("options" in question) || !Array.isArray(question.options)) {

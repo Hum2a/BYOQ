@@ -1,13 +1,13 @@
 import { env, evictDurableObject, runInDurableObject } from "cloudflare:test";
 import { expect, it } from "vitest";
-import { kartOpenRaceMs } from "@26/shared";
+import { kartOpenRaceMs } from "@byoq/shared";
 import { payloadDigest } from "../src/room/digest.ts";
 import { applyHostAction } from "../src/room/host-actions.ts";
 import { assertKartLobbyAction } from "../src/room/kart/kart-lobby.ts";
 
 it("creates a durable kart-only lobby once without changing the birthday order", async () => {
   const registry = env.ROOM_CODE_REGISTRY.getByName("codes");
-  const before = await registry.birthdayOrder();
+  const before = await registry.partyOrder();
   const input = {
     requestId: crypto.randomUUID(),
     kind: "kart" as const,
@@ -19,18 +19,18 @@ it("creates a durable kart-only lobby once without changing the birthday order",
   await evictDurableObject(registry);
   expect(await registry.createLobby(input)).toEqual(created);
   expect((await registry.createLobby({ ...input, kind: "party" })).ok).toBe(false);
-  expect(await registry.birthdayOrder()).toEqual(before);
+  expect(await registry.partyOrder()).toEqual(before);
   const room = env.PARTY_ROOM.getByName(created.result.gameId);
   await evictDurableObject(room);
   const host = await room.snapshotFor("control");
   expect(host.kartLobby).toEqual({ createdAt: Date.parse(input.now) });
   expect(host.phase).toBe("lobby");
   expect(host.players).toHaveLength(0);
-  expect(host.questionSetVersion).toMatch(/^kart-birthday-r0-/);
+  expect(host.questionSetVersion).toMatch(/^kart-party-r0-/);
   await runInDurableObject(room, (_instance, state) => {
     for (const action of [
       "start-demo",
-      "start-birthday",
+      "start-party",
       "start-kart-rehearsal",
       "start-fixture",
       "developer-configure",
@@ -43,7 +43,7 @@ it("creates a durable kart-only lobby once without changing the birthday order",
     const view = await room.snapshotFor(audience);
     expect(view.kartLobby).toBeUndefined();
     expect(view.mode).toBe("kart");
-    expect(JSON.stringify(view)).not.toContain("birthday-script");
+    expect(JSON.stringify(view)).not.toContain("party-script");
     expect(JSON.stringify(view)).not.toContain("notes");
   }
 });

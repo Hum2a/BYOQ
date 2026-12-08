@@ -1,6 +1,6 @@
-import type { AppEnvironment } from "@26/shared";
+import type { AppEnvironment } from "@byoq/shared";
 
-const agentDomain = "agents.26.humza.invalid";
+const agentDomain = "agents.byoq.invalid";
 const agentName = /^[a-z][a-z0-9-]{0,31}$/;
 
 export function agentAdminEmail(environment: AppEnvironment, name: string) {

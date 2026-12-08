@@ -6,7 +6,7 @@ import {
   courseEnabled,
   courseFeaturePose,
   type CourseFeature,
-} from "@26/shared";
+} from "@byoq/shared";
 import { themes, DEFAULT_THEME_ID } from "../../web/src/theme/themes";
 import { useGameStore } from "./upstream/store.js";
 

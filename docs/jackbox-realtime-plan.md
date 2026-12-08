@@ -407,7 +407,7 @@ The phases are ordered so each one is measurable, and so the biggest risk to eve
 **Borrowed from Jackbox:** `preloadImagesInCurrentMovie` (VRAM), FMOD banks loaded per game, and pre-rendered video.
 
 1. **Preload the next question's assets.** While question _k_ is in reveal or podium, send question _k+1_'s asset manifest to the stage, and to phones for option images. Preload with `new Image()` / `decode()` and `<link rel=preload>`.
-   - The server already knows the running order (`questions/packs/birthday/manifest.ts`).
+   - The server already knows the running order (`questions/packs/example/manifest.ts`).
 2. **Decode stage audio early.** Decode stage sound cues (`stage/audio.ts`) into `AudioBuffer`s at stage load. Keep one unlocked `AudioContext`, since Jackbox's equivalent is loading an FMOD bank once.
 3. **Warm the kart.** Fetch the GLB, the Draco decoder and textures in the lobby before the race, with a hidden "warming" step. A first-race hitch is the classic party-game stutter.
 4. **Cache.** Use long-lived cache headers and hashed names for static assets, so a reconnecting phone never re-downloads them. Vite already hashes names; check the Worker headers.

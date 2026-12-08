@@ -1,7 +1,7 @@
 import { env, runInDurableObject } from "cloudflare:test";
 import { encode } from "jpeg-js";
 import { expect, it } from "vitest";
-import { driverStyles } from "@26/shared";
+import { driverStyles } from "@byoq/shared";
 import { withClientApiQuery } from "./client-api-key.ts";
 import { finaliseUpload, type MediaBook } from "../src/media/finalise.ts";
 import { localJpegPhoto } from "../src/media/photo.ts";
@@ -73,7 +73,7 @@ async function connect(stub: Stub, gameId: string, player: Player) {
         Upgrade: "websocket",
         Connection: "Upgrade",
         Origin: "http://example.com",
-        Cookie: `26_guest=${player.gameId}.${player.playerId}.${player.secret}`,
+        Cookie: `byoq_guest=${player.gameId}.${player.playerId}.${player.secret}`,
       },
     }),
   );

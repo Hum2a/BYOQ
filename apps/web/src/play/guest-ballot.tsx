@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { useDesignMotion } from "./designs/kit";
 import { useState } from "react";
-import type { PlaySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
 import { OptionText } from "./controls/OptionText";
 import { SubmitButton } from "./controls/SubmitButton";
 import { Button, TextField } from "../ui/primitives";

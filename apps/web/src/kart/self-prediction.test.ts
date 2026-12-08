@@ -7,7 +7,7 @@ import {
   createDrivingBody,
   parkTrackId,
   reduceKart,
-} from "@26/shared";
+} from "@byoq/shared";
 import { createSelfPrediction } from "./self-prediction";
 
 const gas = { steer: 0, gas: true, brake: false, drift: false };

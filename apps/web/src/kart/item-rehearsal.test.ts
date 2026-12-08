@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { movingItemRehearsal, noTargetHomingRehearsal } from "./item-rehearsal";
-import { restoreKartProjectiles } from "@26/shared";
+import { restoreKartProjectiles } from "@byoq/shared";
 it("rehearses the actual no-target homing boost with a visibly finished stand-in", () => {
   const sample = noTargetHomingRehearsal();
   expect(sample.actors[1]!.status).toBe("FINISHED");

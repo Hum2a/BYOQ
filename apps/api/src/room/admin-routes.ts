@@ -3,7 +3,7 @@ import {
   analyticsQuestionIdSchema,
   gameIdSchema,
   lobbySnapshotSchema,
-} from "@26/shared";
+} from "@byoq/shared";
 import type { Hono } from "hono";
 import { z } from "zod";
 import {
@@ -24,7 +24,7 @@ import { rejectOldKartTrackClient } from "./kart/kart-track-compatibility.ts";
 // This cookie is a location hint, never authority. Every read verifies control
 // credentials against the selected room; tampering cannot select another room.
 export function selectedRoomCookie(gameId: string): string {
-  return `26_admin_room=${gameId}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${Math.floor(credentialLifetimeMs("control") / 1000)}`;
+  return `byoq_admin_room=${gameId}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${Math.floor(credentialLifetimeMs("control") / 1000)}`;
 }
 
 function selectedRoom(request: Request): string | undefined {
@@ -32,8 +32,8 @@ function selectedRoom(request: Request): string | undefined {
     .get("cookie")
     ?.split(";")
     .map((part) => part.trim())
-    .find((part) => part.startsWith("26_admin_room="))
-    ?.slice("26_admin_room=".length);
+    .find((part) => part.startsWith("byoq_admin_room="))
+    ?.slice("byoq_admin_room=".length);
   const parsed = gameIdSchema.safeParse(raw);
   return parsed.success ? parsed.data : undefined;
 }

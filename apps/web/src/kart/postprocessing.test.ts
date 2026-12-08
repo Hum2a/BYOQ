@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import * as THREE from "three";
-import { neutralKartLook, kartLookPresets, kartLookPresetSchema } from "@26/shared";
+import { neutralKartLook, kartLookPresets, kartLookPresetSchema } from "@byoq/shared";
 import { createNativeKartLook } from "./look-renderer";
 function fixture() {
   let target: THREE.WebGLRenderTarget | null = null;

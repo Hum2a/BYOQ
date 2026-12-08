@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { clientApiKeyHeader, clientApiKeyQueryParam } from "@26/shared";
+import { clientApiKeyHeader, clientApiKeyQueryParam } from "@byoq/shared";
 
 const devVarsPath = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),

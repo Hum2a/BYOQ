@@ -6,7 +6,7 @@ const ChessRehearsal = lazy(() =>
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Link, useParams, useSearchParams } from "react-router";
-import type { LobbySnapshot, PlaySnapshot } from "@26/shared";
+import type { LobbySnapshot, PlaySnapshot } from "@byoq/shared";
 import { rehearsalPhase, rehearsalPlay } from "./question-rehearsal";
 import { ControllerRoot } from "../controller/ControllerRoot";
 import { PhoneShell } from "../guest/phone-shell";

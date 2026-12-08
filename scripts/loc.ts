@@ -524,7 +524,7 @@ export function classifyFeature(posixPath: string, role: Role): string {
         posixPath,
       )) ||
     (posixPath.startsWith("apps/web/e2e/") &&
-      /(wordle|question|play|pokemon|ed-or-humza)/.test(posixPath))
+      /(wordle|question|play|pokemon|quote-sort)/.test(posixPath))
   ) {
     return "play & questions";
   }
@@ -1076,7 +1076,7 @@ function printDefaultSummary(stats: FileStat[], options: CliOptions): void {
       ? (sumCounts(testStats).code / sumCounts(appStats).code).toFixed(2)
       : "0.00";
 
-  console.log("26.humza.website — In-Depth Lines of Code");
+  console.log("byoq.example.com — In-Depth Lines of Code");
   console.log("==========================================");
   console.log(
     `Test-to-App code ratio: ${testToAppRatio}x  (${formatNumber(sumCounts(testStats).code)} test LOC / ${formatNumber(sumCounts(appStats).code)} app LOC)`,
@@ -1201,7 +1201,7 @@ function printFilteredView(filtered: FileStat[], options: CliOptions): void {
     .filter(Boolean)
     .join(" ");
 
-  console.log(`26.humza.website — Filtered LOC (${filterDesc || "all"})`);
+  console.log(`byoq.example.com — Filtered LOC (${filterDesc || "all"})`);
   console.log("=".repeat(56));
 
   if (filtered.length === 0) {

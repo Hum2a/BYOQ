@@ -4,7 +4,7 @@
 
 `/screen` and the compatible `/host` open projector setup. Connect with the room code in the browser where admin opened that room, or pair the projector from Live controls. Both paths use the room’s presentation credential.
 
-`/presenter` is Baseer’s phone view. Pair it from the presenter card in Live controls to see the lobby, read the current question and cue the next beat. It uses the existing room socket with a dedicated presenter credential.
+`/presenter` is the presenter phone view. Pair it from the presenter card in Live controls to see the lobby, read the current question and cue the next beat. It uses the existing room socket with a dedicated presenter credential.
 
 Setup separates connection, optional local sound and presentation. Present is enabled after the stage socket connects. Full screen is a separate optional setup action; refusal does not stop presentation. F requests full screen while presenting; M toggles optional sound. Escape, leaving browser full screen, or the accessible Projector setup button returns to setup and restores keyboard focus. Space, P, H, D and O have no host-command/diagnostic wiring on this page. Admin owns the quiz.
 

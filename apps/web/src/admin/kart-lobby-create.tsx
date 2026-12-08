@@ -44,7 +44,7 @@ export function KartLobbyCreate() {
       <p>
         Create a fresh join-code lobby for one to three laps and up to 80 racers. Mario
         circuit is the default; choose a course and its time limit in Live controls
-        before Start kart race. Guests join before the start. The birthday running order
+        before Start kart race. Guests join before the start. The party running order
         stays as it is.
       </p>
       <Button disabled={busy} onClick={() => void create()}>

@@ -1,7 +1,7 @@
 import { withClientApiKey } from "../api/client-key";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { motion, useReducedMotion } from "motion/react";
 import { Icon } from "@iconify/react/dist/offline";
 import { Button } from "../ui/primitives";

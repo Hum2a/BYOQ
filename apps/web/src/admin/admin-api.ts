@@ -6,7 +6,7 @@ import {
   type AdminSession,
   type DevInbox,
   type MagicLinkAcceptance,
-} from "@26/shared";
+} from "@byoq/shared";
 import { clientApiHeaders } from "../api/client-key.ts";
 
 /** `transient` means the server was not reached; trying again may succeed. */

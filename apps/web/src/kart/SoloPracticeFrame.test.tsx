@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { SoloPracticeFrame } from "./SoloPracticeFrame";
-import { defaultKartVfxPreset, kartLookPresets } from "@26/shared";
+import { defaultKartVfxPreset, kartLookPresets } from "@byoq/shared";
 afterEach(() => vi.unstubAllGlobals());
 it("sends cloned look tuning without refetching or replacing the same authorised face", async () => {
   const fetcher = vi.fn(

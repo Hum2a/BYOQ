@@ -1,4 +1,4 @@
-import type { AppEnvironment } from "@26/shared";
+import type { AppEnvironment } from "@byoq/shared";
 import { isAgentAdministrator, isAgentIdentity } from "./agent-identity.ts";
 
 declare global {
@@ -32,7 +32,7 @@ export function presentBinding(value: string | undefined): string | undefined {
  * a single address is still valid. Staging and production set the same
  * binding as a Cloudflare secret.
  */
-export const defaultLocalAdminEmails = "humzab1711@hotmail.com,adenreh@gmail.com";
+export const defaultLocalAdminEmails = "admin@example.com,admin@example.com";
 
 /**
  * Parses ADMIN_EMAIL as a comma-separated allow-list of administrator

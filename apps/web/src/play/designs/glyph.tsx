@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
-import { emptyWordleBoard, type WordleBoard, type WordleMark } from "@26/shared";
+import { emptyWordleBoard, type WordleBoard, type WordleMark } from "@byoq/shared";
 import { Button, Disclosure, TextField } from "../../ui/primitives";
 import { PhoneDock } from "../../controller/phone-dock";
 import type { PresentationProps } from "../presentation";

@@ -130,7 +130,7 @@ export function createAuth(
           if (type !== "sign-in" || !allowedAdmins.has(email.toLowerCase())) return;
           await input.email.send({
             to: email,
-            subject: "Sign in to 26",
+            subject: "Sign in to BYOQ",
             text: [
               `Your sign-in code: ${otp}`,
               "Enter this code on the admin sign-in page. It expires after five minutes.",
@@ -150,7 +150,7 @@ export function createAuth(
           confirm.searchParams.set("token", token);
           await input.email.send({
             to: email,
-            subject: "Sign in to 26",
+            subject: "Sign in to BYOQ",
             text: [
               `Your sign-in code: ${code}`,
               "Enter this code on the admin sign-in page, or open your secure link below.",

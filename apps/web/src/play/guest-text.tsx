@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { PlaySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
 import { SubmitButton } from "./controls/SubmitButton";
 import { TextField } from "../ui/primitives";
 

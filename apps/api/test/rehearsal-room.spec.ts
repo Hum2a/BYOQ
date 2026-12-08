@@ -1,7 +1,7 @@
 import { env, evictDurableObject, runInDurableObject } from "cloudflare:test";
 import { expect, it } from "vitest";
 import { withClientApiQuery } from "./client-api-key.ts";
-import { defaultRehearsalConfig } from "@26/shared";
+import { defaultRehearsalConfig } from "@byoq/shared";
 import { payloadDigest } from "../src/room/digest.ts";
 import { createGameStore } from "../src/questions/multiple-choice.ts";
 import { onAlarm, notePresence } from "../src/room/lifecycle.ts";
@@ -71,7 +71,7 @@ it("creates a persistent isolated rehearsal, validates again and keeps host tool
 });
 
 it("still runs the birthday pack with bots in a dedicated rehearsal", async () => {
-  const { stub, command } = await setup(true, { pack: "birthday", botCount: 2 });
+  const { stub, command } = await setup(true, { pack: "example", botCount: 2 });
   const input = command("developer-run");
   const started = await stub.hostAction(input);
   expect(started.ok).toBe(true);
@@ -79,7 +79,7 @@ it("still runs the birthday pack with bots in a dedicated rehearsal", async () =
   expect(await stub.hostAction(input)).toEqual(started);
   const snapshot = await stub.snapshotFor("control");
   expect(snapshot.phase).toBe("intro");
-  expect(snapshot.developerTools?.rehearsal?.config.pack).toBe("birthday");
+  expect(snapshot.developerTools?.rehearsal?.config.pack).toBe("example");
   expect(snapshot.developerTools?.bots).toHaveLength(2);
   expect(snapshot.players).toHaveLength(2);
 });

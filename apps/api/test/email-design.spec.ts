@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import { renderPartyEmail, emailPresentation } from "@26/emails";
+import { renderPartyEmail, emailPresentation } from "@byoq/emails";
 import { verificationMessage, resultsMessage } from "../src/results/messages.ts";
 import { createEmail } from "../src/auth/create-email.ts";
 import type { AuthBindings } from "../src/auth/bindings.ts";
@@ -16,7 +16,7 @@ vi.mock("resend", () => ({
 it("renders responsive code/link, verification and results emails with accessible live text", async () => {
   const fixtures = [
     {
-      subject: "Sign in to 26",
+      subject: "Sign in to BYOQ",
       text: "Your sign-in code: 123456\n\nEnter this code on the admin sign-in page.\n\nConfirm sign-in for 26: https://26.example/admin/confirm?token=stand-in\n\nExpires in five minutes.",
     },
     verificationMessage({
@@ -39,7 +39,7 @@ it("renders responsive code/link, verification and results emails with accessibl
     const html = await renderPartyEmail(fixture);
     expect(html).toContain('lang="en-GB"');
     expect(html).toContain("@media only screen");
-    expect(html).toContain("26.humza.website");
+    expect(html).toContain("byoq.example.com");
     expect(html).toContain('href="https://26.example/');
     expect(html).not.toContain("<script");
     expect(html).not.toContain("<img");

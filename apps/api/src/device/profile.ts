@@ -1,4 +1,4 @@
-import type { NormalisedDeviceReport } from "@26/shared";
+import type { NormalisedDeviceReport } from "@byoq/shared";
 
 /**
  * Read-only queries over the existing device report for easter eggs.

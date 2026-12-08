@@ -53,7 +53,7 @@ export function SoloChessPage() {
       </a>
       <div className="solo-chess-board">
         <p className="entry-eyebrow">Solo practice</p>
-        <h1>Chess vs the Humza bot</h1>
+        <h1>Chess vs the house bot</h1>
         <p>You are White. 1+0, about 1425. No room, no party points.</p>
         <ChessGame
           key={snapshot.gameId}

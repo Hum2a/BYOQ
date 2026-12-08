@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { payloadDigest } from "../src/room/digest.ts";
 import { createSqlStore } from "../src/room/sql-store.ts";
 import { toPlayable } from "../src/questions/authoring.ts";
-import { completeAWordle } from "../src/questions/packs/birthday/complete-a-wordle.ts";
+import { wordleParty } from "../src/questions/packs/example/wordle-party.ts";
 import {
   acceptWordleGuess,
   readWordleBoard,
@@ -31,7 +31,7 @@ it("persists each board, isolates guests, restores after eviction and scores onl
     now: new Date().toISOString(),
   });
   if (!first.ok || !second.ok) throw new Error("Guests must join");
-  const question = toPlayable(completeAWordle);
+  const question = toPlayable(wordleParty);
   if (question?.kind !== "wordle") throw new Error("Wordle must be ready");
   const now = Date.now();
   await runInDurableObject(stub, async (_instance, state) => {
@@ -93,19 +93,19 @@ it("persists each board, isolates guests, restores after eviction and scores onl
       expect(snapshot?.reveal).toBeNull();
       expect(snapshot?.hostResponses ?? []).toEqual([]);
       expect(JSON.stringify(snapshot?.question)).not.toContain("VULGY");
-      expect(JSON.stringify(snapshot)).not.toContain("APPLE");
+      expect(JSON.stringify(snapshot)).not.toContain("VULGY");
     }
     store.writeRoom({ ...clock, paused: true });
     expect(
-      acceptWordleGuess(sql, store, first.playerId, "VULGY", now, question).ok,
+      acceptWordleGuess(sql, store, first.playerId, "APPLE", now, question).ok,
     ).toBe(false);
     store.writeRoom({ ...clock, hold: "controller" });
     expect(
-      acceptWordleGuess(sql, store, first.playerId, "VULGY", now, question).ok,
+      acceptWordleGuess(sql, store, first.playerId, "APPLE", now, question).ok,
     ).toBe(false);
     store.writeRoom(clock);
     expect(
-      acceptWordleGuess(sql, store, first.playerId, "VULGY", now + 120_000, question)
+      acceptWordleGuess(sql, store, first.playerId, "APPLE", now + 120_000, question)
         .ok,
     ).toBe(false);
   });

@@ -7,7 +7,7 @@ import {
   type KartFinish,
   type KartRaceView,
   type LobbySnapshot,
-} from "@26/shared";
+} from "@byoq/shared";
 import { GuestKart } from "../kart/GuestKart";
 import { Button } from "../ui/primitives";
 

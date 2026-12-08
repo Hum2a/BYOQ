@@ -4,7 +4,7 @@ import {
   exportKartVfxPreset,
   kartVfxPresetSchema,
   type KartPresentation,
-} from "@26/shared";
+} from "@byoq/shared";
 import { createKartVfxPool, type VfxActor } from "./vfx-budget";
 
 const actor = (number = 1): VfxActor => ({

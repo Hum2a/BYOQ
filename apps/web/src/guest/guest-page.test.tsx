@@ -8,7 +8,7 @@ import {
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, expect, it, vi } from "vitest";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { openRoomSocket } from "../live/room-socket";
 import { playingFixture, playerId, secondId } from "../admin/controls.test-support";
 import { GuestPage } from "./guest-page";
@@ -377,7 +377,7 @@ it("submits chess moves in quiz mode without quiz pending banners and shows the 
         id: "chess-battle",
         index: 1,
         total: 1,
-        prompt: "Play 1-minute blitz against the Humza bot!",
+        prompt: "Play 1-minute blitz against the house bot!",
         points: 40,
         illustrative: false,
         attribution: "never",

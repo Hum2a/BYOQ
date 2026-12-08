@@ -52,19 +52,19 @@ const sharedPurityRestriction = {
 const noChessOrTroll = {
   group: ["**/src/chess/**", "**/src/troll/**"],
   message:
-    "Kart must not import chess or troll internals. Shared types go through @26/shared.",
+    "Kart must not import chess or troll internals. Shared types go through @byoq/shared.",
 };
 
 const noKartOrTroll = {
   group: ["**/src/kart/**", "**/src/troll/**"],
   message:
-    "Chess must not import kart or troll internals. Shared types go through @26/shared.",
+    "Chess must not import kart or troll internals. Shared types go through @byoq/shared.",
 };
 
 const noKartOrChess = {
   group: ["**/src/kart/**", "**/src/chess/**"],
   message:
-    "Troll must not import kart or chess internals. Shared types go through @26/shared.",
+    "Troll must not import kart or chess internals. Shared types go through @byoq/shared.",
 };
 
 const heavyClientModules = {

@@ -37,8 +37,8 @@ async function screen(room: Room, role: "stage" | "host") {
   const credential = role === "stage" ? room.presentation : room.control;
   const cookie =
     role === "stage"
-      ? `26_room_presentation=${credential.credentialId}.${credential.secret}`
-      : `26_room_control=${credential.credentialId}.${credential.secret}`;
+      ? `byoq_room_presentation=${credential.credentialId}.${credential.secret}`
+      : `byoq_room_control=${credential.credentialId}.${credential.secret}`;
   const response = await room.stub.fetch(
     new Request(
       withClientApiQuery(
@@ -442,7 +442,7 @@ it("ignores a projector in another room reporting this room's photo", async () =
       headers: {
         Upgrade: "websocket",
         Origin: "http://example.com",
-        Cookie: `26_room_presentation=${other.presentation.credentialId}.${other.presentation.secret}`,
+        Cookie: `byoq_room_presentation=${other.presentation.credentialId}.${other.presentation.secret}`,
       },
     }),
   );

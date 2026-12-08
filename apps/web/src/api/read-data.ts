@@ -1,4 +1,4 @@
-import { apiErrorSchema, authFailureSchema } from "@26/shared";
+import { apiErrorSchema, authFailureSchema } from "@byoq/shared";
 import { clientApiHeaders } from "./client-key";
 
 type Schema<T> = {

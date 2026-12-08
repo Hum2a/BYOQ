@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { usePrefersReducedMotion } from "../anim/use-reduced-motion";
 import { buzz } from "../device/haptics";
 import { useRaceCountdown } from "./countdown";

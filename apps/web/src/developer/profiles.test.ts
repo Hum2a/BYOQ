@@ -1,5 +1,5 @@
 import { beforeEach, expect, it } from "vitest";
-import { defaultRehearsalConfig } from "@26/shared";
+import { defaultRehearsalConfig } from "@byoq/shared";
 import { builtInProfiles, deleteProfile, readProfiles, saveProfile } from "./profiles";
 beforeEach(() => localStorage.clear());
 it("validates saved setups, replaces names and keeps at most ten", () => {

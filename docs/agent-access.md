@@ -15,7 +15,7 @@ You can substitute your own name or provision the same name in both environments
 
 ## Sign in
 
-Open the agent sign-in page on [local](http://localhost:5173/admin/login?agent=1) or [staging](https://26-staging.humza.website/admin/login?agent=1). Issue a code in a private terminal immediately before signing in.
+Open the agent sign-in page on [local](http://localhost:5173/admin/login?agent=1) or [staging](https://byoq-staging.example.com/admin/login?agent=1). Issue a code in a private terminal immediately before signing in.
 
 ```bash
 npm run auth:agent -- local code codex

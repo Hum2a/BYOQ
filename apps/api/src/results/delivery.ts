@@ -1,4 +1,4 @@
-import { emailVerifyTtlMs, recapLinkTtlMs } from "@26/shared";
+import { emailVerifyTtlMs, recapLinkTtlMs } from "@byoq/shared";
 import { EmailUncertain, type EmailSender } from "../auth/create-email.ts";
 import { createCredentialSecret, hashCredentialSecret } from "../credentials/verify.ts";
 import { resultsMessage, verificationMessage } from "./messages.ts";

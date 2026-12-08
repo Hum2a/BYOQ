@@ -34,18 +34,18 @@ export const defaultVoice: Voice = {
 };
 
 export const voices: Record<ThemeId, Voice> = {
-  "26-basic": defaultVoice,
+  "byoq-basic": defaultVoice,
 
   // Personal to 26
-  "version-26": {
+  "version-one": {
     waiting: "Installing the next update…",
     locked: "Change log updated. Watch the stage.",
     won: "Patch notes: you were right.",
     missed: "Known issue. Fixed next release.",
-    invite: "Update to Version 26",
+    invite: "Update to Version One",
     glyph: "◆",
   },
-  "humza-after-hours": {
+  "after-hours": {
     waiting: "Pouring another round…",
     locked: "On the tab. Watch the stage.",
     won: "Smooth. Very smooth.",
@@ -53,12 +53,12 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Come in, it's after hours",
     glyph: "☾",
   },
-  "humza-os": {
+  "host-os": {
     waiting: "Loading next process…",
     locked: "Input accepted. Watch the stage.",
     won: "Process exited 0. Points granted.",
     missed: "Error 404: points not found.",
-    invite: "Log in to HumzaOS",
+    invite: "Log in to HostOS",
     glyph: "▣",
   },
   "main-character": {
@@ -69,7 +69,7 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Take your place on set",
     glyph: "♛",
   },
-  "baseer-live": {
+  "live-wire": {
     waiting: "Back after the break…",
     locked: "Your call is on air.",
     won: "Huge round of applause.",
@@ -77,15 +77,15 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Join the live show",
     glyph: "●",
   },
-  "26-karat": {
+  "gold-karat": {
     waiting: "Polishing the next one…",
     locked: "Hallmarked and sealed.",
     won: "Pure gold.",
     missed: "Gold-plated, not gold.",
-    invite: "Step into 26 Karat",
+    invite: "Step into Gold Karat",
     glyph: "◆",
   },
-  "november-nights": {
+  "neon-nights": {
     waiting: "Waiting for the next rocket…",
     locked: "Lit. Stand back and watch the stage.",
     won: "Ooh. Aah. Points.",
@@ -93,7 +93,7 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Wrap up warm and join",
     glyph: "✦",
   },
-  "birthday-exe": {
+  "party-exe": {
     waiting: "Buffering cake.exe…",
     locked: "Answer.exe saved.",
     won: "Achievement unlocked.",
@@ -101,15 +101,15 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Run Birthday.exe",
     glyph: "▲",
   },
-  "the-humza-show": {
+  "the-host-show": {
     waiting: "Stay tuned. Next round soon.",
     locked: "Locked. No phoning a friend.",
     won: "And the crowd goes wild!",
     missed: "So close. Applause anyway.",
-    invite: "Be on The Humza Show",
+    invite: "Be on The Host Show",
     glyph: "★",
   },
-  "quarter-life-deluxe": {
+  "deluxe-night": {
     waiting: "Unwrapping the bonus disc…",
     locked: "Deluxe answer secured.",
     won: "Bonus track: points.",
@@ -187,10 +187,10 @@ export const voices: Record<ThemeId, Voice> = {
   },
   "petrol-and-peach": {
     waiting: "Filling up for the next one…",
-    locked: "Pump 26. Paid.",
+    locked: "Pump. Paid.",
     won: "Full tank of points.",
     missed: "Running on fumes.",
-    invite: "Pull in at pump 26",
+    invite: "Pull in at the pump",
     glyph: "ϟ",
   },
   ultraviolet: {
@@ -261,15 +261,15 @@ export const voices: Record<ThemeId, Voice> = {
   },
 
   // Personal to the night
-  "humza-studio": {
+  "studio-session": {
     waiting: "Setting up the next take…",
     locked: "Take one. Locked.",
     won: "That's the take.",
     missed: "Cut! Again.",
-    invite: "Welcome to Humza Studio",
+    invite: "Welcome to Studio Session",
     glyph: "▶",
   },
-  "humza-according-to-everyone": {
+  "according-to-everyone": {
     waiting: "Everyone's talking…",
     locked: "Noted. Everyone will hear about it.",
     won: "Everyone agrees: correct.",
@@ -277,7 +277,7 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Tell us what you think",
     glyph: "❝",
   },
-  "the-humza-archives": {
+  "the-archives": {
     waiting: "Retrieving the next file…",
     locked: "Filed in the archives.",
     won: "Verified by the archives.",
@@ -285,7 +285,7 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Open the archives",
     glyph: "§",
   },
-  "21-november": {
+  "opening-night": {
     waiting: "Counting down to the next one…",
     locked: "Circled on the calendar.",
     won: "Best night of the year.",
@@ -303,7 +303,7 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Summon your persona",
     glyph: "✧",
   },
-  "persona-2-innocent-birthday": {
+  "persona-2-innocent-sin": {
     waiting: "A rumour is spreading…",
     locked: "The rumour is now true.",
     won: "Rumour confirmed.",
@@ -409,7 +409,7 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Link your brain",
     glyph: "⬢",
   },
-  "gta-vi-vice-birthday": {
+  "gta-vi-vice-night": {
     waiting: "Mission loading…",
     locked: "Mission accepted.",
     won: "Mission passed. Respect up.",
@@ -427,7 +427,7 @@ export const voices: Record<ThemeId, Voice> = {
   },
 
   // Anime
-  "dragon-ball-birthday-saiyan": {
+  "dragon-ball-saiyan": {
     waiting: "Powering up…",
     locked: "Energy blast locked in!",
     won: "Power level: off the scale!",
@@ -437,7 +437,7 @@ export const voices: Record<ThemeId, Voice> = {
   },
   "dragon-ball-capsule-corp": {
     waiting: "Popping the next capsule…",
-    locked: "Stored in capsule 26.",
+    locked: "Stored in the capsule.",
     won: "Engineering genius.",
     missed: "Capsule malfunction.",
     invite: "Visit Capsule Corp",
@@ -501,12 +501,12 @@ export const voices: Record<ThemeId, Voice> = {
   },
 
   // Everyday
-  "chinese-takeaway-at-humzas": {
+  "chinese-takeaway": {
     waiting: "Your order is being prepared…",
-    locked: "Order number 26 confirmed.",
+    locked: "Order confirmed.",
     won: "Lucky number!",
     missed: "Wrong order.",
-    invite: "Order at Humza's",
+    invite: "Order at the counter",
     glyph: "№",
   },
   "tea-obviously": {
@@ -553,7 +553,7 @@ export const voices: Record<ThemeId, Voice> = {
   },
 
   // School
-  "wallington-grammar-school-arc": {
+  "grammar-school-arc": {
     waiting: "Turn to the next page…",
     locked: "Handed in.",
     won: "Gold star.",
@@ -561,7 +561,7 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Take your seat",
     glyph: "✓",
   },
-  "greenshaw-next-chapter": {
+  "college-next-chapter": {
     waiting: "Next chapter loading…",
     locked: "Answer on the board.",
     won: "Top of the class.",
@@ -569,7 +569,7 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Start the next chapter",
     glyph: "✎",
   },
-  "portsmouth-student-save-file": {
+  "student-save-file": {
     waiting: "Saving progress…",
     locked: "Progress saved.",
     won: "Level up: graduate.",
@@ -587,7 +587,7 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Track your answer",
     glyph: "➜",
   },
-  "mchumza-birthday-meal": {
+  "late-night-meal": {
     waiting: "Flipping the next one…",
     locked: "Order up!",
     won: "Happy meal, happy points.",
@@ -669,7 +669,7 @@ export const voices: Record<ThemeId, Voice> = {
     invite: "Go worldwide",
     glyph: "✺",
   },
-  "bbno-birthday-budget": {
+  "bbno-budget": {
     waiting: "checking the budget…",
     locked: "paid in full.",
     won: "money money money.",

@@ -290,7 +290,7 @@ function guestCookie(joined: {
   playerId: string;
   secret: string;
 }): string {
-  return `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
+  return `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
 }
 
 function socketRequest(gameId: string, cookie: string): Request {

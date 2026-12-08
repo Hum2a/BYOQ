@@ -16,7 +16,7 @@ export type StagePair = {
   background: string;
 };
 
-const palette = themes["26-basic"].colors;
+const palette = themes["byoq-basic"].colors;
 export const stagePairs: readonly StagePair[] = [
   {
     name: "body on background",

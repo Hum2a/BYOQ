@@ -2,7 +2,7 @@ import {
   defaultRehearsalConfig,
   rehearsalConfigSchema,
   type RehearsalConfig,
-} from "@26/shared";
+} from "@byoq/shared";
 
 const key = "26-rehearsal-profiles-v1";
 export type RehearsalProfile = { name: string; config: RehearsalConfig };

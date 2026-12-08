@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { ChessGuestSnapshot } from "@26/shared";
+import type { ChessGuestSnapshot } from "@byoq/shared";
 import { serverOffset } from "../live/server-clock";
 
 /** Under this, a running clock turns urgent and ticks. */

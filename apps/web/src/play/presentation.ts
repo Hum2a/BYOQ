@@ -4,7 +4,7 @@ import type {
   MapPin,
   PlaySnapshot,
   RoomPhaseName,
-} from "@26/shared";
+} from "@byoq/shared";
 import type { TierPlacement } from "./controls/TierAssign";
 import { designs } from "./designs/registry";
 

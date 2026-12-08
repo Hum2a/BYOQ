@@ -4,7 +4,7 @@ import {
   isOpenKartRace,
   remainingUntil,
   type LobbySnapshot,
-} from "@26/shared";
+} from "@byoq/shared";
 import { serverOffset } from "./server-clock";
 
 export function usePhaseCountdown(

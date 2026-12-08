@@ -2,7 +2,7 @@ import { env, evictDurableObject, runInDurableObject } from "cloudflare:test";
 import { expect, it } from "vitest";
 import { withClientApiQuery } from "./client-api-key.ts";
 import { toPlayable } from "../src/questions/authoring.ts";
-import { makeEdOrHumza } from "../src/questions/packs/birthday/ed-or-humza.ts";
+import { makeQuoteSort } from "../src/questions/packs/example/quote-sort.ts";
 import { writeRoundState } from "../src/questions/round-state.ts";
 
 it("persists and replays a 40-quote submission, restores it after eviction and settles once without exposing other lists", async () => {
@@ -33,11 +33,11 @@ it("persists and replays a 40-quote submission, restores it after eviction and s
     ).ok,
   ).toBe(true);
   // Explicit isolated 40-quote fixture; not the party list.
-  const authored = makeEdOrHumza(
+  const authored = makeQuoteSort(
     Array.from({ length: 40 }, (_, i) => ({
       id: `quote-${i}`,
       quote: `Stand-in quotation ${i + 1}`,
-      speaker: i % 2 ? ("ed" as const) : ("humza" as const),
+      speaker: i % 2 ? ("alex" as const) : ("sam" as const),
     })),
   );
   const question = toPlayable(authored, false);
@@ -50,7 +50,7 @@ it("persists and replays a 40-quote submission, restores it after eviction and s
     });
   await runInDurableObject(room, (_instance, state) => {
     const version = "birthday-bucket-fixture";
-    writeRoundState(state.storage.sql, "__pack", "birthday-script", {
+    writeRoundState(state.storage.sql, "__pack", "party-script", {
       version,
       questions: [question],
       revision: 0,
@@ -77,7 +77,7 @@ it("persists and replays a 40-quote submission, restores it after eviction and s
           Upgrade: "websocket",
           Connection: "Upgrade",
           Origin: "http://example.com",
-          Cookie: `26_guest=${guest.gameId}.${guest.playerId}.${guest.secret}`,
+          Cookie: `byoq_guest=${guest.gameId}.${guest.playerId}.${guest.secret}`,
         },
       },
     ),

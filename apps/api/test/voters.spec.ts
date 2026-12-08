@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bubbleLimit, newVoters, visibleVoters, voteShares } from "@26/shared";
+import { bubbleLimit, newVoters, visibleVoters, voteShares } from "@byoq/shared";
 import { showsVoters } from "../src/questions/voters.ts";
 
 const a = "00000000-0000-4000-8000-00000000000a";

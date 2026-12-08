@@ -1,6 +1,6 @@
 import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { QuestionTrends, TrendCard } from "@26/shared";
+import type { QuestionTrends, TrendCard } from "@byoq/shared";
 import { PhoneTrends, StageTrends, trendRotateMs } from "./trends";
 
 afterEach(() => {

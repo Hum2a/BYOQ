@@ -151,7 +151,7 @@ export type ThemeIdentity = ThemeSkin &
  */
 const flavours: Record<ThemeId, ThemeFlavour> = {
   // The plain party look: today's chrome, unchanged.
-  "26-basic": {
+  "byoq-basic": {
     marks: "classic",
     celebrate: "confetti",
     transition: "rise",
@@ -161,7 +161,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
   },
 
   // Personal to 26
-  "version-26": {
+  "version-one": {
     scene: "circuit",
     type: "grotesk",
     control: "pill-glass",
@@ -175,7 +175,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "chevron",
     strength: "normal",
   },
-  "humza-after-hours": {
+  "after-hours": {
     scene: "skyline",
     marks: "lower",
     celebrate: "stars",
@@ -184,7 +184,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "moon",
     strength: "bold",
   },
-  "humza-os": {
+  "host-os": {
     marks: "fkeys",
     celebrate: "pixels",
     transition: "glitch",
@@ -202,7 +202,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "crown",
     strength: "bold",
   },
-  "baseer-live": {
+  "live-wire": {
     marks: "numeric",
     celebrate: "notes",
     transition: "slide",
@@ -210,7 +210,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "dot",
     strength: "normal",
   },
-  "26-karat": {
+  "gold-karat": {
     marks: "roman",
     celebrate: "coins",
     transition: "zoom",
@@ -218,7 +218,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "diamond",
     strength: "normal",
   },
-  "november-nights": {
+  "neon-nights": {
     scene: "fireworks",
     marks: "lower",
     celebrate: "sparks",
@@ -227,7 +227,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "spark",
     strength: "normal",
   },
-  "birthday-exe": {
+  "party-exe": {
     scene: "popups",
     texture: "scanlines",
     control: "hard-shadow",
@@ -238,7 +238,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "hash",
     strength: "normal",
   },
-  "the-humza-show": {
+  "the-host-show": {
     marks: "alpha",
     celebrate: "confetti",
     transition: "flip",
@@ -246,7 +246,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "star",
     strength: "normal",
   },
-  "quarter-life-deluxe": {
+  "deluxe-night": {
     scene: "sparkles",
     marks: "circled",
     celebrate: "balloons",
@@ -428,7 +428,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
   },
 
   // Personal to the night
-  "humza-studio": {
+  "studio-session": {
     scene: "filmstrip",
     type: "grotesk",
     marks: "numeric",
@@ -438,7 +438,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "square",
     strength: "normal",
   },
-  "humza-according-to-everyone": {
+  "according-to-everyone": {
     scene: "chatter",
     marks: "circled",
     celebrate: "hearts",
@@ -447,7 +447,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "quote",
     strength: "normal",
   },
-  "the-humza-archives": {
+  "the-archives": {
     scene: "polaroids",
     marks: "roman",
     celebrate: "cards",
@@ -456,7 +456,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "section",
     strength: "normal",
   },
-  "21-november": {
+  "opening-night": {
     texture: "holo",
     heading: "gradient",
     scene: "balloons",
@@ -480,7 +480,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "diamond",
     strength: "normal",
   },
-  "persona-2-innocent-birthday": {
+  "persona-2-innocent-sin": {
     scene: "embers",
     marks: "circled",
     celebrate: "embers",
@@ -606,7 +606,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "slashes",
     strength: "normal",
   },
-  "gta-vi-vice-birthday": {
+  "gta-vi-vice-night": {
     marks: "alpha",
     celebrate: "coins",
     transition: "wipe",
@@ -624,7 +624,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
   },
 
   // Anime
-  "dragon-ball-birthday-saiyan": {
+  "dragon-ball-saiyan": {
     scene: "aura",
     type: "condensed",
     heading: "shadow-stack",
@@ -719,7 +719,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
   },
 
   // Everyday
-  "chinese-takeaway-at-humzas": {
+  "chinese-takeaway": {
     panel: "receipt",
     heading: "stamp",
     scene: "lanterns",
@@ -780,7 +780,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
   },
 
   // School
-  "wallington-grammar-school-arc": {
+  "grammar-school-arc": {
     marks: "alpha",
     celebrate: "stars",
     transition: "flip",
@@ -788,7 +788,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "check",
     strength: "normal",
   },
-  "greenshaw-next-chapter": {
+  "college-next-chapter": {
     scene: "chalk",
     marks: "numeric",
     celebrate: "confetti",
@@ -797,7 +797,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "chevron",
     strength: "normal",
   },
-  "portsmouth-student-save-file": {
+  "student-save-file": {
     scene: "pixels",
     type: "mono",
     marks: "fkeys",
@@ -818,7 +818,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "arrow",
     strength: "normal",
   },
-  "mchumza-birthday-meal": {
+  "late-night-meal": {
     type: "rounded",
     marks: "numeric",
     celebrate: "balloons",
@@ -908,7 +908,7 @@ const flavours: Record<ThemeId, ThemeFlavour> = {
     ornament: "arrow",
     strength: "normal",
   },
-  "bbno-birthday-budget": {
+  "bbno-budget": {
     heading: "highlighter",
     texture: "halftone",
     scene: "coins",

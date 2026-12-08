@@ -10,7 +10,7 @@ test("real track catalogue projects selected grid/recovery/driving slots and ren
     if (new URL(socket.url()).pathname.startsWith("/ws/")) sockets.push(socket.url());
   });
   await page.goto("/admin");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -42,11 +42,11 @@ test("real track catalogue projects selected grid/recovery/driving slots and ren
     { timeout: 20_000 },
   );
   expect(await bench.locator("canvas").count()).toBe(1);
-  await bench.getByLabel("Preview track", { exact: true }).selectOption("26-park-v1");
+  await bench.getByLabel("Preview track", { exact: true }).selectOption("park-v1");
   await expect(
     bench.getByRole("heading", { name: "26 Park · Original party course" }),
   ).toBeVisible();
-  await expect(overview.locator('[data-track-road="26-park-v1"]')).toBeVisible();
+  await expect(overview.locator('[data-track-road="park-v1"]')).toBeVisible();
   await expect(
     bench.getByRole("list", { name: "Course mode availability" }),
   ).toContainText("Connected race · Available");
@@ -60,7 +60,7 @@ test("real track catalogue projects selected grid/recovery/driving slots and ren
     const url = new URL(response.url());
     return (
       url.pathname === "/api/admin/kart-tracks" &&
-      url.searchParams.get("track") === "26-park-v1" &&
+      url.searchParams.get("track") === "park-v1" &&
       url.searchParams.get("beat") === "drive"
     );
   });
@@ -93,7 +93,7 @@ test("real track catalogue projects selected grid/recovery/driving slots and ren
     "data-vehicle-detail",
     "simple",
   );
-  await expect(overview.locator('[data-track-road="26-park-v1"]')).toBeVisible();
+  await expect(overview.locator('[data-track-road="park-v1"]')).toBeVisible();
   await bench
     .getByLabel("Preview track", { exact: true })
     .selectOption("party-ring-v1");

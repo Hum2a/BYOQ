@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
-import type { ChessStageSnapshot, LobbySnapshot } from "@26/shared";
+import type { ChessStageSnapshot, LobbySnapshot } from "@byoq/shared";
 import { ChessStage } from "./chess-stage";
 import { StagePlay } from "../play/stage-play";
 import { playingFixture } from "../admin/controls.test-support";
@@ -110,7 +110,7 @@ it("renders chess prompt on the projector during intro and prompt before boards 
         id: "chess-battle",
         index: 1,
         total: 1,
-        prompt: "Play 1-minute blitz against the Humza bot!",
+        prompt: "Play 1-minute blitz against the house bot!",
         instructions: "Capture Black pieces for points.",
         points: 40,
         illustrative: false,
@@ -125,11 +125,11 @@ it("renders chess prompt on the projector during intro and prompt before boards 
   const { rerender } = render(
     <StagePlay snapshot={{ ...chessPrompt, phase: "intro" }} />,
   );
-  expect(screen.getByText("Listen to Baseer")).toBeTruthy();
+  expect(screen.getByText("Listen to the presenter")).toBeTruthy();
   expect(screen.queryByText(/Unsupported question type/i)).toBeNull();
 
   rerender(<StagePlay snapshot={chessPrompt} />);
-  expect(screen.getByText("Play 1-minute blitz against the Humza bot!")).toBeTruthy();
+  expect(screen.getByText("Play 1-minute blitz against the house bot!")).toBeTruthy();
   expect(screen.getByText("Capture Black pieces for points.")).toBeTruthy();
   expect(screen.queryByText(/Unsupported question type/i)).toBeNull();
 });

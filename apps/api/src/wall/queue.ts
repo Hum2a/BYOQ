@@ -1,4 +1,4 @@
-import { nextWall, type WallEvent, type WallStep } from "@26/shared";
+import { nextWall, type WallEvent, type WallStep } from "@byoq/shared";
 import { wallAdvancePayload } from "../room/lifecycle.ts";
 import { createSqlStore } from "../room/sql-store.ts";
 import { readWallSettings } from "./store.ts";

@@ -1,4 +1,4 @@
-import type { DriverStyle } from "@26/shared";
+import type { DriverStyle } from "@byoq/shared";
 
 export type SoloBotRenderPose = {
   playerId: string;

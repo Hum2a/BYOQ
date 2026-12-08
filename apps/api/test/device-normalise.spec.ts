@@ -4,7 +4,7 @@ import {
   guarded,
   normaliseDeviceReport,
   reportedScreenGroup,
-} from "@26/shared";
+} from "@byoq/shared";
 
 const secretUa =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) SECRET-UA-TOKEN";

@@ -17,7 +17,7 @@ export function ContentPage() {
   const status = params.get("status") ?? "all";
   const pack =
     content.data?.packs.find((pack) => pack.version === version) ??
-    content.data?.packs.find((pack) => pack.id === "birthday") ??
+    content.data?.packs.find((pack) => pack.id === "example") ??
     content.data?.packs[0];
   const view =
     params.get("view") ??
@@ -86,7 +86,7 @@ export function ContentPage() {
               aria-pressed={pack?.version === item.version}
               onClick={() => setParams({ pack: item.version })}
             >
-              {item.id === "birthday" ? "Birthday" : "Illustrative demo"}
+              {item.id === "example" ? "Party pack" : "Illustrative demo"}
               <small>
                 {item.version} · {item.release}
               </small>
@@ -119,7 +119,7 @@ export function ContentPage() {
                   </p>
                   <p>
                     {pack.release === "draft"
-                      ? "Versioned question source. Save the birthday running order here, then start the birthday game from a room’s Live controls. Incomplete drafts cannot be included."
+                      ? "Versioned question source. Save the party running order here, then start the party pack from a room’s Live controls. Incomplete drafts cannot be included."
                       : "Released version. Existing rooms keep the version they started with."}
                   </p>
                 </header>

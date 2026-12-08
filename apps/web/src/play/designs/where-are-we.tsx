@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { pinDistanceKm, type MapPin, type PlaySnapshot } from "@26/shared";
+import { pinDistanceKm, type MapPin, type PlaySnapshot } from "@byoq/shared";
 import { SubmitButton } from "../controls/SubmitButton";
 import { roundSubmitState } from "../controls/submit-state";
 import type { PhoneControls, PresentationProps } from "../presentation";

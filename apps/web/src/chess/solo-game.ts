@@ -6,7 +6,7 @@ import {
   type ChessGuestSnapshot,
   type ChessGameStatus,
   type ChessPromotionPiece,
-} from "@26/shared";
+} from "@byoq/shared";
 
 const startFen = new Chess().fen();
 

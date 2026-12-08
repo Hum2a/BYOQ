@@ -5,7 +5,7 @@ import {
   archivedAnalyticsSchema,
   type AnalyticsAnswer,
   type RoomAnalytics,
-} from "@26/shared";
+} from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { TrendCardView } from "../play/trends";
 import { readSection } from "./sections-api";

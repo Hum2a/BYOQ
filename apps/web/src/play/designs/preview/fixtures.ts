@@ -2,7 +2,7 @@ import {
   customPresentationIds,
   type CustomPresentationId,
   type PlaySnapshot,
-} from "@26/shared";
+} from "@byoq/shared";
 
 function customPresentationIdsForBench(): CustomPresentationId[] {
   return [...customPresentationIds];
@@ -143,8 +143,7 @@ export const previewQuestions: Record<BenchId, PublicQuestion> = {
     points: 80,
     mode: "complete",
     ties: "forbidden",
-    prompt:
-      "Rank these conversational triggers by what type of ignorance pisses Humza off the fastest.",
+    prompt: "Rank these conversational triggers from most annoying to least.",
     items: [
       { id: "apple", label: "Apple" },
       { id: "conspiracy", label: "Conspiracy theories" },
@@ -188,7 +187,7 @@ export const previewQuestions: Record<BenchId, PublicQuestion> = {
   "red-blue-pill": {
     ...core,
     ...choice,
-    id: "red-pill-blue-pill",
+    id: "red-or-blue",
     presentation: "red-blue-pill",
     outcome: "threshold",
     prompt:
@@ -201,7 +200,7 @@ export const previewQuestions: Record<BenchId, PublicQuestion> = {
   "trolley-lever": {
     ...core,
     ...choice,
-    id: "trolley-problem",
+    id: "trolley-poll",
     presentation: "trolley-lever",
     points: 0,
     outcome: "poll",
@@ -262,18 +261,17 @@ export const previewQuestions: Record<BenchId, PublicQuestion> = {
       alt: "Stand-in clue photo for the map-guess design bench",
     },
   },
-  "ed-or-humza": {
+  "quote-sort": {
     ...core,
-    id: "ed-or-humza-preview",
-    // Real Ed/Humza photos from /assets/questions/ed-or-humza/; quotes stay labelled stand-ins.
-    presentation: "ed-or-humza",
+    id: "quote-sort-preview",
+    presentation: "quote-sort",
     kind: "rank",
     points: 80,
     mode: "complete",
     scoring: "placement",
     input: "buckets",
     ties: "shared",
-    prompt: "Who said it? Sort every quote into Ed, Humza or Neither.",
+    prompt: "Who said it? Sort every quote into Alex, Sam or Neither.",
     items: [
       { id: "quote-01", label: "Stand-in: I only came for the crisps." },
       { id: "quote-02", label: "Stand-in: Put the kettle on before the quiz starts." },
@@ -292,8 +290,8 @@ export const previewQuestions: Record<BenchId, PublicQuestion> = {
       { id: "quote-08", label: "Stand-in: Last fixture line for the design bench." },
     ],
     tiers: [
-      { id: "ed", label: "Ed" },
-      { id: "humza", label: "Humza" },
+      { id: "alex", label: "Alex", image: "/assets/questions/quote-sort/alex.png" },
+      { id: "sam", label: "Sam", image: "/assets/questions/quote-sort/sam.png" },
       { id: "neither", label: "Neither" },
     ],
   },
@@ -426,7 +424,7 @@ export function previewReveal(
       answer: "Firstname Lastname",
       correctCount: 3,
       responseCount: 7,
-      correctNames: ["Amina", "Baseer", "Chloe"],
+      correctNames: ["Amina", "Sam", "Chloe"],
     };
   }
   return null;

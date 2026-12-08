@@ -33,39 +33,39 @@ test("prod is an alias for the production Worker environment", () => {
 
 test("generated config must match the requested Worker name and host", () => {
   const staging = workerRelease("staging");
-  assert.equal(staging.workerName, "26-humza-website-staging");
-  assert.equal(staging.hostname, "26-staging.humza.website");
-  assert.equal(staging.origin, "https://26-staging.humza.website");
-  assert.equal(workerRelease("production").workerName, "26-humza-website");
-  assert.equal(publicHostname("production"), "26.humza.website");
-  assert.equal(publicOrigin("production"), "https://26.humza.website");
+  assert.equal(staging.workerName, "byoq-staging");
+  assert.equal(staging.hostname, "byoq-staging.example.com");
+  assert.equal(staging.origin, "https://byoq-staging.example.com");
+  assert.equal(workerRelease("production").workerName, "byoq");
+  assert.equal(publicHostname("production"), "byoq.example.com");
+  assert.equal(publicOrigin("production"), "https://byoq.example.com");
   const stagingRoute = {
-    pattern: "26-staging.humza.website",
+    pattern: "byoq-staging.example.com",
     custom_domain: true,
   };
   assert.throws(
     () =>
       assertGeneratedWorkerConfig(
         {
-          name: "26-humza-website-local",
+          name: "byoq-local",
           targetEnvironment: "staging",
           routes: [stagingRoute],
         },
         staging,
       ),
-    /still 26-humza-website-local/,
+    /still byoq-local/,
   );
   assert.throws(
     () =>
       assertGeneratedWorkerConfig(
-        { name: "26-humza-website-staging", targetEnvironment: "staging" },
+        { name: "byoq-staging", targetEnvironment: "staging" },
         staging,
       ),
     /missing custom domain/,
   );
   assertGeneratedWorkerConfig(
     {
-      name: "26-humza-website-staging",
+      name: "byoq-staging",
       targetEnvironment: "staging",
       routes: [stagingRoute],
     },
@@ -75,17 +75,17 @@ test("generated config must match the requested Worker name and host", () => {
     () =>
       retargetGeneratedWorkerConfig(
         {
-          name: "26-humza-website-local",
+          name: "byoq-local",
           targetEnvironment: undefined,
         },
         wranglerText,
         "production",
       ),
-    /still 26-humza-website-local/,
+    /still byoq-local/,
   );
   const retargeted = retargetGeneratedWorkerConfig(
     {
-      name: "26-humza-website-staging",
+      name: "byoq-staging",
       targetEnvironment: "staging",
       routes: [stagingRoute],
       main: "index.js",
@@ -97,7 +97,7 @@ test("generated config must match the requested Worker name and host", () => {
   assert.equal(retargeted.main, "index.js");
   assert.deepEqual(retargeted.vars, {
     APP_ENV: "production",
-    MEDIA_BUCKET_NAME: "26-humza-media",
+    MEDIA_BUCKET_NAME: "byoq-media",
   });
 });
 
@@ -140,7 +140,7 @@ test("only required non-empty secrets are prepared", () => {
         fileLabel: "apps/api/.dev.vars.staging",
         publicOrigin: publicOrigin("staging"),
       }),
-    /26-staging\.humza\.website/,
+    /byoq-staging\.example\.com/,
   );
 });
 
@@ -156,8 +156,8 @@ test("wrangler.jsonc attaches one custom domain per remote Worker", () => {
       }
     >;
   }>(wranglerText);
-  assert.equal(config.env.staging.name, "26-humza-website-staging");
-  assert.equal(config.env.production.name, "26-humza-website");
+  assert.equal(config.env.staging.name, "byoq-staging");
+  assert.equal(config.env.production.name, "byoq");
   assert.equal(config.env.staging.workers_dev, false);
   // Workers Logs collect the room's structured error lines.
   for (const name of ["staging", "production"] as const)
@@ -166,10 +166,10 @@ test("wrangler.jsonc attaches one custom domain per remote Worker", () => {
     });
   assert.equal(config.env.production.workers_dev, false);
   assert.deepEqual(config.env.staging.routes, [
-    { pattern: "26-staging.humza.website", custom_domain: true },
+    { pattern: "byoq-staging.example.com", custom_domain: true },
   ]);
   assert.deepEqual(config.env.production.routes, [
-    { pattern: "26.humza.website", custom_domain: true },
+    { pattern: "byoq.example.com", custom_domain: true },
   ]);
   // Production needs everything staging does except the test recipient,
   // which would otherwise limit results mail to one address.
@@ -215,6 +215,6 @@ test("shared release checks run the normal gates once and opt into isolated API 
   ]);
   assert.deepEqual(releaseCheckSteps(true), [
     ...releaseCheckSteps(false),
-    ["run", "test", "-w", "@26/api"],
+    ["run", "test", "-w", "@byoq/api"],
   ]);
 });

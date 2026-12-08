@@ -5,7 +5,7 @@ const StageMapGuess = lazy(() =>
 );
 const KartGameWrapper = lazy(() => import("../kart/KartGameWrapper"));
 import { motion } from "motion/react";
-import type { LobbySnapshot, PlaySnapshot, RoomPhaseName } from "@26/shared";
+import type { LobbySnapshot, PlaySnapshot, RoomPhaseName } from "@byoq/shared";
 import { VoteBoard } from "./vote-board";
 import { StagePhoneRound } from "./stage-phone-round";
 import { RosterProvider } from "../ui/roster";
@@ -30,7 +30,7 @@ import { PlayerAvatar } from "../ui/player-avatar";
 function stagePhaseTitle(phase: RoomPhaseName): string {
   switch (phase) {
     case "intro":
-      return "Listen to Baseer";
+      return "Listen to the presenter";
     case "prompt":
       return "Read the question";
     case "collect":
@@ -123,7 +123,7 @@ function StageBeat({
     snapshot.remainingMs === null
   )
     return (
-      <Panel title="Listen to Baseer" display="stage">
+      <Panel title="Listen to the presenter" display="stage">
         <div data-phase="intro" hidden />
         <p className="stage-question">
           Question {play.question.index} of {play.question.total}

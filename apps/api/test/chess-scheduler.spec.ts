@@ -1,11 +1,11 @@
 import { env, runDurableObjectAlarm, runInDurableObject } from "cloudflare:test";
 import { expect, it } from "vitest";
 import { payloadDigest } from "../src/room/digest.ts";
-import type { ChessGuestSnapshot, ChessStageSnapshot } from "@26/shared";
+import type { ChessGuestSnapshot, ChessStageSnapshot } from "@byoq/shared";
 
 /**
  * Real PartyRoom scheduler integration: prove DO alarm() fires chess-clock jobs.
- * Uses actual room lifecycle (startBirthday), real alarm dispatch (runDurableObjectAlarm),
+ * Uses actual room lifecycle (startParty), real alarm dispatch (runDurableObjectAlarm),
  * and time advancement (UPDATE due_at) to verify silent timeout without guest commands.
  */
 

@@ -24,7 +24,7 @@ No process restart is required for the current fix. Refresh the phone page and s
 
 ## Git
 
-The kart commit is `9a196140b9bee5ffcbf58cb1c5c0280297bcbe78` on `master`. Author and committer are both Aden Butt `<adenreh@gmail.com>` only. Aden asked for it to be pushed to `origin/master` (`https://github.com/Hum2a/26.git`). `origin/master` before that push was `9223693` (`Merge pull request #47 from Hum2a/kart-server-poses`, https://github.com/Hum2a/26/pull/47).
+The kart commit is `9a196140b9bee5ffcbf58cb1c5c0280297bcbe78` on `master`. Author and committer are both Aden Butt `<admin@example.com>` only. Aden asked for it to be pushed to `origin/master` (`https://github.com/example/byoq.git`). `origin/master` before that push was `9223693` (`Merge pull request #47 from Hum2a/kart-server-poses`, https://github.com/example/byoq/pull/47).
 
 Message: “Drive the kart on the phone, and keep full throttle when the room clock is ahead.”
 
@@ -48,7 +48,7 @@ Party “Start kart race” is the room (`PartyRoom`), not the solo practice gam
 - Practice `/kart` and Admin → Kart → Drive are `apps/kart-solo`. Client physics every frame, one driver, the glider is the solo one. Do not turn the party race into that engine.
 - The party race shares `npm run dev`. New races freeze `timingMode = "device-v1"` in `apps/api/src/questions/kart/kart.ts`. The phone measures the finish. The room still checks identity, membership, admission, settlement, ties, and points, persists before ack, and owns phases. See `docs/kart-rollback-plan.md`.
 - Birthday `kart-sprint` is Mario circuit, 3 minutes, one lap. The demo/rehearsal pack override is party ring, 45 seconds. Default lobby track is `mario-circuit-v1`.
-- Course features (boost, ramp, moving sweeper) sit on the **opening** straight of Mario circuit, not the finish. `courseEnabled` is true for `mario-circuit-v1` and `26-park-v1`.
+- Course features (boost, ramp, moving sweeper) sit on the **opening** straight of Mario circuit, not the finish. `courseEnabled` is true for `mario-circuit-v1` and `park-v1`.
 
 ## What Aden and Humza decided
 
@@ -128,4 +128,4 @@ If it is still slow, check the phone really loaded the new module (hard refresh)
 
 ## After this commit
 
-`9a19614` is on `origin/master`, authored only as Aden Butt (`adenreh@gmail.com`), author and committer. Do not push further commits, and do not open a PR, unless Aden asks. The next session starts in `c:\Users\aden\Documents\Humza Bday Game\26`.
+`9a19614` is on `origin/master`, authored only as Aden Butt (`admin@example.com`), author and committer. Do not push further commits, and do not open a PR, unless Aden asks. The next session starts in `c:\Users\aden\Documents\Humza Bday Game\26`.

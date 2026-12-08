@@ -58,11 +58,11 @@ remote environment.
    server anchor and test repeated animation frames, rather than only one large
    time jump.
 
-3. **[P2] Existing rehearsal bots can enter the real birthday game.**
+3. **[P2] Existing rehearsal bots can enter the real party pack.**
    `apps/api/src/developer/bots.ts:56` refuses adding more bots after a birthday
    script exists. `apps/api/src/room/party-room.ts:1318–1336` checks only the lobby
    phase when starting that script. Create a normal lobby, add bots, then start
-   the birthday game: those synthetic players are retained. Refuse the start
+   the party pack: those synthetic players are retained. Refuse the start
    until bots are removed, with a clear host message and start/receipt tests.
 
 4. **[P2] The request body limit is neither a byte limit nor a bounded read.**

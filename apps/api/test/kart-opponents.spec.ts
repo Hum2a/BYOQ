@@ -4,7 +4,7 @@ import {
   projectKartRace,
   reduceKart,
   selectNearbyNumbers,
-} from "@26/shared";
+} from "@byoq/shared";
 import { phoneLeaderboard, phoneRaceView } from "../src/questions/kart/kart";
 
 const poses = (count: number) =>

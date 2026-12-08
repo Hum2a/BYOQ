@@ -195,7 +195,7 @@ Standalone practice retains its course switches, practice starting point and fli
 
 The existing room-code registry stores one `pack_order` row for birthday: ordered question ids, revision, save timestamp and the latest 20 revision/count/timestamp summaries. Its existing receipt table stores idempotent order-save results under `pack-order`. Access requires the administrator session and same-origin request validation. No answers are included in the ordering projection.
 
-Each started birthday room stores its frozen private question script in existing `round_state` under `__pack` / `birthday-script`, with its revision and content-hashed version. It contains server-only answer/scoring definitions and is never serialised into control, guest or stage snapshots. It follows room storage retention. Public snapshots continue to use deliberate question projections. Kart state additionally records track, deadline and score-seeded grid positions; guest phone projections expose only that phone’s pose plus bounded standings.
+Each started birthday room stores its frozen private question script in existing `round_state` under `__pack` / `party-script`, with its revision and content-hashed version. It contains server-only answer/scoring definitions and is never serialised into control, guest or stage snapshots. It follows room storage retention. Public snapshots continue to use deliberate question projections. Kart state additionally records track, deadline and score-seeded grid positions; guest phone projections expose only that phone’s pose plus bounded standings.
 
 ## Graphics preferences and reversible photo treatment (24 October 2026)
 
@@ -298,8 +298,8 @@ Each started birthday room stores its frozen private question script in existing
   bootstrap is pending. Reusing the request for a different kind is refused.
   Old receipts without a kind retain ordinary-party behaviour.
 - The existing room `round_state` stores `__room/kart/kart-lobby` with the creation
-  timestamp and `__pack/birthday-script` with the frozen, private kart question.
-  Only that room's version is selected; the saved birthday running order is not
+  timestamp and `__pack/party-script` with the frozen, private kart question.
+  Only that room's version is selected; the saved party running order is not
   written. No new table, external service or player identity is introduced.
 - The validated optional `kartLobby` creation timestamp is control-only. Guests
   and stage get the existing public kart projection, never the script or host
@@ -445,7 +445,7 @@ existing room destruction/retention. HTTP and WS clients advertise course contra
 old readers receive a refresh response before incompatible typed data. No new
 identity, score data, browser storage, database or scheduler.
 
-The code-versioned kart-tracks-v2 catalogue derives counts/lengths from driving, route, walls, surfaces, item boxes and course constants. It includes the existing imported circuit, existing party ring and newly original26-park-v1 geometry. Authenticated no-store /api/admin/kart-tracks validates selected installed track, grid slot1–80 and grid/recovery/three-second-drive beat; it creates labelled stand-ins through the actual shared factory/recovery/driving reducer and projects only public race fields (one selected phone driver,80 stage poses, zero sample points). The drive sample sends bounded in-memory intents for3000ms; there is no background simulation or retained history. No room/storage/ledger/scheduler/credential/email access occurs. Current mode support distinguishes connected races from pending public Park practice/time trials. All three courses can be selected in a kart-only lobby before Start; the room-owned script and course clock then freeze. Public Park IDs use the course-contract2 compatibility boundary described above. Admin selection and optional3D toggle are ephemeral React state; no browser records/cache/database fields are added. Native practice and live rules remain unchanged.
+The code-versioned kart-tracks-v2 catalogue derives counts/lengths from driving, route, walls, surfaces, item boxes and course constants. It includes the existing imported circuit, existing party ring and newly originalpark-v1 geometry. Authenticated no-store /api/admin/kart-tracks validates selected installed track, grid slot1–80 and grid/recovery/three-second-drive beat; it creates labelled stand-ins through the actual shared factory/recovery/driving reducer and projects only public race fields (one selected phone driver,80 stage poses, zero sample points). The drive sample sends bounded in-memory intents for3000ms; there is no background simulation or retained history. No room/storage/ledger/scheduler/credential/email access occurs. Current mode support distinguishes connected races from pending public Park practice/time trials. All three courses can be selected in a kart-only lobby before Start; the room-owned script and course clock then freeze. Public Park IDs use the course-contract2 compatibility boundary described above. Admin selection and optional3D toggle are ephemeral React state; no browser records/cache/database fields are added. Native practice and live rules remain unchanged.
 
 ## Kart race laps, slipstream and race sound (8 November 2026)
 

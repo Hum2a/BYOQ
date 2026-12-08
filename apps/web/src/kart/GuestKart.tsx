@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { usePrefersReducedMotion } from "../anim/use-reduced-motion";
-import type { LobbySnapshot, KartInput, KartControls, KartFinish } from "@26/shared";
+import type { LobbySnapshot, KartInput, KartControls, KartFinish } from "@byoq/shared";
 import { KartDriverView } from "./KartDriverView";
 import { TouchController } from "./TouchController";
 import { useKartSocket } from "./useKartSocket";
@@ -8,7 +8,7 @@ import { PowerUpControl } from "./PowerUpControl";
 import { Button } from "../ui/primitives";
 import { DriftGauge } from "./DriftGauge";
 import { useCallback, useState, useEffect, useRef } from "react";
-import { isOpenKartRace, kartNeutral, resolveKartSettings } from "@26/shared";
+import { isOpenKartRace, kartNeutral, resolveKartSettings } from "@byoq/shared";
 import { createSelfPrediction } from "./self-prediction";
 import { KartCountdown } from "./KartCountdown";
 import { useKartContactFeedback } from "./useKartContactFeedback";

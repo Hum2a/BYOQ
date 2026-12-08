@@ -6,7 +6,7 @@ import {
   kartFinishSchema,
   projectKartRace,
   createDrivingBody,
-} from "@26/shared";
+} from "@byoq/shared";
 it("uses reported durations and ties in trusted races, without changing legacy races", () => {
   const initial = createKartRace("device", [
     { playerId: "a", name: "A" },

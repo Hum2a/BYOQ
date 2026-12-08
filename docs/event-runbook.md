@@ -5,7 +5,7 @@
 
 [Home](../README.md) · [Documentation](README.md) · [Night of](night-of.md) · [Event runbook](event-runbook.md)
 
-Baseer presents and can cue rounds from his phone. Humza starts the show and operates the administrator screen. Guests play on their own phones. **Start birthday game** freezes the saved running order into the room. The illustrative demo is for rehearsals only. The physical-device and venue rehearsal is still pending. See [Physical-device and venue sign-off](#physical-device-and-venue-sign-off).
+Baseer presents and can cue rounds from his phone. Humza starts the show and operates the administrator screen. Guests play on their own phones. **Start party pack** freezes the saved running order into the room. The illustrative demo is for rehearsals only. The physical-device and venue rehearsal is still pending. See [Physical-device and venue sign-off](#physical-device-and-venue-sign-off).
 
 <details>
 <summary>On this page</summary>
@@ -27,9 +27,9 @@ Baseer presents and can cue rounds from his phone. Humza starts the show and ope
 
 ## Before the room opens
 
-**The morning of:** follow [Night of](night-of.md) first. Confirm Workers Paid, switch off Neon autosuspend on the production branch for the night, sign both laptops into production `/admin`, keep a hotspot ready, and do not deploy while a game is running (the weekend date freeze was removed on 18 November; a deploy still drops every phone). Print [night-of.md](night-of.md). Keep the private [answer key](content/birthday-answer-key.md) off the projector; refresh generated content with `npm run content:export` if the order changed.
+**The morning of:** follow [Night of](night-of.md) first. Confirm Workers Paid, switch off Neon autosuspend on the production branch for the night, sign both laptops into production `/admin`, keep a hotspot ready, and do not deploy while a game is running (the weekend date freeze was removed on 18 November; a deploy still drops every phone). Print [night-of.md](night-of.md). Keep the private [answer key](content/example-answer-key.md) off the projector; refresh generated content with `npm run content:export` if the order changed.
 
-1. Open https://26.humza.website/admin on the control laptop and sign in with the magic link or email code sent to a configured administrator address (Humza or Aden). Confirm with the Sign in button. Opening the link page does not sign in.
+1. Open https://byoq.example.com/admin on the control laptop and sign in with the magic link or email code sent to a configured administrator address (Humza or Aden). Confirm with the Sign in button. Opening the link page does not sign in.
 2. **Question packs → Running order:** check the order and the estimated show length. _Suggest a mixed order_ spreads out same-series rounds; review, then save or discard. A started game never changes.
 3. Create the lobby. Leave that admin tab open. It holds the control connection and stays authorised for twelve hours.
 4. **Live controls → Driving feel** (kart round): defaults are prediction on, other karts glide, sideways steering strip, auto frame rate, 3-2-1-GO countdown. If karts rubber-band on the venue Wi-Fi, choose _Conservative_ or _Off_; changes reach phones at once.
@@ -37,8 +37,8 @@ Baseer presents and can cue rounds from his phone. Humza starts the show and ope
    - **Projector laptop not signed in to admin?** Pair it instead (stretch feature; use it only after a staging rehearsal has passed). In **Live controls**, the **Projector pairing** card shows a one-time code such as `WXYZ-2345`. On the projector, open `/host`, type the room's join code, type the pairing code under _No admin login on this laptop?_ and press **Pair this screen**. The room gives that browser the same fourteen-hour stage cookie, for this room only, then connects; press **Present on this screen** as usual. A code works once and lasts ten minutes. **Show a new code** cancels the previous one. After five quick tries the room accepts only one more about every twelve seconds, and ten wrong tries cancel the open code. Read the code aloud or type it yourself: never put it on the projector or in the group chat. A paired projector replaces any other open stage tab, exactly as a second `/host` tab does. Live controls cannot revoke a paired projector: its stage cookie lasts fourteen hours, and closing the tab does not end that access. Pair only a laptop you trust for the night, and use **Hide stage content** if the screen must go blank.
 6. On the stage, press Start show once for sound. M mutes the stage. F requests full screen. Escape returns to projector setup. If full screen drops by accident the show stays up with a short hint; press F. A reload of the projector tab reconnects and keeps presenting. The stage deliberately has no operator readout: diagnostics stay on the admin screen.
 7. Press Refresh room health. Expect phase `lobby`, a control connection, and no failed scheduler jobs.
-8. In **Live controls → Baseer’s presenter phone**, choose **Show pairing code**. Baseer opens **Join as presenter** from the join page or goes directly to `/presenter`, enters the room’s join code and the private code, and sees the live lobby. The code works once and expires after ten minutes. A newly paired phone replaces the previous presenter session. **Revoke presenter access** also cancels any unused presenter code.
-9. When everyone is in, press **Start birthday game** and confirm. The confirmation says how many players are in. The running order freezes at that moment, and the phones display the listening cue.
+8. In **Live controls → Presenter phone**, choose **Show pairing code**. Baseer opens **Join as presenter** from the join page or goes directly to `/presenter`, enters the room’s join code and the private code, and sees the live lobby. The code works once and expires after ten minutes. A newly paired phone replaces the previous presenter session. **Revoke presenter access** also cancels any unused presenter code.
+9. When everyone is in, press **Start party pack** and confirm. The confirmation says how many players are in. The running order freezes at that moment, and the phones display the listening cue.
 
 ## Joining
 
@@ -70,7 +70,7 @@ reopen entry. Try removal and recovery, and confirm an older transfer code fails
 
 ## Controls
 
-During the birthday game, **Listen**, **Read the question**, and **Standings** wait for a cue. Humza or Baseer taps **Show question**, then **Open answering** when guests have had time to read. That starts the full answer clock. Either can close answering early and cue the next beat with the button on their screen. For the one-option-at-a-time round, tap through the options before opening answering. The birthday kart round starts on the **Start race** cue with GO. The standalone kart lobby keeps its timed grid countdown.
+During the party pack, **Listen**, **Read the question**, and **Standings** wait for a cue. Humza or Baseer taps **Show question**, then **Open answering** when guests have had time to read. That starts the full answer clock. Either can close answering early and cue the next beat with the button on their screen. For the one-option-at-a-time round, tap through the options before opening answering. The birthday kart round starts on the **Start race** cue with GO. The standalone kart lobby keeps its timed grid countdown.
 
 Humza can pause, resume, skip, and manage the room from `/admin`. Baseer uses the room’s next-step button from `/presenter`. Shortcuts on `/admin` work when focus is outside a text field and ignore Ctrl, Alt, and Meta.
 
@@ -167,8 +167,8 @@ Run this against a local or staging room before guests arrive. Use one nickname 
 ## Readiness and remaining content
 
 The birthday catalogue has a **42-round** default running order (`order` in
-`apps/api/src/questions/packs/birthday/manifest.ts`), frozen separately for
-each room when **Start birthday game** is used. Print [Night of](night-of.md)
+`apps/api/src/questions/packs/example/manifest.ts`), frozen separately for
+each room when **Start party pack** is used. Print [Night of](night-of.md)
 for the numbered table. The illustrative demo remains a separate rehearsal.
 Review the saved running order in **Admin → Question packs**; do not assume a
 change there alters a game that has already started.
@@ -275,7 +275,7 @@ Humza on Live controls, on staging first. Tick only what was actually done.
 5. Advance through race results to the podium. Kart-only rooms skip birthday
    phone facts. Create a fresh kart lobby for another race; its scores start fresh.
 
-This does not edit the birthday running order or release a question pack. Creating
+This does not edit the party running order or release a question pack. Creating
 or opening a room selects it for this browser, as usual. A failed creation can be
 retried with the same request; avoid creating another room just because a reply
 was lost. The feature has not been deployed merely by completing local checks.

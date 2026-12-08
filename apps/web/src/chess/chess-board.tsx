@@ -13,7 +13,7 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "motion/react";
-import type { ChessColor } from "@26/shared";
+import type { ChessColor } from "@byoq/shared";
 import {
   applyPremovesToFen,
   kingSquare,

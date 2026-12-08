@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { usePhaseCountdown } from "../live/use-phase-countdown";
 
 const answerPhases = new Set(["collect", "vote", "predict"]);

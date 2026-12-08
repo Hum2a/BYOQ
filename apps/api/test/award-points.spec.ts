@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { awardsPoints } from "../src/questions/multiple-choice";
-import { mockElection } from "../src/questions/packs/birthday/mock-election";
-import { trolleyProblem as trolleyProblem } from "../src/questions/packs/birthday/trolley-problem";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest";
+import { icebreakerPoll } from "../src/questions/packs/example/icebreaker-poll";
+import { trolleyPoll } from "../src/questions/packs/example/trolley-poll";
+import { examplePack } from "../src/questions/packs/example/manifest";
 
 describe("awardsPoints", () => {
   it("is false for polls and for rounds worth nothing, true otherwise", () => {
@@ -16,19 +16,17 @@ describe("awardsPoints", () => {
     expect(awardsPoints({ points: 50, kind: "vote" })).toBe(true);
   });
 
-  it("marks the birthday polls as just for fun and keeps scored rounds scoring", () => {
-    expect(awardsPoints(mockElection)).toBe(false);
-    expect(awardsPoints(trolleyProblem)).toBe(false);
-    const polls = birthdayPack.catalogue.filter(
+  it("marks example polls as unscoring and keeps scored rounds scoring", () => {
+    expect(awardsPoints(icebreakerPoll)).toBe(false);
+    expect(awardsPoints(trolleyPoll)).toBe(false);
+    const polls = examplePack.catalogue.filter(
       (q) => q.kind === "choice" && q.outcome.kind === "poll",
     );
-    // Mock election and the trolley problem; the other trolley polls were
-    // retired from the catalogue on 16 November 2026.
     expect(polls.map(({ id }) => id)).toEqual(
-      expect.arrayContaining(["mock-election", "trolley-problem"]),
+      expect.arrayContaining(["icebreaker-poll", "trolley-poll"]),
     );
     for (const poll of polls) expect(awardsPoints(poll)).toBe(false);
-    const scored = birthdayPack.catalogue.filter(
+    const scored = examplePack.catalogue.filter(
       (q) => q.kind === "choice" && q.outcome.kind === "correct" && q.points > 0,
     );
     expect(scored.length).toBeGreaterThan(0);

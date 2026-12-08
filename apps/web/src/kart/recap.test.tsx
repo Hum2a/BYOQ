@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { expect, it } from "vitest";
-import { kartRaceRecap, projectKartRace, type LobbySnapshot } from "@26/shared";
+import { kartRaceRecap, projectKartRace, type LobbySnapshot } from "@byoq/shared";
 import { KartRecapPanel } from "./KartRecapPanel";
 import { kartRecapRehearsal } from "./recap-rehearsal";
 import { GuestKart } from "./GuestKart";

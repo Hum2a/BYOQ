@@ -1,4 +1,4 @@
-import { driftThresholds, driftTierNames, drivingDriftLevel } from "@26/shared";
+import { driftThresholds, driftTierNames, drivingDriftLevel } from "@byoq/shared";
 import "./drift-gauge.css";
 
 /** Pure presentation, fed by the solo body or the server-projected charge. */

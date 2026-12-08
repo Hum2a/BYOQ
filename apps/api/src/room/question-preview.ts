@@ -1,5 +1,5 @@
 import { publicQuestionImage } from "../questions/project.ts";
-import { adminQuestionPreviewSchema, type AdminQuestionPreview } from "@26/shared";
+import { adminQuestionPreviewSchema, type AdminQuestionPreview } from "@byoq/shared";
 import {
   isKnown,
   type AuthoredQuestion,
@@ -99,7 +99,11 @@ export function questionPreview(
         ...(q.input ? { input: q.input } : {}),
         ties: q.ties,
         items: q.items.map(({ id, label }) => ({ id, label })),
-        tiers: q.tiers.map(({ id, label }) => ({ id, label })),
+        tiers: q.tiers.map(({ id, label, image }) => ({
+          id,
+          label,
+          ...(image ? { image } : {}),
+        })),
       };
       break;
     case "vote":
@@ -180,7 +184,7 @@ export function questionPreview(
               : q.requirements?.some((item) => item.name === "quote-source")
                 ? "Draft rehearsal: this quote and its attribution are unverified. These are proposed choices, not confirmed sources."
                 : q.requirements?.some((item) => item.name === "personal-source")
-                  ? "Draft rehearsal: these are example options. No genuine Humza response or final decoys have been confirmed."
+                  ? "Draft rehearsal: these are example options. No genuine answer or final decoys have been confirmed."
                   : q.kind === "vote" ||
                       q.kind === "guess" ||
                       q.kind === "duel" ||

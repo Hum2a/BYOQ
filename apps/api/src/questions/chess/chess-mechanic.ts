@@ -19,7 +19,7 @@ import {
   type ChessPlayerGame,
   type ChessRoundState,
 } from "./chess-coordinator.ts";
-import type { ChessMoveCommand, ChessResignCommand } from "@26/shared";
+import type { ChessMoveCommand, ChessResignCommand } from "@byoq/shared";
 import { Chess, type Chess as ChessInstance } from "chess.js";
 
 // Re-export projection functions for test and integration use

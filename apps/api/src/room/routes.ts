@@ -9,7 +9,7 @@ import {
   type KartHandling,
   type KartSettingChange,
   type KartLookName,
-} from "@26/shared";
+} from "@byoq/shared";
 import { rejectOldKartTrackClient } from "./kart/kart-track-compatibility.ts";
 import {
   gameIdSchema,
@@ -32,7 +32,7 @@ import {
   trollKindSchema,
   trendCardIdSchema,
   type TrollKindName,
-} from "@26/shared";
+} from "@byoq/shared";
 import {
   parseWallSettingsChange,
   type WallSettingsChange,
@@ -432,7 +432,7 @@ export function registerRoomRoutes(app: Hono<{ Bindings: Env }>): void {
       "developer-scenario",
       "developer-bots",
       "start",
-      "start-birthday",
+      "start-party",
       "start-kart",
       "restart-kart",
       "start-kart-rehearsal",
@@ -610,8 +610,8 @@ export function registerRoomRoutes(app: Hono<{ Bindings: Env }>): void {
     const result =
       command === "start-kart-rehearsal"
         ? await target.startKartRehearsal(input)
-        : command === "start-birthday"
-          ? await target.startBirthday(input)
+        : command === "start-party"
+          ? await target.startParty(input)
           : command === "start"
             ? await target.startDemo(input)
             : command === "pause"

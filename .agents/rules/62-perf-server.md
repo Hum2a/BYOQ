@@ -61,7 +61,7 @@ The DO is single-threaded for the room. A 20ms stall is 20ms of lag for 80 phone
 - Keep JSON.parse/stringify and Zod at the boundary, once per message.
 - Do not run Stockfish, image codecs, or `jpeg-js` on the room object for a live tap.
 - Chess move validation belongs in the mechanic; engine search belongs in the **phone worker**.
-- Load tests: `npm run load:realtime -w @26/api`. A new broadcast or per-input SQL needs a thought for 80 senders.
+- Load tests: `npm run load:realtime -w @byoq/api`. A new broadcast or per-input SQL needs a thought for 80 senders.
 
 ## Effects after reduce
 

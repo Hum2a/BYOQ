@@ -4,7 +4,7 @@ import {
   kartLookPresetSchema,
   neutralKartLook,
   type KartLookPreset,
-} from "@26/shared";
+} from "@byoq/shared";
 import { hueCentres } from "./look-grade";
 import { kartLookPolicy, type KartLookFrame } from "./look-policy";
 export type { KartLookFrame } from "./look-policy";

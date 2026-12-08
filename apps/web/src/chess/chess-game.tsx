@@ -36,7 +36,7 @@ const chessColours = {
   "--chess-light": contentColours.chessLight,
   "--chess-dark": contentColours.chessDark,
 } as CSSProperties;
-import type { ChessGuestSnapshot, ChessPromotionPiece } from "@26/shared";
+import type { ChessGuestSnapshot, ChessPromotionPiece } from "@byoq/shared";
 
 export type ChessGameProps = {
   snapshot: ChessGuestSnapshot;

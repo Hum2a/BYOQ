@@ -103,7 +103,7 @@ export const plainSkin: ThemeSkin = {
   motif: "none",
 };
 
-type SkinnedThemeId = Exclude<ThemeId, "26-basic">;
+type SkinnedThemeId = Exclude<ThemeId, "byoq-basic">;
 
 function family<const T extends readonly SkinnedThemeId[]>(
   ids: T,
@@ -150,7 +150,7 @@ const skinned = {
     motif: "scatter",
     icon: "utensils",
   }),
-  ...family(["gta-vi-vice-birthday"], {
+  ...family(["gta-vi-vice-night"], {
     id: "vice",
     ground: "sunset",
     shape: "cut",
@@ -160,7 +160,7 @@ const skinned = {
   ...family(
     [
       "persona-1-origins",
-      "persona-2-innocent-birthday",
+      "persona-2-innocent-sin",
       "persona-3-portable-pink-route",
       "my-hero-academia-plus-ultra",
     ],
@@ -193,12 +193,7 @@ const skinned = {
     icon: "mask",
   }),
   ...family(
-    [
-      "humza-os",
-      "birthday-exe",
-      "scarlet-nexus-brain-drive",
-      "usual-table-laptop-open",
-    ],
+    ["host-os", "party-exe", "scarlet-nexus-brain-drive", "usual-table-laptop-open"],
     { id: "crt", ground: "grid", shape: "chunky", mark: "terminal", finish: "minimal" },
   ),
   ...family(
@@ -206,7 +201,7 @@ const skinned = {
       "cafe-leblanc",
       "tea-obviously",
       "paper-party",
-      "chinese-takeaway-at-humzas",
+      "chinese-takeaway",
       "midnight-matcha",
       "pistachio-party",
       "peach-please",
@@ -216,7 +211,7 @@ const skinned = {
   ),
   ...family(
     [
-      "bbno-birthday-budget",
+      "bbno-budget",
       "yung-gravy-gravy-boat",
       "ultraviolet",
       "rum-and-coke",
@@ -237,10 +232,13 @@ const skinned = {
     mark: "note",
     finish: "extravagant",
   }),
-  ...family(
-    ["mchumza-birthday-meal", "amazon-out-for-delivery", "501-fun-maximum-fun"],
-    { id: "service", ground: "tiles", shape: "ticket", mark: "spoon", finish: "solid" },
-  ),
+  ...family(["late-night-meal", "amazon-out-for-delivery", "501-fun-maximum-fun"], {
+    id: "service",
+    ground: "tiles",
+    shape: "ticket",
+    mark: "spoon",
+    finish: "solid",
+  }),
   ...family(["corestream-risk-accepted"], {
     id: "service",
     ground: "tiles",
@@ -257,11 +255,11 @@ const skinned = {
   }),
   ...family(
     [
-      "version-26",
+      "version-one",
       "main-character",
-      "the-humza-show",
-      "humza-according-to-everyone",
-      "21-november",
+      "the-host-show",
+      "according-to-everyone",
+      "opening-night",
     ],
     {
       id: "show",
@@ -271,7 +269,7 @@ const skinned = {
       finish: "extravagant",
     },
   ),
-  ...family(["baseer-live"], {
+  ...family(["live-wire"], {
     id: "mic",
     ground: "glow",
     shape: "round",
@@ -284,8 +282,8 @@ const skinned = {
     [
       "the-velvet-room",
       "persona-3-midnight-hour",
-      "november-nights",
-      "humza-after-hours",
+      "neon-nights",
+      "after-hours",
       "pokemon-gengar-hours",
       "final-fantasy-vii-mako",
     ],
@@ -315,12 +313,7 @@ const skinned = {
     },
   ),
   ...family(
-    [
-      "wallington-grammar-school-arc",
-      "greenshaw-next-chapter",
-      "portsmouth-student-save-file",
-      "the-humza-archives",
-    ],
+    ["grammar-school-arc", "college-next-chapter", "student-save-file", "the-archives"],
     { id: "ruled", ground: "ruled", shape: "chunky", mark: "numeral", finish: "solid" },
   ),
   ...family(
@@ -341,13 +334,13 @@ const skinned = {
   ),
   ...family(
     [
-      "26-karat",
+      "gold-karat",
       "confetti-department",
       "high-score-club",
       "steal-the-spotlight",
-      "quarter-life-deluxe",
-      "dragon-ball-birthday-saiyan",
-      "humza-studio",
+      "deluxe-night",
+      "dragon-ball-saiyan",
+      "studio-session",
     ],
     {
       id: "foil",
@@ -390,7 +383,7 @@ const skinned = {
 } satisfies Record<SkinnedThemeId, ThemeSkin>;
 
 export function skinFor(id: ThemeId): ThemeSkin {
-  if (id === "26-basic") {
+  if (id === "byoq-basic") {
     return plainSkin;
   }
   return skinned[id];

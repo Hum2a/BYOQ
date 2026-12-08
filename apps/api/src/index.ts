@@ -6,7 +6,7 @@ import {
   appVersion,
   healthResponseSchema,
   liveConnectionNotFoundMessage,
-} from "@26/shared";
+} from "@byoq/shared";
 import { authFailure } from "./auth/http.ts";
 import { registerAuthRoutes } from "./auth/routes";
 import { registerMediaRoutes } from "./media/routes";
@@ -41,7 +41,7 @@ app.onError((error) => {
 app.get("/api/health", (c) => {
   const parsed = healthResponseSchema.safeParse({
     ok: true,
-    service: "26-humza-website",
+    service: "byoq",
     environment: c.env.APP_ENV,
     version: appVersion,
   });

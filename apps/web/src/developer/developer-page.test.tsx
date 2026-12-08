@@ -80,7 +80,7 @@ it("runs the existing show commands from the developer page", async () => {
   await mountControls(<DeveloperPage />);
   for (const [label, action] of [
     ["Start illustrative demo", "start"],
-    ["Start birthday game", "start-birthday"],
+    ["Start party pack", "start-party"],
   ]) {
     fireEvent.click(screen.getByRole("button", { name: label }));
     await waitFor(() =>
@@ -123,7 +123,7 @@ it("starts a kart lobby in the same tab as the fleet and disables other pack sta
     ).disabled,
   ).toBe(true);
   expect(
-    (screen.getByRole("button", { name: "Start birthday game" }) as HTMLButtonElement)
+    (screen.getByRole("button", { name: "Start party pack" }) as HTMLButtonElement)
       .disabled,
   ).toBe(true);
   fireEvent.click(screen.getByRole("button", { name: "Start kart race" }));

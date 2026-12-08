@@ -1,12 +1,8 @@
-# 26.humza.website - birthday party game plan
+# BYOQ party game plan
 
 [Home](../README.md) · [Documentation](README.md) · [Event runbook](event-runbook.md)
 
-Updated: 22 September 2026  
-Event: Humza's 26th birthday, 21 November 2026  
-Presenter: Baseer  
-Screen operator and administrator: Humza  
-Status: Consolidated working plan. Agreed product decisions are distinguished from recommended implementation defaults and remaining content choices.
+Historical architecture plan for this engine. Names of the original party are not product requirements. Guests play individually; one host controls `/admin`; a presenter may pair a phone.
 
 <details>
 <summary>On this page</summary>

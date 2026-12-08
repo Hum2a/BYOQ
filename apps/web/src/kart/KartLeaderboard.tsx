@@ -1,4 +1,4 @@
-import type { KartRaceView } from "@26/shared";
+import type { KartRaceView } from "@byoq/shared";
 import { DriverBadge } from "./DriverBadge";
 import { useKartDrivers } from "./drivers-context";
 import { Scoreboard } from "../ui/scoreboard";

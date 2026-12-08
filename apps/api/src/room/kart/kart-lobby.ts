@@ -6,8 +6,8 @@ import {
   kartTrackCatalogue,
   contentVersionSchema,
   type KartTrackId,
-} from "@26/shared";
-import { freezeBirthdayOrder } from "../../questions/birthday-order.ts";
+} from "@byoq/shared";
+import { freezePartyOrder } from "../../questions/party-order.ts";
 import { readRoundState, writeRoundState } from "../../questions/round-state.ts";
 import { createSqlStore } from "../sql-store.ts";
 
@@ -43,7 +43,7 @@ export function chooseKartLobbyTrack(
   const codes: Record<KartTrackId, string> = {
     "mario-circuit-v1": "m1",
     "party-ring-v1": "r1",
-    "26-park-v1": "p1",
+    "park-v1": "p1",
   };
   const version = contentVersionSchema.parse(
     `kart-course-${sourceHash}-${codes[trackId]}${laps > 1 ? `l${laps}` : ""}${cpu ? `c${cpu}` : ""}`,
@@ -71,7 +71,7 @@ export function chooseKartLobbyTrack(
         ? `Room course: ${track.name}. The server owns driving, checkpoints, lap times and the ${track.raceLimitMs / 1000}-second cutoff. The starting grid and existing finisher-only points remain unchanged.`
         : `Room course: ${track.name}, ${lapWords.toLowerCase()}. The server owns driving, checkpoints, lap times and the ${windowMs / 1000}-second cutoff. The finish time is the whole race. The starting grid and existing finisher-only points remain unchanged.`,
   };
-  writeRoundState(sql, "__pack", "birthday-script", {
+  writeRoundState(sql, "__pack", "party-script", {
     ...script,
     version,
     questions: [question],
@@ -108,7 +108,7 @@ export function raceWindowWords(ms: number) {
 
 /** Freeze just the existing race; never edit the saved birthday order. */
 export async function freezeKartLobby() {
-  const script = await freezeBirthdayOrder({
+  const script = await freezePartyOrder({
     revision: 0,
     ids: ["kart-sprint"],
     updatedAt: null,
@@ -127,7 +127,7 @@ export function assertKartLobbyAction(sql: SqlStorage, action: string) {
     readKartLobby(sql) &&
     [
       "start-demo",
-      "start-birthday",
+      "start-party",
       "start-kart-rehearsal",
       "start-fixture",
       "developer-configure",

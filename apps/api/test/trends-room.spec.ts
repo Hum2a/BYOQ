@@ -4,7 +4,7 @@ import {
   analyticsTrendsSchema,
   normaliseDeviceReport,
   roomAnalyticsSchema,
-} from "@26/shared";
+} from "@byoq/shared";
 import { withClientApiQuery } from "./client-api-key.ts";
 import { payloadDigest } from "../src/room/digest.ts";
 
@@ -92,7 +92,7 @@ async function answer(stub: Stub, gameId: string, player: Player, optionId: stri
         Upgrade: "websocket",
         Connection: "Upgrade",
         Origin: "http://example.com",
-        Cookie: `26_guest=${player.gameId}.${player.playerId}.${player.secret}`,
+        Cookie: `byoq_guest=${player.gameId}.${player.playerId}.${player.secret}`,
       },
     }),
   );

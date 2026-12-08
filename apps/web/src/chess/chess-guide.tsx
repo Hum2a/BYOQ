@@ -4,7 +4,7 @@ import {
   chessPiecePoints,
   chessStartingBlackMaterial,
   chessTimeWinBonus,
-} from "@26/shared";
+} from "@byoq/shared";
 import { pieceNames, pieceSrc, type PieceKind } from "./board-model";
 
 const valued: (keyof typeof chessPiecePoints)[] = ["q", "r", "b", "n", "p"];

@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import * as THREE from "three";
-import { defaultKartVfxPreset } from "@26/shared";
+import { defaultKartVfxPreset } from "@byoq/shared";
 import { createNativeKartVfx, kartVfxMaskData } from "./vfx-renderer";
 it("creates a finite original neutral alpha atlas with distinct flame, sparkle and curved masks", () => {
   const atlas = kartVfxMaskData();

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { expect, it } from "vitest";
-import { importedWalls, ringWalls, parkWalls } from "@26/shared";
+import { importedWalls, ringWalls, parkWalls } from "@byoq/shared";
 import { KartCollisionBench, KartCollisionOverlay } from "./kart-collision-overlay";
 
 it("draws the exact baked solver segments, named accepted history and local eased switches", async () => {
@@ -75,7 +75,7 @@ it("rehearses real swept contacts on all three actual courses without a room", a
     ).toHaveLength(0),
   );
   fireEvent.change(screen.getByLabelText("Rehearsal course"), {
-    target: { value: "26-park-v1" },
+    target: { value: "park-v1" },
   });
   expect(
     view.container.querySelector('[data-layer="walls"]')?.getAttribute("data-segments"),

@@ -5,7 +5,7 @@ import {
   publicResultsSchema,
   type PersonalResults,
   type PublicResults,
-} from "@26/shared";
+} from "@byoq/shared";
 import type { PersonalArchive, PublicArchive } from "../archive/document.ts";
 
 const galleryNote =

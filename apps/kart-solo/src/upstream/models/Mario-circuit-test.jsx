@@ -9,7 +9,7 @@ import { useGLTF } from "@react-three/drei";
 import { useEffect } from "react";
 import { useGameStore } from "../store";
 import { useRef } from "react";
-import { kartAssetPaths } from "@26/shared";
+import { kartAssetPaths } from "@byoq/shared";
 
 export function Track(props) {
   const { nodes, materials, scene } = useGLTF(

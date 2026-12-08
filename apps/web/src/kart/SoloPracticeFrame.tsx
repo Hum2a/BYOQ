@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { LobbyDriver, KartVfxPreset, KartLookPreset } from "@26/shared";
+import type { LobbyDriver, KartVfxPreset, KartLookPreset } from "@byoq/shared";
 import { driverFaceUrl } from "./driver-face";
 import "./driver.css";
 import {

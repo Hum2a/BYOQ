@@ -1,7 +1,7 @@
 import { render, waitFor } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { KartProjectileLayer } from "./KartProjectileLayer";
-import { createKartRace, projectKartRace } from "@26/shared";
+import { createKartRace, projectKartRace } from "@byoq/shared";
 import { KartMap } from "./KartMap";
 it("places live imported-course projectiles in the same coordinates as the map", () => {
   const race = projectKartRace(

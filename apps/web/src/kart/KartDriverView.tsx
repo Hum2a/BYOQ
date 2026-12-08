@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { KartRenderState } from "./view-readiness";
-import type { KartRaceView } from "@26/shared";
+import type { KartRaceView } from "@byoq/shared";
 import { KartMap } from "./KartMap";
 import { GraphicsControls } from "./graphics-controls";
 import { useKartGraphics } from "./graphics-preferences";

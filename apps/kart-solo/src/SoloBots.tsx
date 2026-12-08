@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useGLTF } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { kartAssetPaths, kartPracticeBotMax } from "@26/shared";
+import { kartAssetPaths, kartPracticeBotMax } from "@byoq/shared";
 import { importedGroundAt } from "../../../packages/shared/src/kart/kart-track";
 import {
   createNativeDriverRig,

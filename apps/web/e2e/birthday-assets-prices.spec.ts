@@ -4,9 +4,9 @@ test("Pokémon PNGs fit unchanged cards, and both dated inflation sliders rehear
   page,
 }) => {
   test.setTimeout(180_000);
-  await page.goto("/admin/phone-preview/birthday-draft/favourite-pokemon");
+  await page.goto("/admin/phone-preview/example-draft/favourite-pokemon");
   await page.getByRole("link", { name: "Admin sign in →" }).click();
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -143,7 +143,7 @@ test("Pokémon PNGs fit unchanged cards, and both dated inflation sliders rehear
   await expect(page.getByRole("button", { name: "Mudkip", exact: true })).toBeVisible();
   for (const id of ["inflation-freddo", "inflation-petrol"]) {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`/admin/phone-preview/birthday-draft/${id}`);
+    await page.goto(`/admin/phone-preview/example-draft/${id}`);
     const slider = page.getByRole("slider", { name: "Estimate" });
     await expect(slider).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
@@ -153,7 +153,7 @@ test("Pokémon PNGs fit unchanged cards, and both dated inflation sliders rehear
       page.getByText(id === "inflation-freddo" ? /typically 20p in 2012/ : /138.35p/),
     ).toBeVisible();
     const payload = await page.request.get(
-      `/api/admin/content/birthday-draft/questions/${id}/preview`,
+      `/api/admin/content/example-draft/questions/${id}/preview`,
     );
     const body = await payload.json();
     expect(body.question).not.toHaveProperty("truth");

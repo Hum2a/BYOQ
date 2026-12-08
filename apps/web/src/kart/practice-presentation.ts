@@ -5,7 +5,7 @@ import {
   type KartLookPreset,
   type KartVfxPreset,
   type DriverStyle,
-} from "@26/shared";
+} from "@byoq/shared";
 
 export const practicePresentationKind = "kart-practice-presentation";
 export const practiceFaceLimit = 2 * 1024 * 1024;

@@ -12,7 +12,7 @@ import {
   parkRoute,
   parkLanePoint,
   type KartRaceView,
-} from "@26/shared";
+} from "@byoq/shared";
 import { evictMediaUrl, useCachedMediaSrc } from "../media/media-cache";
 import { driverFaceUrl } from "./driver-face";
 import { useKartDrivers } from "./drivers-context";
@@ -110,7 +110,7 @@ export function KartMap({
     >
       {park ? (
         <path
-          data-track-road="26-park-v1"
+          data-track-road="park-v1"
           d={(["left", "right"] as const)
             .map(
               (side) =>

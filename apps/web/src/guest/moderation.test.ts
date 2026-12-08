@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blockedAnswer, blockedNickname, normaliseForScreening } from "@26/shared";
+import { blockedAnswer, blockedNickname, normaliseForScreening } from "@byoq/shared";
 
 // Fixtures are ROT13-encoded so the test does not spell out slurs.
 const rot13 = (text: string) =>
@@ -58,7 +58,7 @@ describe("written answers", () => {
     for (const answer of [
       "Shit at quizzes and worse at karaoke",
       "Went for a fag break and never came back",
-      "Humza's mum, obviously",
+      "The host's mum, obviously",
       "The fag got soggy in the rain",
       "Scunthorpe United's worst ever signing",
       "Spicy chicken and regret",

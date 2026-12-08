@@ -6,12 +6,12 @@ import { readRaid } from "../src/questions/push-luck.ts";
 
 it("freezes the Raid before anyone bails, banks a bail and settles holders at the reveal", async () => {
   const registry = env.ROOM_CODE_REGISTRY.getByName("codes");
-  const current = await registry.birthdayOrder();
-  const saved = await registry.updateBirthdayOrder(
+  const current = await registry.partyOrder();
+  const saved = await registry.updatePartyOrder(
     {
       requestId: crypto.randomUUID(),
       expectedRevision: current.revision,
-      ids: ["cursed-search-history", "kart-sprint"],
+      ids: ["cursed-search", "kart-sprint"],
     },
     1000,
   );
@@ -38,7 +38,7 @@ it("freezes the Raid before anyone bails, banks a bail and settles holders at th
     now: new Date().toISOString(),
   });
   if (!bailer.ok || !holder.ok) throw new Error("Join failed.");
-  const started = await stub.startBirthday({
+  const started = await stub.startParty({
     ...control,
     requestId: crypto.randomUUID(),
     nowMs: Date.now(),
@@ -47,7 +47,7 @@ it("freezes the Raid before anyone bails, banks a bail and settles holders at th
 
   await reach(stub, control, "collect");
   const raid = await runInDurableObject(stub, (_instance, state) =>
-    readRaid(state.storage.sql, "cursed-search-history"),
+    readRaid(state.storage.sql, "cursed-search"),
   );
   expect([2, 3, 4, null]).toContain(raid);
 
@@ -100,10 +100,7 @@ async function reach(
 ) {
   for (let step = 0; step < 20; step += 1) {
     const snapshot = await stub.snapshotFor("stage");
-    if (
-      snapshot.play?.question.id === "cursed-search-history" &&
-      snapshot.phase === phase
-    )
+    if (snapshot.play?.question.id === "cursed-search" && snapshot.phase === phase)
       return;
     const moved = await stub.advanceRound({
       ...control,
@@ -126,7 +123,7 @@ async function connect(
         Upgrade: "websocket",
         Connection: "Upgrade",
         Origin: "http://example.com",
-        Cookie: `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`,
+        Cookie: `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`,
       },
     }),
   );

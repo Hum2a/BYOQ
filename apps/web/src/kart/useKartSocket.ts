@@ -5,7 +5,7 @@ import {
   type KartControls,
   type KartInput,
   type KartRaceView,
-} from "@26/shared";
+} from "@byoq/shared";
 
 /** Re-send held controls so the room keeps them fresh. */
 const heartbeatMs = 100;

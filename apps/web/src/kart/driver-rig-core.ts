@@ -1,5 +1,5 @@
 import type * as THREE from "three";
-import { defaultDriverStyle, type DriverStyle, type LobbyDriver } from "@26/shared";
+import { defaultDriverStyle, type DriverStyle, type LobbyDriver } from "@byoq/shared";
 
 /** How the driver should hold themselves this frame. Pure, so it can be tested. */
 export type DriverMood = {

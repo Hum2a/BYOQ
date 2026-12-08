@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type { AdminSession } from "@26/shared";
+import type { AdminSession } from "@byoq/shared";
 import { fetchAdminSession } from "./admin-api";
 
 type SessionState =

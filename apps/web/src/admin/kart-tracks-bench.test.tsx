@@ -15,7 +15,7 @@ vi.mock("../kart/KartDriverView", () => ({
 }));
 import { readKartTracks } from "./sections-api";
 import { KartTracksBench } from "./kart-tracks-bench";
-import { kartTrackPreview } from "@26/shared";
+import { kartTrackPreview } from "@byoq/shared";
 it("rehearses actual selected grid/recovery inputs, mode availability and real renderer controls without saving a room", async () => {
   vi.mocked(readKartTracks).mockImplementation(async (selection) =>
     kartTrackPreview(selection),
@@ -72,7 +72,7 @@ it("rehearses the original park and finite actual driving while public modes rem
   );
   await screen.findByText(/Mario circuit · Imported/);
   fireEvent.change(screen.getByLabelText("Preview track"), {
-    target: { value: "26-park-v1" },
+    target: { value: "park-v1" },
   });
   await screen.findByText(/26 Park · Original party course/);
   fireEvent.change(screen.getByLabelText("Preview state"), {
@@ -80,14 +80,14 @@ it("rehearses the original park and finite actual driving while public modes rem
   });
   await screen.findByText(/actual shared driving after three seconds/);
   expect(readKartTracks).toHaveBeenLastCalledWith({
-    track: "26-park-v1",
+    track: "park-v1",
     slot: 1,
     beat: "drive",
   });
   expect(
     screen.getByRole("list", { name: "Course mode availability" }).textContent,
   ).toContain("Connected race · Available");
-  expect(document.querySelector('[data-track-road="26-park-v1"]')).toBeTruthy();
+  expect(document.querySelector('[data-track-road="park-v1"]')).toBeTruthy();
 });
 it("shows failed validated reads honestly and allows retry", async () => {
   vi.mocked(readKartTracks)

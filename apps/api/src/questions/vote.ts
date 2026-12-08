@@ -1,5 +1,5 @@
 import { createSqlStore } from "../room/sql-store.ts";
-import { blockedAnswer } from "@26/shared";
+import { blockedAnswer } from "@byoq/shared";
 import {
   answerBlockedMessage,
   answerClosedMessage,

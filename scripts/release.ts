@@ -232,7 +232,7 @@ function prepareSecrets(environment: DeployableEnvironment) {
 }
 
 function withSecretsFile(envText: string, run: (filePath: string) => void) {
-  const directory = mkdtempSync(path.join(os.tmpdir(), "26-humza-secrets-"));
+  const directory = mkdtempSync(path.join(os.tmpdir(), "byoq-secrets-"));
   const filePath = path.join(directory, "secrets.env");
   try {
     writeFileSync(filePath, envText, "utf8");

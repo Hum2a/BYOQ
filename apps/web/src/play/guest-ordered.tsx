@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Reorder, useDragControls } from "motion/react";
-import type { PlaySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { SubmitButton } from "./controls/SubmitButton";
 import { roundSubmitState } from "./controls/submit-state";

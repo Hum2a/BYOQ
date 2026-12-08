@@ -13,9 +13,9 @@ import {
   type TrendPlayer,
   type TrendQuestion,
   type TrendResponse,
-} from "@26/shared";
+} from "@byoq/shared";
 import { toPlayable } from "../src/questions/authoring.ts";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
 import { hasRightAndWrong } from "../src/stats/trend-source.ts";
 
 const iphone: TrendDevice = {
@@ -277,7 +277,7 @@ describe("answer trends", () => {
   });
 
   it("counts every right-or-wrong mechanic in the game's accuracy history", () => {
-    const scored = birthdayPack.catalogue
+    const scored = examplePack.catalogue
       .map((question) => toPlayable(question))
       .filter(
         (question): question is NonNullable<typeof question> => question !== undefined,

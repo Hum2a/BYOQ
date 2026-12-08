@@ -20,7 +20,7 @@ import {
   secondId,
   setupControls,
 } from "./controls.test-support";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 
 const photoId = "00000000-0000-4000-8000-0000000000f1";
 

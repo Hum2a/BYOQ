@@ -19,7 +19,7 @@ Detailed, file-scoped rules live in `.agents/rules/60-perf-*.md` (synced to `.cu
 - **No force-push** to shared branches. No `--force` / `--force-with-lease` on `master`.
 - **Do not deploy**, create paid cloud resources, or change staging/production secrets unless the owner asked in this turn.
 - **Do not add Playwright or other E2E/browser runners.** The owner has prohibited them. Prove behaviour with typecheck, lint, Vitest (jsdom / workers pool), and existing Node script tests.
-- **Before finishing:** `npm run typecheck`, `npm run lint`, and the unit tests that cover what you touched (`npm run test:unit` and/or `npm run test -w @26/api`). Run `npm run build` when the client graph, public assets, or Vite config changed so `budget:web` runs.
+- **Before finishing:** `npm run typecheck`, `npm run lint`, and the unit tests that cover what you touched (`npm run test:unit` and/or `npm run test -w @byoq/api`). Run `npm run build` when the client graph, public assets, or Vite config changed so `budget:web` runs.
 - **Do not delete, rewrite, or “clean up” unrelated code** to make a diff look tidy. Do not skip, `.only`, or delete a failing test to get green.
 - **Ask (or stop and report) before a large refactor**, a new state store, a second socket client, a new scheduler, or a competing score engine. Work in the existing modules.
 - **Do not copy LifeSmart**, pupil-specific rules, or unrelated repos into this tree.
@@ -41,7 +41,7 @@ npm run typecheck
 npm run lint            # ESLint plus scripts/check-structure.mjs
 npm run check:structure
 npm run test:unit
-npm run test -w @26/api
+npm run test -w @byoq/api
 npm run build          # includes secrets scan and bundle budget
 npm run budget:web     # Vite dist gzip budgets; needs a prior web build
 npm run agents:sync    # after editing .agents

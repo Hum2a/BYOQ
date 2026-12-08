@@ -1,4 +1,4 @@
-import { roomPlayerLimit } from "@26/shared";
+import { roomPlayerLimit } from "@byoq/shared";
 export const maxPlayers = roomPlayerLimit;
 export const maxTransfers = 40;
 export const maxNameReactions = 10;
@@ -88,7 +88,7 @@ export const predictionContestantMessage =
 export const predictionUnknownMessage = "That player is not in this duel.";
 export const demoScoringVersion = "demo-rounds-v4";
 export const trollLockedMessage = "Trolls open once the game starts.";
-/** Each guest waits `trollCooldownMs` (in `@26/shared`) between trolls. */
+/** Each guest waits `trollCooldownMs` (in `@byoq/shared`) between trolls. */
 export const trollCooldownMessage = "Your next troll is still recharging.";
 export const trollKindMessage = "That troll is not in this game.";
 export const trollSwitchedOffMessage = "The host has switched that troll off.";

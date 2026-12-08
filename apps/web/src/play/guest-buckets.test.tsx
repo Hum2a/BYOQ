@@ -1,8 +1,8 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { GuestRank } from "./guest-rank";
-import type { PlaySnapshot } from "@26/shared";
-import type { LobbySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { StagePlay } from "./stage-play";
 
 const items = Array.from({ length: 18 }, (_, i) => ({
@@ -19,8 +19,8 @@ const play = {
     ties: "shared",
     items,
     tiers: [
-      { id: "ed", label: "Ed" },
-      { id: "humza", label: "Humza" },
+      { id: "alex", label: "Alex" },
+      { id: "sam", label: "Sam" },
     ],
   },
   selfAnswer: null,
@@ -35,8 +35,8 @@ it("assigns the whole list, allows corrections and sends one complete submission
   expect(send.disabled).toBe(true);
   const groups = screen.getAllByRole("group");
   for (const group of groups)
-    fireEvent.click(within(group).getByRole("button", { name: "Ed" }));
-  fireEvent.click(within(groups[0]!).getByRole("button", { name: "Humza" }));
+    fireEvent.click(within(group).getByRole("button", { name: "Alex" }));
+  fireEvent.click(within(groups[0]!).getByRole("button", { name: "Sam" }));
   expect(screen.getByRole("status").textContent).toContain("18 / 18");
   expect(send.disabled).toBe(false);
   fireEvent.click(send);
@@ -44,14 +44,14 @@ it("assigns the whole list, allows corrections and sends one complete submission
   expect(onSubmit.mock.calls[0]![0]).toHaveLength(18);
   expect(onSubmit.mock.calls[0]![0]).toContainEqual({
     itemId: "quote-0",
-    tierId: "humza",
+    tierId: "sam",
   });
 });
 
 it.each(["pending", "accepted", "paused"])(
   "locks assignment controls while %s",
   (state) => {
-    const accepted = items.map((item) => ({ itemId: item.id, tierId: "ed" }));
+    const accepted = items.map((item) => ({ itemId: item.id, tierId: "alex" }));
     render(
       <GuestRank
         play={{
@@ -66,13 +66,13 @@ it.each(["pending", "accepted", "paused"])(
     );
     expect(
       screen
-        .getAllByRole("button", { name: "Ed" })
+        .getAllByRole("button", { name: "Alex" })
         .every((button) => (button as HTMLButtonElement).disabled),
     ).toBe(true);
     if (state === "accepted")
       expect(
         screen
-          .getAllByRole("button", { name: "Ed" })
+          .getAllByRole("button", { name: "Alex" })
           .every((button) => button.getAttribute("aria-pressed") === "true"),
       ).toBe(true);
   },
@@ -95,7 +95,7 @@ it("keeps speaker answers off stage before reveal, then reveals quotes under the
   } as unknown as LobbySnapshot;
   const view = render(<StagePlay snapshot={snapshot} />);
   expect(screen.getByText("3 submissions in.")).toBeTruthy();
-  expect(screen.queryByRole("region", { name: "Ed quotes" })).toBeNull();
+  expect(screen.queryByRole("region", { name: "Alex quotes" })).toBeNull();
   view.rerender(
     <StagePlay
       snapshot={{
@@ -106,8 +106,8 @@ it("keeps speaker answers off stage before reveal, then reveals quotes under the
           reveal: {
             kind: "rank",
             order: [
-              { tierId: "ed", label: "Ed", itemIds: ["quote-0"] },
-              { tierId: "humza", label: "Humza", itemIds: ["quote-1"] },
+              { tierId: "alex", label: "Alex", itemIds: ["quote-0"] },
+              { tierId: "sam", label: "Sam", itemIds: ["quote-1"] },
             ],
             rankings: [],
           },
@@ -116,12 +116,12 @@ it("keeps speaker answers off stage before reveal, then reveals quotes under the
     />,
   );
   expect(
-    within(screen.getByRole("region", { name: "Ed quotes" })).getByText(
+    within(screen.getByRole("region", { name: "Alex quotes" })).getByText(
       "Stand-in quotation 1",
     ),
   ).toBeTruthy();
   expect(
-    within(screen.getByRole("region", { name: "Humza quotes" })).getByText(
+    within(screen.getByRole("region", { name: "Sam quotes" })).getByText(
       "Stand-in quotation 2",
     ),
   ).toBeTruthy();

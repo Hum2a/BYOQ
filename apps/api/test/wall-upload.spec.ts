@@ -46,7 +46,7 @@ it("sends a wall photo from the lobby, waits for approval and replays a retried 
   const post = {
     name: "wall-post",
     mediaId: photo.mediaId,
-    caption: "  Happy\nbirthday   Humza!  ",
+    caption: "  Happy\nquiz   night!  ",
     frame: "wanted",
   };
   expect(await socket.send(post, requestId)).toEqual({ accepted: true });
@@ -59,7 +59,7 @@ it("sends a wall photo from the lobby, waits for approval and replays a retried 
   expect(mine).toHaveLength(1);
   expect(mine[0]).toMatchObject({
     mediaId: photo.mediaId,
-    caption: "Happy birthday Humza!",
+    caption: "Happy quiz night!",
     frame: "wanted",
     keep: true,
     status: "pending",

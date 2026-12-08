@@ -1,4 +1,4 @@
-import type { LobbyPlayer, PlaySnapshot } from "@26/shared";
+import type { LobbyPlayer, PlaySnapshot } from "@byoq/shared";
 
 /** Stand-in data for the vote board rehearsal. Nothing here reaches a room. */
 

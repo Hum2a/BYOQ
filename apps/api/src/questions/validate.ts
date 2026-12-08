@@ -1,5 +1,5 @@
 import { assertPushOutcome, pushBailOptionId } from "./push-luck.ts";
-import { contentLimits, mapPinSchema, questionOptionImageSchema } from "@26/shared";
+import { contentLimits, mapPinSchema, questionOptionImageSchema } from "@byoq/shared";
 import { implementedTrollKinds, questionModifiers } from "../troll/catalogue.ts";
 import { toPlayable } from "./authoring.ts";
 import {
@@ -296,7 +296,7 @@ function suppliedIssues(
       issue(
         "error",
         "label",
-        `${question.id} must stay labelled as an illustrative demo until Humza supplies the party line.`,
+        `${question.id} must stay labelled as an illustrative demo until the pack supplies the party line.`,
       ),
     );
   }
@@ -555,7 +555,7 @@ function validatePlayableQuestions(
         issue(
           "error",
           "label",
-          `${question.id} must stay labelled as an illustrative demo until Humza supplies the party line.`,
+          `${question.id} must stay labelled as an illustrative demo until the pack supplies the party line.`,
         ),
       );
     }
@@ -919,7 +919,7 @@ function validKart(q: { trackId: string; timeLimitMs: number; collectMs: number 
   const limit =
     q.trackId === "party-ring-v1"
       ? 45000
-      : q.trackId === "mario-circuit-v1" || q.trackId === "26-park-v1"
+      : q.trackId === "mario-circuit-v1" || q.trackId === "park-v1"
         ? 180000
         : 0;
   return limit > 0 && q.timeLimitMs === limit && q.collectMs === limit;

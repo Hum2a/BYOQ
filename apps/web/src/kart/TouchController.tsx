@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
-import type { KartControls } from "@26/shared";
+import type { KartControls } from "@byoq/shared";
 import { SteeringPad } from "./SteeringPad";
 import { useKartControls } from "./useKartControls";
 import { defaultKartControls } from "./gamepad";

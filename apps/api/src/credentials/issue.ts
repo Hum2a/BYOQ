@@ -1,4 +1,4 @@
-import type { RoomCredentialRole } from "@26/shared";
+import type { RoomCredentialRole } from "@byoq/shared";
 import type { RoomCredentialDirectory, RoomCredentialRecord } from "./types.ts";
 import {
   createCredentialSecret,

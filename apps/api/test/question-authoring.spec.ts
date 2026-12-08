@@ -1,4 +1,4 @@
-import { contentLimits, publicQuestionSchema } from "@26/shared";
+import { contentLimits, publicQuestionSchema } from "@byoq/shared";
 import { describe, expect, it } from "vitest";
 import {
   choiceQuestion,
@@ -14,99 +14,20 @@ import {
   questionPacks,
   resolveContent,
 } from "../src/questions/registry.ts";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
 import { demoPack } from "../src/questions/packs/demo/manifest.ts";
 import { validatePack } from "../src/questions/validate.ts";
-import { missingRequirements } from "../src/questions/definition.ts";
-import { favouritePokemon } from "../src/questions/packs/birthday/favourite-pokemon.ts";
-import { howItalianIsHumza } from "../src/questions/packs/birthday/how-italian-is-humza.ts";
-import { christianityBranches } from "../src/questions/packs/birthday/christianity-branches.ts";
-import { inflationFreddo } from "../src/questions/packs/birthday/inflation-freddo.ts";
-import { inflationPetrol } from "../src/questions/packs/birthday/inflation-petrol.ts";
-import { commonPassword } from "../src/questions/packs/birthday/common-password.ts";
-import { completeAWordle } from "../src/questions/packs/birthday/complete-a-wordle.ts";
-import { trumpMadeUpCountry } from "../src/questions/packs/birthday/trump-made-up-country.ts";
-import { humzaEthnicity } from "../src/questions/packs/birthday/humza-ethnicity.ts";
-import { realNameCountBinface } from "../src/questions/packs/birthday/real-name-count-binface.ts";
-import { realNameTommyRobinson } from "../src/questions/packs/birthday/real-name-tommy-robinson.ts";
-import { realNameZackPolanski } from "../src/questions/packs/birthday/real-name-zack-polanski.ts";
-import { questionPreview } from "../src/room/question-preview.ts";
+import { commonPassword } from "../src/questions/packs/example/common-password.ts";
+import { wordleParty } from "../src/questions/packs/example/wordle-party.ts";
 
 const fixtureOptions = [
   { id: "yes", label: "Yes" },
   { id: "no", label: "No" },
 ];
 
-it("projects the Trump exact-set question with valid option ids and no public answer key", () => {
-  expect(
-    trumpMadeUpCountry.options.every((option) =>
-      contentLimits.optionId.test(option.id),
-    ),
-  ).toBe(true);
-  expect(trumpMadeUpCountry.outcome).toEqual({
-    kind: "multiple",
-    optionIds: ["us-israel", "japan-republic"],
-  });
-  const preview = questionPreview(birthdayPack, trumpMadeUpCountry);
-  expect(preview.interactive).toBe(true);
-  expect(preview.question).toMatchObject({ kind: "choice", outcome: "multiple" });
-  expect(
-    preview.question?.kind === "choice" &&
-      preview.question.options.map((option) => option.label),
-  ).toEqual(trumpMadeUpCountry.options.map((option) => option.label));
-  expect(JSON.stringify(preview)).not.toContain('"optionIds"');
-});
-
-it("keeps humza-ethnicity ready in the birthday catalogue without adding it to the default order", () => {
-  expect(
-    humzaEthnicity.options.every((option) => contentLimits.optionId.test(option.id)),
-  ).toBe(true);
-  expect(humzaEthnicity.status).toBe("ready");
-  expect(humzaEthnicity.outcome).toEqual({
-    kind: "multiple",
-    optionIds: ["pakistan", "tanzania"],
-    scoring: "partial",
-  });
-  expect(birthdayPack.catalogue.some((item) => item.id === humzaEthnicity.id)).toBe(
-    true,
-  );
-  expect(birthdayPack.order).not.toContain(humzaEthnicity.id);
-  const preview = questionPreview(birthdayPack, humzaEthnicity);
-  expect(preview.interactive).toBe(true);
-  expect(preview.question).toMatchObject({ kind: "choice", outcome: "multiple" });
-  expect(JSON.stringify(preview)).not.toContain('"optionIds"');
-});
-
-it.each([
-  [realNameCountBinface, "jon-harvey", "bin-unmasked"],
-  [realNameZackPolanski, "david-paulden", "deed-poll"],
-  [realNameTommyRobinson, "yaxley-lennon", "redacted-file"],
-] as const)(
-  "$0.id is a ready multiple-choice question with private answer key",
-  (authored, correctId, presentation) => {
-    expect(authored.kind).toBe("choice");
-    expect(authored.status).toBe("ready");
-    expect(authored.presentation).toBe(presentation);
-    expect(authored.options).toHaveLength(4);
-    expect(authored.options.every((o) => contentLimits.optionId.test(o.id))).toBe(true);
-    expect(authored.correctOption).toEqual({ known: correctId });
-    const entry = birthdayPack.catalogue.find((q) => q.id === authored.id);
-    expect(entry?.kind === "choice" && entry.modifiers).toEqual([
-      "steal",
-      "robin-hood",
-      "share",
-    ]);
-    const preview = questionPreview(birthdayPack, authored);
-    expect(preview.interactive).toBe(true);
-    expect(preview.question).toMatchObject({ kind: "choice", presentation });
-    expect(preview.question).not.toHaveProperty("correctOptionId");
-    expect(preview.question).not.toHaveProperty("explanation");
-  },
-);
-
 function partyPack(overrides: Partial<QuestionPack> = {}): QuestionPack {
   return {
-    packId: "birthday",
+    packId: "example",
     version: "fixture-pack",
     release: "released",
     profile: "party",
@@ -185,7 +106,7 @@ describe("question authoring", () => {
     expect(toPlayable(draft)).toBeUndefined();
     const pack = partyPack({
       release: "draft",
-      version: "birthday-draft",
+      version: "example-draft",
       catalogue: [draft],
       order: [],
     });
@@ -195,8 +116,8 @@ describe("question authoring", () => {
       issues.filter((item) => item.level === "incomplete").map((item) => item.code),
     ).toEqual(["incomplete", "incomplete"]);
     expect(JSON.stringify(draft)).not.toContain('"known"');
-    expect(birthdayPack.order).not.toContain(draft.id);
-    expect(birthdayPack.catalogue.map((question) => question.id)).not.toContain(
+    expect(examplePack.order).not.toContain(draft.id);
+    expect(examplePack.catalogue.map((question) => question.id)).not.toContain(
       draft.id,
     );
   });
@@ -236,9 +157,9 @@ describe("question authoring", () => {
 
   it("does not substitute another pack for an unavailable version", () => {
     expect(resolveContent("unreleased")).toEqual({ status: "lobby" });
-    expect(resolveContent("birthday-draft")).toEqual({
+    expect(resolveContent("example-draft")).toEqual({
       status: "unavailable",
-      version: "birthday-draft",
+      version: "example-draft",
       reason: "draft",
     });
     expect(resolveContent("missing-pack")).toEqual({
@@ -352,13 +273,13 @@ describe("question authoring", () => {
   it("keeps the birthday catalogue unpinned with its completed default rounds", () => {
     expect(questionPacks.map((pack) => pack.version)).toEqual([
       "demo-2026-09-22",
-      "birthday-draft",
+      "example-draft",
     ]);
-    expect(birthdayPack.release).toBe("draft");
-    expect(birthdayPack.order.at(-1)).toBe("best-dressed");
-    expect(resolveContent(birthdayPack.version)).toEqual({
+    expect(examplePack.release).toBe("draft");
+    expect(examplePack.order.at(-1)).toBe("best-dressed");
+    expect(resolveContent(examplePack.version)).toEqual({
       status: "unavailable",
-      version: birthdayPack.version,
+      version: examplePack.version,
       reason: "draft",
     });
   });
@@ -395,7 +316,7 @@ describe("question authoring", () => {
       id: "typed",
       title: "Typed",
       prompt: "Type it.",
-      accepted: { known: ["Jon Harvey"] },
+      accepted: { known: ["Pat Hale"] },
     });
     expect(typed.status).toBe("ready");
     expect(toPlayable(typed)).toMatchObject({ kind: "typed", maxLength: 60 });
@@ -465,7 +386,7 @@ describe("question authoring", () => {
         id: "typed",
         title: "Typed",
         prompt: "Type it.",
-        accepted: { known: ["Jon Harvey"] },
+        accepted: { known: ["Pat Hale"] },
       }),
     );
     if (!typed || typed.kind !== "typed") {
@@ -476,7 +397,7 @@ describe("question authoring", () => {
       kind: "typed",
       maxLength: typed.maxLength,
     });
-    expect(JSON.stringify(view)).not.toContain("Jon Harvey");
+    expect(JSON.stringify(view)).not.toContain("Pat Hale");
   });
 
   it("lets a poll list up to 16 options but keeps an ordinary choice at 8", () => {
@@ -541,111 +462,34 @@ describe("question authoring", () => {
   });
 
   it("keeps the birthday catalogue valid with drafts out of the running order", () => {
-    expect(validatePack(birthdayPack).filter((item) => item.level === "error")).toEqual(
+    expect(validatePack(examplePack).filter((item) => item.level === "error")).toEqual(
       [],
     );
-    expect(birthdayPack.order.length).toBeGreaterThan(0);
-    for (const id of birthdayPack.order) {
-      const question = birthdayPack.catalogue.find((item) => item.id === id);
+    expect(examplePack.order.length).toBeGreaterThan(0);
+    for (const id of examplePack.order) {
+      const question = examplePack.catalogue.find((item) => item.id === id);
       expect(question?.status).toBe("ready");
       expect(toPlayable(question!)).toBeDefined();
     }
-    for (const question of birthdayPack.catalogue.filter(
+    for (const question of examplePack.catalogue.filter(
       (item) => item.status === "draft",
     )) {
-      expect(birthdayPack.order).not.toContain(question.id);
+      expect(examplePack.order).not.toContain(question.id);
     }
   });
 });
 
-describe("October birthday question additions", () => {
-  it.each([
-    [favouritePokemon, "mudkip", ["Turtwig", "Mudkip", "Tepig", "Osama bin laden"]],
-    [
-      howItalianIsHumza,
-      "one-percent",
-      [
-        "1%",
-        "pineapple belongs on pizza",
-        "dominos pizza is better than rome pizza",
-        "0.5%",
-      ],
-    ],
-  ] as const)(
-    "keeps supplied choices and answer for $0.id",
-    (question, answer, labels) => {
-      expect(question.status).toBe("ready");
-      expect(question.options.map((option) => option.label)).toEqual(labels);
-      expect(question.correctOption).toEqual({ known: answer });
-      expect(missingRequirements(question)).toEqual([]);
-      expect(question.points).toBe(100);
-      expect(question.collectMs).toBe(20_000);
-      const playable = toPlayable(question);
-      expect(playable?.kind).toBe("choice");
-      expect(publicQuestionCore(playable!, 1, 2)).not.toHaveProperty("correctOptionId");
-      expect(publicQuestionCore(playable!, 1, 2)).not.toHaveProperty("notes");
-    },
-  );
-  it.each([commonPassword, christianityBranches])(
-    "plays $id with its real mechanic in the completed default order",
-    (question) => {
-      expect(question.status).toBe("ready");
-      expect(missingRequirements(question)).toEqual([]);
-      expect(toPlayable(question)).toBeDefined();
-      expect(birthdayPack.order).toContain(question.id);
-    },
-  );
-  it("uses room commonness and the supplied exact answer set without inventing a fixed password", () => {
+describe("example pack", () => {
+  it("is a draft party pack with a playable default order", () => {
+    expect(examplePack.packId).toBe("example");
+    expect(examplePack.release).toBe("draft");
+    expect(examplePack.order.at(-1)).toBe("best-dressed");
     expect(commonPassword.scoring).toBe("commonness");
-    expect(commonPassword.accepted).toEqual({ known: [] });
-    expect(christianityBranches.outcome).toEqual({
-      kind: "multiple",
-      optionIds: ["muggletonians", "the-jumpers", "ranters"],
-    });
-    expect(christianityBranches.correctOption).toEqual({ known: null });
-    expect(christianityBranches.prompt).toBe(
-      "Which of these ARE branches of Christianity?",
-    );
-    expect(christianityBranches.instructions).toBe("Select all that apply.");
-    expect(christianityBranches.options.map((option) => option.label)).toEqual([
-      "Unorthodox",
-      "Jisraeli",
-      "Irish Catholic Terrorists",
-      "Muggletonians",
-      "The Jumpers",
-      "Ranters",
-    ]);
-    expect(completeAWordle.kind).toBe("wordle");
-    expect(completeAWordle.answer).toEqual({ known: "VULGY" });
-    expect(completeAWordle.notes).toContain("Encore Glyph's classic board");
-    for (const slider of [inflationFreddo, inflationPetrol]) {
-      expect(slider.kind).toBe("slider");
-      expect(slider.prompt).toContain("guess the price in 2026");
-      expect(slider.notes).toContain("Show the 2012 price");
-      expect(slider.truth).toHaveProperty("known");
-      expect(slider.status).toBe("ready");
-      expect(missingRequirements(slider)).toEqual([]);
-    }
-  });
-  it("registers all seven entries without releasing or replacing the running game", () => {
-    const entries = [
-      favouritePokemon,
-      commonPassword,
-      completeAWordle,
-      inflationFreddo,
-      inflationPetrol,
-      howItalianIsHumza,
-      christianityBranches,
-    ];
-    const ids = birthdayPack.catalogue.map((question) => question.id);
-    for (const question of entries) expect(ids).toContain(question.id);
-    expect(birthdayPack.release).toBe("draft");
-    expect(birthdayPack.order.at(-1)).toBe("best-dressed");
-    for (const question of entries) expect(birthdayPack.order).toContain(question.id);
-    expect(resolveContent("birthday-draft").status).toBe("unavailable");
+    expect(wordleParty.answer).toEqual({ known: "VULGY" });
+    expect(resolveContent("example-draft").status).toBe("unavailable");
     expect(resolveContent(demoQuestionSetVersion).status).toBe("playable");
     expect(
-      validatePack(birthdayPack).filter((issue) => issue.level === "error"),
+      validatePack(examplePack).filter((issue) => issue.level === "error"),
     ).toEqual([]);
   });
 });

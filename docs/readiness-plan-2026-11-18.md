@@ -7,7 +7,7 @@
 [Home](../README.md) · [Documentation](README.md) · [Night of](night-of.md) · [Event runbook](event-runbook.md)
 
 The party is on 21 November. This sweep was written 18 November as of `master`
-`3fa5895`. **Correction, 19 November:** answer trends merged as [PR #41](https://github.com/Hum2a/26/pull/41). Staging and production were redeployed on **19 November 2026 at 18:36 GMT** and include PR #45 and the kart Controls panel. Security hardening is deliberately out of scope: the owner asked that it not slow anything down. The owner has done some phone testing; that is not yet recorded in the runbook checklist.
+`3fa5895`. **Correction, 19 November:** answer trends merged as [PR #41](https://github.com/example/byoq/pull/41). Staging and production were redeployed on **19 November 2026 at 18:36 GMT** and include PR #45 and the kart Controls panel. Security hardening is deliberately out of scope: the owner asked that it not slow anything down. The owner has done some phone testing; that is not yet recorded in the runbook checklist.
 
 Status words: **Ready** means content is complete and validated; **Check** means it works but needs an owner glance; **Gap** means something is missing.
 
@@ -64,7 +64,7 @@ Estimated show length: about 42 rounds × 60–90 s plus chess (2 min + intro), 
 | Question                                                                               | Status | What is needed                                                                                                               |
 | -------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | `esports-tag` (Humza's longest-running esports tag, seven options, C is the empty tag) | Ready  | Added 18 November. Add it to Running order and choose its slot. The scored-choice cap was raised from 6 to 8 options for it. |
-| `ed-or-humza` (18 quotes, sort into Ed or Humza)                                       | Gap    | Set `speaker` for all 18 quotes in `ed-or-humza.ts`, then add it to Running order if wanted.                                 |
+| `quote-sort` (18 quotes, sort into Ed or Humza)                                        | Gap    | Set `speaker` for all 18 quotes in `quote-sort.ts`, then add it to Running order if wanted.                                  |
 | `guess-emotional-support`, `guess-council-coup`, `guess-airport-lounge`                | Ready  | Add to Running order if wanted.                                                                                              |
 | `kart-park-grand-prix`                                                                 | Ready  | Alternative kart course; add only if a second race is wanted.                                                                |
 | `nextdoor-paranoia`                                                                    | Ready  | Typeset Marshall News Messenger (5 Feb 2024) post; catalogue only until added to Running order.                              |
@@ -89,7 +89,7 @@ Estimated show length: about 42 rounds × 60–90 s plus chess (2 min + intro), 
 
 ## 4. Documentation drift (low priority)
 
-- `docs/content/birthday-running-order.md` (presenter export) can lag the pack: rerun `npm run content:export` after order changes. Do not hand-edit `docs/content/*`.
+- `docs/content/party-running-order.md` (presenter export) can lag the pack: rerun `npm run content:export` after order changes. Do not hand-edit `docs/content/*`.
 - Night-of running order, drafts, and deploy state: [night-of.md](night-of.md).
 - 30 `react-refresh/only-export-components` lint warnings remain (development hot reload only).
 

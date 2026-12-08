@@ -1,4 +1,4 @@
-import type { PlaySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
 import { motion } from "motion/react";
 import { useDesignMotion } from "./designs/kit";
 

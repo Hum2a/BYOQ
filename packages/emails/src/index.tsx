@@ -16,7 +16,7 @@ import {
   render,
 } from "react-email";
 
-/** Fixed 26-basic email identity: email clients cannot apply the browser's theme variables. */
+/** Fixed byoq-basic email identity: email clients cannot apply the browser's theme variables. */
 const brand = {
   ink: "#14110e",
   paper: "#fff6e8",
@@ -61,7 +61,7 @@ export function emailPresentation(message: EmailMessage): Presentation {
     }
   }
   const code = message.text.match(/^Your sign-in code: (\d{6})$/m)?.[1];
-  const isSignIn = message.subject === "Sign in to 26";
+  const isSignIn = message.subject === "Sign in to BYOQ";
   const isVerify = message.subject === "Confirm your email for the party results";
   const isResults = message.subject === "Your party result";
   const result = isResults
@@ -385,7 +385,7 @@ export function PartyEmail({ message }: { message: EmailMessage }) {
                 margin: 0,
               }}
             >
-              26.humza.website · Keep your personal links and codes to yourself.
+              byoq.example.com · Keep your personal links and codes to yourself.
             </Text>
           </Section>
         </Container>

@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { chessPiecePoints, chessRoundScore } from "@26/shared";
+import { chessPiecePoints, chessRoundScore } from "@byoq/shared";
 import type { Question } from "../apps/api/src/questions/definition.ts";
 import {
   playableQuestions,
@@ -15,7 +15,7 @@ function exportContent(selected: string | undefined): void {
     ? questionPacks.filter((pack) => pack.packId === selected)
     : [...questionPacks];
   if (packs.length === 0) {
-    console.error(`Unknown pack "${selected}". Use demo or birthday.`);
+    console.error(`Unknown pack "${selected}". Use demo or example.`);
     process.exit(1);
   }
   for (const pack of packs) {
@@ -38,7 +38,7 @@ function exportContent(selected: string | undefined): void {
     const banner = [
       "Illustrative fixture pack.",
       `Question set \`${demo.version}\`.`,
-      "These lines are not Humza's party questions and they are not facts about guests.",
+      "These lines are fixture questions, not facts about guests.",
       "Fixture names such as Amina and Bilal exist so the demo can score a round.",
       "",
     ].join("\n");
@@ -54,34 +54,34 @@ function exportContent(selected: string | undefined): void {
     console.log("Wrote docs/content/illustrative-running-order.md");
   }
 
-  const birthday = packs.find((pack) => pack.packId === "birthday");
-  if (birthday) {
-    const playable = playableQuestions(birthday);
+  const example = packs.find((pack) => pack.packId === "example");
+  if (example) {
+    const playable = playableQuestions(example);
     const banner = [
-      "Birthday catalogue.",
-      `Question set \`${birthday.version}\`.`,
+      "Example catalogue.",
+      `Question set \`${example.version}\`.`,
       "This version is not pinned to a room.",
       "Drafts stay out of the running order until they are ready and explicitly included.",
       "",
     ].join("\n");
     const answerBody =
       playable.length === 0
-        ? "The birthday catalogue has no playable questions.\n"
+        ? "The example catalogue has no playable questions.\n"
         : playable.map(answerBlock).join("\n");
     const orderBody =
       playable.length === 0
-        ? "The birthday catalogue has no playable questions.\n"
+        ? "The example catalogue has no playable questions.\n"
         : playable.map(orderBlock).join("\n");
     writeFileSync(
-      path.join(directory, "birthday-answer-key.md"),
+      path.join(directory, "example-answer-key.md"),
       `${banner}# Offline answer key\n\n${answerBody}`,
     );
     writeFileSync(
-      path.join(directory, "birthday-running-order.md"),
+      path.join(directory, "example-running-order.md"),
       `${banner}# Presenter running order\n\n${orderBody}`,
     );
-    console.log("Wrote docs/content/birthday-answer-key.md");
-    console.log("Wrote docs/content/birthday-running-order.md");
+    console.log("Wrote docs/content/example-answer-key.md");
+    console.log("Wrote docs/content/example-running-order.md");
   }
 }
 

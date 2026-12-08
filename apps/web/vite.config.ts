@@ -221,7 +221,7 @@ function loadLocalApp(apiEntry: string): Promise<LocalApp> {
           ),
         },
       },
-      ssr: { noExternal: ["@26/shared"] },
+      ssr: { noExternal: ["@byoq/shared"] },
     });
     const loaded = (await loader.ssrLoadModule(apiEntry)) as { app: LocalApp };
     return loaded.app;
@@ -306,8 +306,7 @@ function localAuthEnv() {
   };
   return {
     APP_ENV: "local",
-    ADMIN_EMAIL:
-      readDevVar("ADMIN_EMAIL") || "humzab1711@hotmail.com,adenreh@gmail.com",
+    ADMIN_EMAIL: readDevVar("ADMIN_EMAIL") || "admin@example.com,admin@example.com",
     BETTER_AUTH_SECRET: "",
     BETTER_AUTH_URL: "",
     DATABASE_URL: "",

@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import * as THREE from "three";
-import { kartLookPresetSchema, neutralKartLook } from "@26/shared";
+import { kartLookPresetSchema, neutralKartLook } from "@byoq/shared";
 import { createNativeKartEnvironment } from "./look-environment";
 it("keeps neutral untouched, uses procedural Low sky without reflection assets, bounds shadows and restores ownership", () => {
   const scene = new THREE.Scene(),

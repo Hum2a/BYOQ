@@ -13,7 +13,7 @@ import {
   kartNeutral,
   createDrivingBody,
   kartItemNames,
-} from "@26/shared";
+} from "@byoq/shared";
 import { TouchController } from "./TouchController";
 import { useKartSocket } from "./useKartSocket";
 import { GuestKart } from "./GuestKart";
@@ -23,7 +23,7 @@ import {
   steerFromPointer,
   steerFromTravel,
 } from "./steering";
-import type { LobbySnapshot, KartLookPreset } from "@26/shared";
+import type { LobbySnapshot, KartLookPreset } from "@byoq/shared";
 import KartGameWrapper from "./KartGameWrapper";
 import kartCss from "./kart.css?raw";
 import raceHudCss from "./race-hud.css?raw";

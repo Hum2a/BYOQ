@@ -5,7 +5,7 @@ import {
   guestSessionSchema,
   type GuestSession,
   type BotSession,
-} from "@26/shared";
+} from "@byoq/shared";
 import { GuestPage } from "../guest/guest-page";
 import { clientApiHeaders } from "../api/client-key";
 import { Button } from "../ui/primitives";

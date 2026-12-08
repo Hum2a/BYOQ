@@ -4,7 +4,7 @@ import {
   wordleBoardSchema,
   type AnalyticsAnswer,
   type KartRace,
-} from "@26/shared";
+} from "@byoq/shared";
 import type { Question } from "../questions/definition.ts";
 import { hiddenAuthors } from "../questions/hidden-answers.ts";
 import { pushLineAt } from "../questions/push-luck.ts";

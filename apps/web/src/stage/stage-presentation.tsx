@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { Wordmark } from "../theme/wordmark";
 import { SkinMotif } from "../theme/skin-motif";
 import { LiquidGround } from "../ui/liquid-ground";

@@ -7,7 +7,7 @@ import { KartMap } from "../kart/KartMap";
 import { KartDriverView } from "../kart/KartDriverView";
 import { usePrefersReducedMotion } from "../anim/use-reduced-motion";
 import { AnimatePresence, motion } from "motion/react";
-import { kartTrackSelectionSchema, type KartTrackSelection } from "@26/shared";
+import { kartTrackSelectionSchema, type KartTrackSelection } from "@byoq/shared";
 
 export function KartTracksBench() {
   const id = useId(),
@@ -46,7 +46,7 @@ export function KartTracksBench() {
         >
           <option value="mario-circuit-v1">Mario circuit</option>
           <option value="party-ring-v1">Party ring</option>
-          <option value="26-park-v1">26 Park · new original course</option>
+          <option value="park-v1">26 Park · new original course</option>
         </select>
         <label htmlFor={`${id}-slot`}>Starting-grid slot</label>
         <select

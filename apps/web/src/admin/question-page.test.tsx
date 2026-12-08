@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeEach, expect, it, vi } from "vitest";
-import type { AdminQuestionDetail } from "@26/shared";
+import type { AdminQuestionDetail } from "@byoq/shared";
 import { QuestionPage } from "./question-page";
 import { readQuestion } from "./sections-api";
 vi.mock("./sections-api", () => ({ readQuestion: vi.fn() }));

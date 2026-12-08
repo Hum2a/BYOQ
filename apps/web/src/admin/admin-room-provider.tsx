@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate, useOutlet, useParams } from "react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { gameIdSchema, type LobbySnapshot } from "@26/shared";
+import { gameIdSchema, type LobbySnapshot } from "@byoq/shared";
 import { openRoomSocket } from "../live/room-socket";
 import { Button, LinkButton } from "../ui/primitives";
 import { EntryNotice } from "../ui/entry-frame";

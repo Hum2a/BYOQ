@@ -21,7 +21,7 @@ import {
   finishChessRound,
   projectChessGameSnapshot,
 } from "./chess/chess-mechanic.ts";
-import { playSnapshotSchema, type PlaySnapshot } from "@26/shared";
+import { playSnapshotSchema, type PlaySnapshot } from "@byoq/shared";
 import {
   submissionGate,
   wallAdvancePayload,
@@ -230,7 +230,7 @@ export function createGameStore(sql: SqlStorage): GameStore {
     manualPhase(room) {
       if (
         room.questionScript?.version === room.questionSetVersion &&
-        room.questionSetVersion.startsWith("birthday-r") &&
+        room.questionSetVersion.startsWith("party-r") &&
         (room.phase === "intro" || room.phase === "prompt" || room.phase === "scores")
       )
         return true;

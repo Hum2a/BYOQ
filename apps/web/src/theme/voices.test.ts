@@ -6,7 +6,7 @@ const ids = Object.keys(themes) as ThemeId[];
 
 describe("theme voices", () => {
   it("keeps 26 basic on the original wording", () => {
-    expect(voices["26-basic"]).toEqual({
+    expect(voices["byoq-basic"]).toEqual({
       waiting: "Waiting for the next question.",
       locked: "The room has your answer. Watch the stage.",
       won: "Nice. Check Ranks for your place.",
@@ -14,7 +14,7 @@ describe("theme voices", () => {
       invite: "Join on your phone",
       glyph: "★",
     });
-    expect(voices["26-basic"]).toBe(defaultVoice);
+    expect(voices["byoq-basic"]).toBe(defaultVoice);
   });
 
   it("gives every theme its own short lines", () => {

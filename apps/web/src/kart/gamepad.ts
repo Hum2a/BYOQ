@@ -1,4 +1,4 @@
-import { kartNeutral, type KartControls } from "@26/shared";
+import { kartNeutral, type KartControls } from "@byoq/shared";
 
 export type KartControlPreferences = { sensitivity: number; deadzone: number };
 export const defaultKartControls: KartControlPreferences = {

@@ -140,7 +140,7 @@ it("passes a custom code when creating a lobby", async () => {
   mount();
   await screen.findByText("Your first room starts here.");
   fireEvent.change(screen.getByRole("textbox", { name: "Custom lobby code" }), {
-    target: { value: "humza1" },
+    target: { value: "party1" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Create a lobby" }));
   await screen.findByText("That lobby code is already in use. Choose another.");
@@ -148,6 +148,6 @@ it("passes a custom code when creating a lobby", async () => {
     expect.any(String),
     undefined,
     undefined,
-    "HUMZA1",
+    "PARTY1",
   );
 });

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { roomFixture } from "../admin/room-fixture.test-support";
 import { preloadImages, questionImages, warmKart } from "./preload";
 
@@ -49,22 +49,29 @@ describe("question preloading", () => {
     expect(questionImages({ ...roomFixture, play: null })).toEqual([]);
   });
 
-  it("preloads Ed and Humza avatars for that presentation, and portraits on the projector", () => {
+  it("preloads speaker pictures from quote-sort tiers", () => {
     const snapshot = {
       ...roomFixture,
       play: {
-        question: { id: "ed-or-humza", kind: "rank", presentation: "ed-or-humza" },
+        question: {
+          id: "quote-sort",
+          kind: "rank",
+          presentation: "quote-sort",
+          tiers: [
+            {
+              id: "alex",
+              label: "Alex",
+              image: "/assets/questions/quote-sort/alex.png",
+            },
+            { id: "sam", label: "Sam", image: "/assets/questions/quote-sort/sam.png" },
+            { id: "neither", label: "Neither" },
+          ],
+        },
       },
     } as unknown as LobbySnapshot;
     expect(questionImages(snapshot, "phone")).toEqual([
-      "/assets/questions/ed-or-humza/ed.webp",
-      "/assets/questions/ed-or-humza/humza.webp",
-    ]);
-    expect(questionImages(snapshot, "stage")).toEqual([
-      "/assets/questions/ed-or-humza/ed.webp",
-      "/assets/questions/ed-or-humza/humza.webp",
-      "/assets/questions/ed-or-humza/ed-portrait.webp",
-      "/assets/questions/ed-or-humza/humza-portrait.webp",
+      "/assets/questions/quote-sort/alex.png",
+      "/assets/questions/quote-sort/sam.png",
     ]);
   });
 

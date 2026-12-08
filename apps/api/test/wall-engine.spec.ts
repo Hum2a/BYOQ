@@ -4,7 +4,7 @@ import {
   wallRushQueue,
   wallRushShowMs,
   type WallQueueState,
-} from "@26/shared";
+} from "@byoq/shared";
 
 function state(overrides: Partial<WallQueueState> = {}): WallQueueState {
   return {

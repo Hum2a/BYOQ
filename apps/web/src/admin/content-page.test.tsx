@@ -9,8 +9,8 @@ it("shows draft readiness and order without editing or releasing a pack", async 
   vi.mocked(readContent).mockResolvedValue({
     packs: [
       {
-        id: "birthday",
-        version: "birthday-draft",
+        id: "example",
+        version: "example-draft",
         release: "draft",
         illustrative: false,
         questions: [
@@ -40,11 +40,11 @@ it("shows draft readiness and order without editing or releasing a pack", async 
   expect(
     screen.getByRole("link", { name: "View Draft question" }).getAttribute("href"),
   ).toContain(
-    "/admin/content/birthday-draft/draft-question?pack=birthday-draft&question=draft-question",
+    "/admin/content/example-draft/draft-question?pack=example-draft&question=draft-question",
   );
   fireEvent.click(screen.getByRole("button", { name: /Phone and stage rehearsal/ }));
   expect(screen.getByTitle("Interactive phone preview").getAttribute("src")).toContain(
-    "/admin/phone-preview/birthday-draft/draft-question",
+    "/admin/phone-preview/example-draft/draft-question",
   );
   expect(
     screen.queryByRole("button", { name: /Start|Publish|Save|Release/ }),
@@ -78,8 +78,8 @@ it("browses grouped questions with search, readiness filters and previous/next i
   vi.mocked(readContent).mockResolvedValue({
     packs: [
       {
-        id: "birthday",
-        version: "birthday-draft",
+        id: "example",
+        version: "example-draft",
         release: "draft",
         illustrative: false,
         questions: [
@@ -145,8 +145,8 @@ it("restores a deep-linked selected question", async () => {
   vi.mocked(readContent).mockResolvedValue({
     packs: [
       {
-        id: "birthday",
-        version: "birthday-draft",
+        id: "example",
+        version: "example-draft",
         release: "draft",
         illustrative: false,
         questions: ["a", "b"].map((id) => ({
@@ -163,7 +163,7 @@ it("restores a deep-linked selected question", async () => {
     ],
   });
   render(
-    <MemoryRouter initialEntries={["/admin/content?pack=birthday-draft&question=b"]}>
+    <MemoryRouter initialEntries={["/admin/content?pack=example-draft&question=b"]}>
       <ContentPage />
     </MemoryRouter>,
   );

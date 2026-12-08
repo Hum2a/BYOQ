@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { Link } from "react-router";
-import { roomDiagnosticsSchema, type RoomDiagnostics } from "@26/shared";
+import { roomDiagnosticsSchema, type RoomDiagnostics } from "@byoq/shared";
 import { Button, ConfirmDialog } from "../ui/primitives";
 import { EntryNotice } from "../ui/entry-frame";
 import { useSection } from "./use-section";

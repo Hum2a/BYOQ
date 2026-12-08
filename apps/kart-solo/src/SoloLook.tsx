@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import type { DrivingBody, KartLookPreset } from "@26/shared";
+import type { DrivingBody, KartLookPreset } from "@byoq/shared";
 import { importedGroundAt } from "../../../packages/shared/src/kart/kart-track";
 import {
   createNativeKartLook,

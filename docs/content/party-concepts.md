@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Documentation](../README.md) · [Event runbook](../event-runbook.md)
 
-All fifteen entries from the supplied mini-game concepts are now ready, alongside the ten sourced Who Said It replacements. They remain in the unreleased `birthday-draft` catalogue, outside the running order.
+All fifteen entries from the supplied mini-game concepts are now ready, alongside the ten sourced Who Said It replacements. They remain in the unreleased `example-draft` catalogue, outside the running order.
 
 | Id                                 | Implemented mechanic                           | Status / reference                                                                                                                                         |
 | ---------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |

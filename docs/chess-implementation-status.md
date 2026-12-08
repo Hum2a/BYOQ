@@ -2,7 +2,7 @@
 
 ## Overview
 
-Individual simultaneous 1+0 blitz chess games for up to 80 concurrent players against Humza bot.
+Individual simultaneous 1+0 blitz chess games for up to 80 concurrent players against house bot.
 
 **Time Control:** 1+0 (60 seconds each, no increment)  
 **Colors:** All guests play White, bot plays Black  
@@ -213,7 +213,7 @@ All TypeScript compilation passes:
 - `packages/shared/src/chess/chess-schemas.ts`
 - `apps/api/src/questions/chess/chess-coordinator.ts`
 - `apps/api/src/questions/chess/chess-coordinator.test.ts`
-- `apps/api/src/questions/packs/birthday/chess-battle.ts`
+- `apps/api/src/questions/packs/example/chess-battle.ts`
 - `apps/web/src/chess/stockfish-worker.ts`
 - `apps/web/src/chess/chess-board.tsx`
 
@@ -223,7 +223,7 @@ All TypeScript compilation passes:
 - `packages/shared/src/index.ts`
 - `apps/api/src/questions/definition.ts`
 - `apps/api/src/questions/authoring.ts`
-- `apps/api/src/questions/packs/birthday/manifest.ts`
+- `apps/api/src/questions/packs/example/manifest.ts`
 - `apps/web/package.json`, `package-lock.json`
 
 ## Next Steps

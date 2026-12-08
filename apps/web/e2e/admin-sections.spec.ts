@@ -6,7 +6,7 @@ test("media, health, content and results have real private workflows and respons
 }) => {
   test.setTimeout(240_000);
   await page.goto("/admin");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -69,7 +69,7 @@ test("media, health, content and results have real private workflows and respons
   await page.getByRole("link", { name: "Question packs", exact: true }).click();
   await page.getByRole("button", { name: /Pack details/ }).click();
   await expect(
-    page.getByRole("heading", { name: "birthday-draft", exact: true }),
+    page.getByRole("heading", { name: "example-draft", exact: true }),
   ).toBeVisible();
   await expect(page.getByText(/Incomplete drafts cannot be included/)).toBeVisible();
   await expect(
@@ -149,7 +149,7 @@ test("media, health, content and results have real private workflows and respons
       if (name === "content") {
         await page.getByRole("button", { name: /Pack details/ }).click();
         await expect(
-          page.getByRole("heading", { name: "birthday-draft", exact: true }),
+          page.getByRole("heading", { name: "example-draft", exact: true }),
         ).toBeVisible();
       }
       if (name === "media")

@@ -3,7 +3,7 @@ import {
   kartSettingOptions,
   resolveKartSettings,
   type KartSettingKey,
-} from "@26/shared";
+} from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { useAdminRoom } from "./room-provider";
 import { KartHandlingControls } from "./kart-handling-controls";
