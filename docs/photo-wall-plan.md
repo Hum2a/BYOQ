@@ -11,7 +11,7 @@ Guests send a photo from their phone at any point in the night, and it appears o
 
 - [What it feels like](#what-it-feels-like)
 - [Ground rules](#ground-rules)
-- [Decisions for Humza](#decisions-for-humza)
+- [Decisions for the host](#decisions-for-humza)
 - [Data](#data)
 - [The queue engine](#the-queue-engine)
 - [Server commands](#server-commands)
@@ -59,7 +59,7 @@ These follow the project rules.
 - **Nothing covers a question.** Photos never hide a question, an option, a score or an answer.
 - **Every phase has named tests.** A phase is done when `npm run test:unit` and `npm run typecheck` pass.
 
-## Decisions for Humza
+## Decisions for the host
 
 My recommendation is listed first for each.
 

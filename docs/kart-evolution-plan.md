@@ -14,7 +14,7 @@ Evolve The kart circuit into a complete arcade kart experience: detailed vehicle
 
 The final result has three related experiences:
 
-- **Party race:** guests race on phones in an existing room; Humza manages it and Baseer presents. Default remains one lap, three minutes, quiz-seeded grid, existing points and ghost karts.
+- **Party race:** guests race on phones in an existing room; the host manages it and the presenter presents. Default remains one lap, three minutes, quiz-seeded grid, existing points and ghost karts.
 - **Practice and time trial:** solo free driving, validated laps, best times, controls help and all applicable features, using the existing practice adapter. No party scores or guest accounts.
 - **Admin rehearsal and broadcast:** try every interaction without guests, manage the live race and choose a safe projector presentation.
 

@@ -114,7 +114,7 @@ it("assigns on horizontal drag and fast flick, ignores vertical scroll and point
   const { container } = render(
     <GuestPlay snapshot={snapshot()} pending={false} {...callbacks} />,
   );
-  const firstCard = container.querySelector(".ed-card") as HTMLElement;
+  const firstCard = container.querySelector(".qs-card") as HTMLElement;
 
   // Vertical pan does not assign the quote.
   dispatchPointer(firstCard, "pointerdown", {
@@ -181,7 +181,7 @@ it("assigns on horizontal drag and fast flick, ignores vertical scroll and point
   expect(screen.getByRole("button", { name: "Alex 1" })).toBeTruthy();
 
   // Fast flick right assigns quote 2 to Sam even over a short distance (45px in 60ms).
-  const secondCard = container.querySelector(".ed-card") as HTMLElement;
+  const secondCard = container.querySelector(".qs-card") as HTMLElement;
   dispatchPointer(secondCard, "pointerdown", {
     pointerId: 4,
     clientX: 140,
@@ -228,10 +228,10 @@ it("lets a guest expand long quotes in a review pile, move between piles, or mov
   fireEvent.click(screen.getByRole("button", { name: "Neither" }));
   expect(screen.getByRole("button", { name: "Neither 1" })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Alex 3" }));
-  expect(screen.getByText("Alex", { selector: ".ed-assigned-head span" })).toBeTruthy();
+  expect(screen.getByText("Alex", { selector: ".qs-assigned-head span" })).toBeTruthy();
   expect(
     document.querySelector(
-      '.ed-assigned-head img[src="/assets/questions/quote-sort/alex.png"]',
+      '.qs-assigned-head img[src="/assets/questions/quote-sort/alex.png"]',
     ),
   ).toBeTruthy();
   const expandLong = screen.getByRole("button", {
@@ -267,9 +267,9 @@ it("expands a long stand-in quote without using a real attribution", () => {
 });
 
 it("keeps a longer quote list scrollable on a 360px phone and the projector reveal", () => {
-  expect(quoteSortCss).toMatch(/\.ed-reveal-phone \{[\s\S]*overflow-y:\s*auto/);
-  expect(quoteSortCss).toMatch(/\.ed-stage-column ul \{[\s\S]*overflow-y:\s*auto/);
-  expect(quoteSortCss).toMatch(/@media \(max-width: 360px\)[\s\S]*\.ed-reveal-phone/);
+  expect(quoteSortCss).toMatch(/\.qs-reveal-phone \{[\s\S]*overflow-y:\s*auto/);
+  expect(quoteSortCss).toMatch(/\.qs-stage-column ul \{[\s\S]*overflow-y:\s*auto/);
+  expect(quoteSortCss).toMatch(/@media \(max-width: 360px\)[\s\S]*\.qs-reveal-phone/);
 });
 
 it("shows the stand-in speaker groups on the projector only after reveal", () => {

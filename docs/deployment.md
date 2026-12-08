@@ -131,7 +131,7 @@ npm run db:migrate:prod
 npm run deploy:prod
 ```
 
-Or `npm run deploy:prod:full`. The generated worker name must be `byoq` and the custom domain must be `byoq.example.com`. Cloudflare creates the DNS record for the custom domain on deploy when `humza.website` is in that account.
+Or `npm run deploy:prod:full`. The generated worker name must be `byoq` and the custom domain must be `byoq.example.com`. Cloudflare creates the DNS record for the custom domain on deploy when `example.com` is in that account.
 
 ## Rollback
 
@@ -160,7 +160,7 @@ Neon project `26` in `aws-eu-west-2` has a `development`, `staging`, and `produc
 
 ## R2
 
-`byoq-media-staging` and `byoq-media` exist on Humza's personal Cloudflare account, with location hint `weur`. Local development still simulates `byoq-media-local` and does not use a remote bucket.
+`byoq-media-staging` and `byoq-media` exist on the host's personal Cloudflare account, with location hint `weur`. Local development still simulates `byoq-media-local` and does not use a remote bucket.
 
 ```powershell
 npx wrangler r2 bucket lifecycle set byoq-media-staging --file apps/api/r2-lifecycle.json -y
@@ -197,7 +197,7 @@ An empty string in `vars` would replace a secret on the next deploy. Staging and
 
 ## Missing external setup
 
-- A Cloudflare account that belongs to this birthday project, `wrangler login` against that account, and the `humza.website` zone on that account so the custom domains can attach.
+- A Cloudflare account that belongs to this birthday project, `wrangler login` against that account, and the `example.com` zone on that account so the custom domains can attach.
 - The staging Worker and both SQLite Durable Objects. The staging and production R2 buckets exist, with lifecycle and CORS applied.
 - An R2 S3 API token written into the gitignored vars files for presigned browser uploads.
 - Images enabled for the account so the `IMAGES` binding can run.

@@ -14,7 +14,7 @@ Questions are versioned TypeScript. There is no CMS and no client-side pack. The
 | `project.ts`                                                       | Public fields, and the split between guest, stage, and control            |
 | `presentation.ts`                                                  | Presentation ids the server will accept. `standard` is the only one       |
 | `packs/demo/`                                                      | One file per illustrative question, plus `manifest.ts`                    |
-| `packs/example/manifest.ts`                                        | Humza's catalogue. Empty, and not pinned to a room                        |
+| `packs/example/manifest.ts`                                        | Example party catalogue. Duplicate this folder for a new event            |
 | `demo-set.ts`                                                      | Re-exports the demo pack and the shared types                             |
 | `kart/` `chess/` `wordle/`                                         | Heavy-round Worker runtime (Wordle dictionary under `wordle/dictionary/`) |
 | `multiple-choice.ts`, `slider.ts`, `rank.ts`, `vote.ts`, `duel.ts` | Scoring and phases. They do not own the question text                     |

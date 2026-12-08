@@ -1,10 +1,10 @@
-# Agent access to 26
+# Agent access to BYOQ
 
 Codex, Claude and other approved agents can use separate admin accounts on the local app and staging. Once signed in, an agent can use the same app controls as a host, including room creation, rehearsals, question inspection and results. Use a dedicated rehearsal room and a separate browser profile when switching between identities.
 
 ## Provision an account
 
-Run these commands from an authorised 26 checkout with dependencies installed. Use a unique name with up to 32 lowercase letters, digits and hyphens, beginning with a letter. The environment is part of the account address, so `codex.local@agents.26.humza.invalid` and `codex.staging@agents.26.humza.invalid` are separate identities.
+Run these commands from an authorised BYOQ checkout with dependencies installed. Use a unique name with up to 32 lowercase letters, digits and hyphens, beginning with a letter. The environment is part of the account address, so `codex.local@agents.byoq.invalid` and `codex.staging@agents.byoq.invalid` are separate identities.
 
 ```bash
 npm run auth:agent -- local provision codex

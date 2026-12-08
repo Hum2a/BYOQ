@@ -42,7 +42,7 @@ test("a large birthday catalogue retains ready rehearsals and labels concept pla
     await expect(page.getByRole("button", { name: "Locked in ✓" })).toBeDisabled();
   }
   await page.goto("/admin/phone-preview/example-draft/ai-turing-test");
-  await expect(page.getByText(/No genuine Humza response/)).toHaveCount(0);
+  await expect(page.getByText(/No genuine host response/)).toHaveCount(0);
   await expect(
     page.getByRole("button", {
       name: "Everything can have its own identity.",

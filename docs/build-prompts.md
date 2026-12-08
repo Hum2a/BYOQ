@@ -40,7 +40,7 @@ Historical implementation sequence. New work follows `.agents` and `docs/questio
 2. Attach `26-birthday-party-game-plan.md` and this file, then run Prompt 01. It establishes the repository and saves both documents into `docs/`.
 3. Run the remaining prompts in order, one prompt per task or conversation. Each prompt refers to the repository's persisted instructions and progress record, so it can run without the previous conversation history.
 4. Let each stage finish implementation and its relevant checks before starting the next. If an earlier stage is incomplete, resolve that dependency instead of asking a later stage to reinvent it.
-5. Humza's actual questions and media can be supplied later. Initial content must be clearly marked as demo content.
+5. the host's actual questions and media can be supplied later. Initial content must be clearly marked as demo content.
 
 The prompts ask for working code, not additional plans. They deliberately keep the full product in view while giving each task a bounded finish line. Completing Prompt 05 produces the first playable multiple-choice game; Prompt 12 adds the main party effects; Prompts 13-16 deliver device statistics and post-game results.
 
@@ -74,7 +74,7 @@ Prompt 01 writes these into the new repository's `AGENTS.md`. Every later prompt
 
 - This is a separate birthday project. Never change LifeSmart, use its production resources or copy its pupil-specific rules into this project.
 - The plan's agreed decisions take precedence over its suggested defaults. Later explicit user decisions take precedence over both. Record material implementation choices.
-- Baseer presents and Humza controls. Guests play individually. No pods, guest accounts, CMS, compulsory scoring floor or automatic score multipliers.
+- The presenter presents and the host controls. Guests play individually. No pods, guest accounts, CMS, compulsory scoring floor or automatic score multipliers.
 - Keep questions in versioned server-side TypeScript. Public question data is a deliberate projection that excludes correct answers, scoring secrets and future reveals.
 - One Worker serves the application and API; one SQLite-backed Durable Object owns each room. Neon and email stay outside the live guest-action path. Image/audio processing also stays outside it.
 - Persist accepted actions before success acknowledgements. Make retries idempotent. Memory is a cache. Use one durable scheduler to own all room alarms.
@@ -119,7 +119,7 @@ Completion: a fresh install can run the documented local app and build successfu
 ```text
 Implement Prompt 02 for the birthday project. Read AGENTS.md, docs/party-game-plan.md and docs/build-progress.md first. Confirm Prompt 01 exists and extend it in place.
 
-Implement one administrator account for Humza using Better Auth backed by Neon. There are no guest accounts. Recommended login method: email magic link, with public registration disabled and the permitted administrator configured explicitly. Use current official Better Auth documentation rather than guessing APIs or hand-writing generated auth tables.
+Implement one administrator account for the host using Better Auth backed by Neon. There are no guest accounts. Recommended login method: email magic link, with public registration disabled and the permitted administrator configured explicitly. Use current official Better Auth documentation rather than guessing APIs or hand-writing generated auth tables.
 
 Keep one auth factory, one database factory and one email-sending adapter. Worker services receive request bindings. Put auth persistence/migrations in the appropriate domain/package and make migration commands explicit about their target environment.
 
@@ -199,7 +199,7 @@ Build a real round-type contract with shared validated public configuration, val
 Add a versioned demo question set clearly marked illustrative. Questions are TypeScript, not a CMS. Use 15-45-second configurable collection windows and per-question scores, with no universal floor or automatic round multipliers. Support an optional speed bonus with documented server-receipt timing.
 
 Implement the complete flow:
-- Humza creates/selects the demo game and starts it; guests join individually.
+- the host creates/selects the demo game and starts it; guests join individually.
 - Stage displays prompt, options, countdown and submission count.
 - Guest taps, submits and sees pending versus accepted confirmation.
 - Server validates phase, deadline and eligibility; persists the answer and any related durable records before acknowledgement.
@@ -357,7 +357,7 @@ Add optional captioned-photo/sponsor-break rendering using the existing media an
 
 Complete stage audio unlock, master mute, stop-current-cue and controlled serial playback. Demonstrate browser autoplay restrictions honestly. Do not promise exactly-once audible output across a browser crash: favour dropping an uncertain/expired entertainment cue over playing it repeatedly, and document the policy. Score/token state still has exactly-once application semantics.
 
-Use short labelled demo assets and document how Humza replaces them. Verify no private admin information appears on the stage, and the controller remains usable during effects.
+Use short labelled demo assets and document how the host replaces them. Verify no private admin information appears on the stage, and the controller remains usable during effects.
 
 Test cue overlap, persistent/transient slot interaction, pause/skip, stage refresh, target disconnect, recording denial and return from a backgrounded phone. Update the implemented-effects catalogue and build progress.
 ```
@@ -460,11 +460,11 @@ Completion: a usable post-game experience and optional delivery flow. Update pro
 ```text
 Implement Prompt 17. Review the finished surfaces against the party plan, preserving the verified architecture. Focus on the quality of the actual guest/presenter experience.
 
-Polish phone input, lobby, stage questions, attribution reveals, scoreboard, duel finale, podium and results so they feel like one game. Improve typography, spacing, feedback, motion and contrast using the existing design tokens and primitives. Honour reduced motion. The stage must remain readable from across a room; private controls stay on Humza's screen.
+Polish phone input, lobby, stage questions, attribution reveals, scoreboard, duel finale, podium and results so they feel like one game. Improve typography, spacing, feedback, motion and contrast using the existing design tokens and primitives. Honour reduced motion. The stage must remain readable from across a room; private controls stay on the host's screen.
 
 Audit every implemented round/effect for useful waiting, pending, accepted, rejected, disconnected, resumed and completed states. Resolve double taps, accidental navigation, keyboard focus, screen-reader labels and phone orientation issues. Preserve brief effects and fast answering rather than adding long compulsory animations.
 
-Create a practical content-authoring guide and versioned demo pack demonstrating all implemented round types and selected trolls. Real questions/media supplied by Humza should be integrated if present; otherwise label fixtures illustrative and leave a precise asset/question checklist. Do not invent personal facts about guests or pass generated sample questions off as Humza's content.
+Create a practical content-authoring guide and versioned demo pack demonstrating all implemented round types and selected trolls. Real questions/media supplied by the host should be integrated if present; otherwise label fixtures illustrative and leave a precise asset/question checklist. Do not invent personal facts about guests or pass generated sample questions off as the host's content.
 
 Add a build-time content validator for IDs, durations, answer/scoring validity, phase compatibility, attribution/troll compatibility and required assets. Keep questions as TypeScript; do not build a CMS. Create a readable offline question/answer export for fallback and a presenter running-order export.
 
@@ -513,7 +513,7 @@ Provide:
 - Authenticated diagnostics for phase, connections, scheduler health, failed media jobs and archive state. Redact credentials and unnecessary personal data.
 - Safe retry/recovery actions for pending media/export/delivery jobs; no broad database wipe as a routine recovery tool.
 - A reproducible same-room recovery drill, a readable score-summary export and offline question/answer/presenter exports.
-- An event runbook for Baseer presenting and Humza operating: preflight, joining, controls/shortcuts, audio unlock, pause, missing player recovery, hide/cancel, Wi-Fi disruption, archive verification and shutdown.
+- An event runbook for the presenter presenting and the host operating: preflight, joining, controls/shortcuts, audio unlock, pause, missing player recovery, hide/cancel, Wi-Fi disruption, archive verification and shutdown.
 - A final checklist of actual questions/media still needed and real-phone/projector/venue checks that cannot be completed from this environment.
 
 On staging, if available, verify admin login, guest join, stage role, at least one full mixed game, a real photo/voice upload, recovery, final export and results access. Send an email only to an explicitly configured test recipient using the test-delivery mode. Record what ran and what did not.

@@ -74,7 +74,7 @@ Use Motion springs or shared duration/easing tokens. Prefer enter/exit and layou
 
 Honour `prefers-reduced-motion`. Turn off loops, parallax, blur storms, and layout thrash. Keep a short opacity or colour fade for state changes so the UI still does not pop. Motion must never hide a question, option, score, or answer on the projector, and must never put secrets or personal diagnostics on stage.
 
-## Admin workspace (Humza's control room)
+## Admin workspace (the host's control room)
 
 The party phone and projector stay loud: large type, generous tap targets, theme skins. **`/admin` is a different product surface.** It is a dense operator console for one person, often on a phone, and must stay understandable under pressure.
 

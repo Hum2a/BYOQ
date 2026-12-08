@@ -158,10 +158,10 @@ function SortPhone({
 
   return (
     <section className="design-phone quote-sort" aria-label="Who said it?">
-      <div className="ed-main">
+      <div className="qs-main">
         <QuestionTag play={play}>Quote sort</QuestionTag>
         <h1 className="phone-prompt">{question.prompt}</h1>
-        <p className="ed-progress" role="status">
+        <p className="qs-progress" role="status">
           {placements.length} of {question.items.length} sorted
         </p>
         {reveal ? (
@@ -184,14 +184,14 @@ function SortPhone({
         )}
       </div>
       {!reveal ? (
-        <div className="ed-controls">
+        <div className="qs-controls">
           {current && editable ? (
-            <div className="ed-actions" role="group" aria-label="Who said this?">
+            <div className="qs-actions" role="group" aria-label="Who said this?">
               {question.tiers.map((tier, index) => (
                 <button
                   key={tier.id}
                   type="button"
-                  className="ed-bucket motion-press"
+                  className="qs-bucket motion-press"
                   data-tier={tier.id}
                   data-side={index === 0 ? "left" : index === 1 ? "right" : "extra"}
                   onClick={() => place(tier.id)}
@@ -208,13 +208,13 @@ function SortPhone({
             </div>
           ) : null}
           {!current && !locked ? (
-            <p className="ed-help ed-done-help">
+            <p className="qs-help qs-done-help">
               Every quote has a home. Send the list, or tap a pile to change one.
             </p>
           ) : null}
-          <div className="ed-toolbar">
+          <div className="qs-toolbar">
             {editable && canUndo ? (
-              <button type="button" className="ed-undo motion-press" onClick={undoLast}>
+              <button type="button" className="qs-undo motion-press" onClick={undoLast}>
                 <Icon icon={undo} aria-hidden="true" />
                 <span>Undo</span>
               </button>
@@ -223,7 +223,7 @@ function SortPhone({
               <button
                 key={tier.id}
                 type="button"
-                className="ed-pile motion-press"
+                className="qs-pile motion-press"
                 data-tier={tier.id}
                 data-side={index === 0 ? "left" : index === 1 ? "right" : "extra"}
                 data-open={review === tier.id ? "" : undefined}
@@ -239,7 +239,7 @@ function SortPhone({
                   decorative
                 />
                 <span>{tier.label}</span>{" "}
-                <span className="ed-pile-count">
+                <span className="qs-pile-count">
                   {countForTier(placements, tier.id)}
                 </span>
               </button>
@@ -249,7 +249,7 @@ function SortPhone({
             {review ? (
               <motion.div
                 key={review}
-                className="ed-assigned-panel"
+                className="qs-assigned-panel"
                 initial={{ opacity: 0, y: motionSet.move(8) }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: motionSet.move(6) }}
@@ -267,7 +267,7 @@ function SortPhone({
             ) : null}
           </AnimatePresence>
           {controls.open || controls.pending || locked ? (
-            <div className="ed-submit-wrap">
+            <div className="qs-submit-wrap">
               <SubmitButton
                 className={controls.dodge ? "troll-dodge" : ""}
                 label="Send assignments"
@@ -281,7 +281,7 @@ function SortPhone({
           ) : null}
         </div>
       ) : controls.open || controls.pending || locked ? (
-        <div className="ed-submit-wrap">
+        <div className="qs-submit-wrap">
           <SubmitButton
             className={controls.dodge ? "troll-dodge" : ""}
             label="Send assignments"
@@ -527,15 +527,15 @@ function QuoteStack({
   }
 
   if (!item) {
-    return <p className="ed-card ed-card-empty">All quotes assigned.</p>;
+    return <p className="qs-card qs-card-empty">All quotes assigned.</p>;
   }
 
   return (
-    <figure className="ed-stack">
+    <figure className="qs-stack">
       <motion.blockquote
         key={item.id}
         ref={card}
-        className="ed-card"
+        className="qs-card"
         aria-labelledby={quoteId}
         data-editable={editable ? "" : undefined}
         data-expanded={expanded || !long ? "" : undefined}
@@ -549,10 +549,10 @@ function QuoteStack({
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
       >
-        <div className="ed-card-stamps" aria-hidden="true">
+        <div className="qs-card-stamps" aria-hidden="true">
           <span
             ref={leftStamp}
-            className="ed-stamp"
+            className="qs-stamp"
             data-tier={left?.id}
             data-side="left"
           >
@@ -560,7 +560,7 @@ function QuoteStack({
           </span>
           <span
             ref={rightStamp}
-            className="ed-stamp"
+            className="qs-stamp"
             data-tier={right?.id}
             data-side="right"
           >
@@ -570,12 +570,12 @@ function QuoteStack({
         <p id={quoteId}>{item.label}</p>
       </motion.blockquote>
       {long ? (
-        <button type="button" className="ed-expand" onClick={onExpand}>
+        <button type="button" className="qs-expand" onClick={onExpand}>
           {expanded ? "Show less" : "Show full quote"}
         </button>
       ) : null}
       {editable ? (
-        <p className="ed-help">
+        <p className="qs-help">
           {extra
             ? `Swipe towards ${left?.label ?? "the left"} or ${right?.label ?? "the right"}, tap ${extra.label}, or tap a name.`
             : `Swipe towards ${left?.label ?? "the left"} or ${right?.label ?? "the right"}, or tap a name.`}
@@ -610,12 +610,12 @@ function AssignedList({
   }
 
   return (
-    <ul className="ed-assigned" aria-label={`${tier?.label ?? "Assigned"} quotes`}>
-      <li className="ed-assigned-head">
+    <ul className="qs-assigned" aria-label={`${tier?.label ?? "Assigned"} quotes`}>
+      <li className="qs-assigned-head">
         <PersonPhoto question={question} person={tierId} size="avatar" decorative />
         <span>{tier?.label ?? "Assigned"}</span>
       </li>
-      {rows.length === 0 ? <li className="ed-assigned-empty">None yet.</li> : null}
+      {rows.length === 0 ? <li className="qs-assigned-empty">None yet.</li> : null}
       {rows.map((entry) => {
         const item = question.items.find((quote) => quote.id === entry.itemId);
         if (!item) return null;
@@ -626,21 +626,21 @@ function AssignedList({
             {long ? (
               <button
                 type="button"
-                className="ed-assigned-quote"
+                className="qs-assigned-quote"
                 aria-expanded={isExpanded}
                 data-expanded={isExpanded ? "" : undefined}
                 onClick={() => toggleRow(item.id)}
               >
-                <span className="ed-assigned-quote-text">{item.label}</span>
-                <span className="ed-assigned-quote-toggle">
+                <span className="qs-assigned-quote-text">{item.label}</span>
+                <span className="qs-assigned-quote-toggle">
                   {isExpanded ? "Show less" : "Tap to read full quote"}
                 </span>
               </button>
             ) : (
-              <span className="ed-assigned-quote-plain">{item.label}</span>
+              <span className="qs-assigned-quote-plain">{item.label}</span>
             )}
             {editable ? (
-              <span className="ed-assigned-actions">
+              <span className="qs-assigned-actions">
                 <button
                   type="button"
                   className="motion-press"
@@ -678,7 +678,7 @@ function RevealList({
   placements: TierPlacement[];
 }) {
   return (
-    <div className="ed-reveal-phone">
+    <div className="qs-reveal-phone">
       {question.tiers.map((tier) => {
         const truth =
           reveal.order.find((group) => group.tierId === tier.id)?.itemIds ?? [];
@@ -755,13 +755,13 @@ function SortStage({
           />
         </p>
       ) : null}
-      <div className="ed-stage-columns" data-count={question.tiers.length}>
+      <div className="qs-stage-columns" data-count={question.tiers.length}>
         {question.tiers.map((tier, column) => {
           const ids =
             reveal?.order.find((group) => group.tierId === tier.id)?.itemIds ?? [];
           const quotes = question.items.filter((item) => ids.includes(item.id));
           return (
-            <div key={tier.id} className="ed-stage-column" data-tier={tier.id}>
+            <div key={tier.id} className="qs-stage-column" data-tier={tier.id}>
               <PersonPhoto question={question} person={tier.id} size="portrait" />
               <h2>{tier.label}</h2>
               {reveal ? (
@@ -808,8 +808,8 @@ function PersonPhoto({
       <span
         className={
           size === "portrait"
-            ? "ed-stage-photo ed-face-neither"
-            : "ed-face ed-face-neither"
+            ? "qs-stage-photo qs-face-neither"
+            : "qs-face qs-face-neither"
         }
         aria-hidden={decorative ? true : undefined}
         aria-label={decorative ? undefined : (tier?.label ?? "Neither")}
@@ -829,7 +829,7 @@ function PersonPhoto({
   }
   return (
     <img
-      className={size === "portrait" ? "ed-stage-photo" : "ed-face"}
+      className={size === "portrait" ? "qs-stage-photo" : "qs-face"}
       src={tier.image}
       alt={decorative ? "" : tier.label}
       width={size === "portrait" ? 675 : 512}

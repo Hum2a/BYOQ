@@ -36,10 +36,10 @@ Keep the experience playful and straightforward. Build the storage, recovery and
 ### Agreed decisions
 
 - Questions generally allow 15-45 seconds for answering. Voting and reveal durations can be configured separately where needed.
-- Baseer presents while Humza operates the big screen and live controls.
+- The presenter presents while the host operates the big screen and live controls.
 - Every guest plays individually and gets their own vote. No pods or voting groups.
-- Humza supplies the questions. No question CMS or editor; question definitions are versioned TypeScript bundled with the application.
-- No guest accounts, signup or passwords. Administrator sign-in is an allow-list on `ADMIN_EMAIL` (Humza and Aden).
+- the host supplies the questions. No question CMS or editor; question definitions are versioned TypeScript bundled with the application.
+- No guest accounts, signup or passwords. Administrator sign-in is an allow-list on `ADMIN_EMAIL` (the hosts).
 - Browser only, with no mobile app or public matchmaking.
 - Open on something funny and self-explanatory, preferably multiple choice. No separate warm-up act.
 - Trolls unlock from round two. Effects are brief unless deliberately designed as recurring jokes.
@@ -53,7 +53,7 @@ Keep the experience playful and straightforward. Build the storage, recovery and
 
 No general-purpose admin platform, guest onboarding product, settings dashboard or marketing analytics suite. Event statistics are part of this game and its results.
 
-This document describes Humza's separate birthday project. It does not authorise adding guest media, device tracking or new identity systems to the LifeSmart pupil platform.
+This document describes the host's separate birthday project. It does not authorise adding guest media, device tracking or new identity systems to the LifeSmart pupil platform.
 
 ## 2. Surfaces and architecture
 
@@ -72,7 +72,7 @@ One Worker can serve the application assets and API. Bindings are passed through
 flowchart LR
     Guests[Guest phones] <-->|WebSocket| Room[Room Durable Object]
     Stage[Stage screen] <-->|WebSocket| Room
-    Admin[Humza's controls] <-->|Authorised commands| Room
+    Admin[the host's controls] <-->|Authorised commands| Room
     Room <--> SQLite[(Durable Object SQLite)]
     Guests -->|Presigned upload| Temp[(Private R2 temporary media)]
     Temp --> Validator[Media finalisation Worker]
@@ -97,7 +97,7 @@ The player ID identifies participation in this game. The nickname is editable di
 
 Authenticate WebSocket connections using the session credential, validate the request origin, and attach the authorised player and room identity to the connection. Authorise every subsequent action against that identity. Never trust a payload's claimed player ID.
 
-The session survives refreshes and changes between Wi-Fi and mobile data. Losing the cookie or moving to another browser requires an explicit recovery flow: Humza can issue a short-lived transfer code that attaches the new browser to the existing player and revokes the old credential.
+The session survives refreshes and changes between Wi-Fi and mobile data. Losing the cookie or moving to another browser requires an explicit recovery flow: the host can issue a short-lived transfer code that attaches the new browser to the existing player and revokes the old credential.
 
 Recommended duplicate-tab behaviour: the newest controller connection becomes authoritative for that player; older tabs show that the game is active elsewhere. Opening extra tabs never creates extra votes or troll tokens.
 
@@ -234,7 +234,7 @@ Score-changing trolls apply only to rounds that explicitly enable them. Define a
 
 Disconnected players retain points and accepted submissions. A missing answer follows that round's rule; the game does not wait indefinitely for a disconnected player.
 
-Recommended initial defaults: no self-voting, shared points for tied winners, no speed bonus while a submission-disrupting troll is active, and one clear end-game tie-break question available. These are defaults for Humza to tune, not universal product requirements.
+Recommended initial defaults: no self-voting, shared points for tied winners, no speed bonus while a submission-disrupting troll is active, and one clear end-game tie-break question available. These are defaults for the host to tune, not universal product requirements.
 
 ## 9. Lobby, names and attribution
 
@@ -269,7 +269,7 @@ Keep one transient effect slot per target and one persistent slot where needed. 
 | Group | Ideas |
 | --- | --- |
 | Screen invasion | A face asset, audio sting and duration; variants are content swaps. Keep a non-political fallback asset. |
-| Fake system chrome | Incoming call from Mum; screen-recording banner; 1% battery; update prompt; recurring AirDrop; overheating warning; cracked screen; fake answer viewers; endless Humza typing indicator. |
+| Fake system chrome | Incoming call from Mum; screen-recording banner; 1% battery; update prompt; recurring AirDrop; overheating warning; cracked screen; fake answer viewers; endless the host typing indicator. |
 | Input sabotage | Inverted/drifting slider; dodging submit button; reshuffling options; reverse typing; comic autocorrect; short character limit; Comic Sans/mirrored/upside-down text; temporary translated options; supported-device haptics. |
 | Stage theatre | Live typing broadcast; three-second voice clip played later; captioned photo; mock sponsored break; recurring theme song; replay of a bad answer; TTS reading; fake departure announcement; progressively zoomed photo. |
 | Identity/display | Temporary nickname; nickname swap; Guest 14; fake last-place display; hidden personal score. |
@@ -386,7 +386,7 @@ Every generated comparison carries its numerator, denominator, unknown count, gr
 
 For answer/device comparisons, distinguish 'most people who picked B used iPhones' from 'iPhone users were more likely to pick B'. The first can simply reflect more iPhone users attending. Compare within-group rates for the second claim.
 
-Recommended presentation rule: suppress percentage comparisons for groups smaller than five, show the counts behind every claim, and describe these as this room's results rather than broad conclusions. Small-group individual awards can still be deliberately selected by Humza.
+Recommended presentation rule: suppress percentage comparisons for groups smaller than five, show the counts behind every claim, and describe these as this room's results rather than broad conclusions. Small-group individual awards can still be deliberately selected by the host.
 
 If an AI system writes amusing commentary, give it precomputed fact records and require every numeric claim to reference those facts. Do not ask it to infer hardware models, identify people from fingerprints or invent correlations from prose. Deterministic templates are sufficient for the first version; AI wording remains optional.
 
@@ -416,7 +416,7 @@ The game no longer claims that nothing player-linked persists after the night: n
 
 Host controls: pause/resume, advance, skip, re-reveal, hide media, rename/kick/recover a guest, adjust score with a reason, mute/stop audio, cancel an effect, inspect connection counts and finish after the current round.
 
-Humza's control view stays separate from the projected stage, even when both run on the same laptop. The stage receives a limited presentation credential; it does not need unrestricted admin powers. Keep credentials out of public bundles, URLs, projected text and logs.
+the host's control view stays separate from the projected stage, even when both run on the same laptop. The stage receives a limited presentation credential; it does not need unrestricted admin powers. Keep credentials out of public bundles, URLs, projected text and logs.
 
 The admin login issues a room-scoped control credential so routine live commands do not depend on repeated Neon authentication queries. Verify role, origin and expiry at the appropriate boundaries, and allow revocation.
 
@@ -473,7 +473,7 @@ Prefer complete vertical slices over building every renderer before the first pl
 - Proposed automated target: 75 simultaneous guests, adjustable once the invite count is final, with answer/vote bursts and concurrent media uploads.
 - Include a long-running reconnect test across the full planned round sequence to detect listener and memory growth.
 - Test the actual projector, HDMI setup, stage readability, sound output, Wi-Fi and mobile fallback.
-- Baseer presents while Humza operates, matching the event roles.
+- The presenter presents while the host operates, matching the event roles.
 - Keep a readable offline question/answer export and saved score summaries for an extended external outage. Normal recovery resumes the existing room.
 
 ## 17. Remaining content and presentation choices

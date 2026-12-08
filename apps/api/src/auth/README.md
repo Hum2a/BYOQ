@@ -39,7 +39,7 @@ npm run auth:seed -- --env staging
 npm run auth:seed -- --env production
 ```
 
-Seed creates a verified user for every listed address that does not already exist. Existing users are left unchanged, including Humza's name. New users get a display name from the local part of the address, with known names for Humza and Aden.
+Seed creates a verified user for every listed address that does not already exist. Existing users are left unchanged. New users get a display name from the local part of the address.
 
 ## Magic links and email scanners
 

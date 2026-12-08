@@ -5,7 +5,7 @@
 
 [Home](../README.md) · [Documentation](README.md) · [Night of](night-of.md) · [Event runbook](event-runbook.md)
 
-Baseer presents and can cue rounds from his phone. Humza starts the show and operates the administrator screen. Guests play on their own phones. **Start party pack** freezes the saved running order into the room. The illustrative demo is for rehearsals only. The physical-device and venue rehearsal is still pending. See [Physical-device and venue sign-off](#physical-device-and-venue-sign-off).
+the presenter presents and can cue rounds from his phone. the host starts the show and operates the administrator screen. Guests play on their own phones. **Start party pack** freezes the saved running order into the room. The illustrative demo is for rehearsals only. The physical-device and venue rehearsal is still pending. See [Physical-device and venue sign-off](#physical-device-and-venue-sign-off).
 
 <details>
 <summary>On this page</summary>
@@ -29,7 +29,7 @@ Baseer presents and can cue rounds from his phone. Humza starts the show and ope
 
 **The morning of:** follow [Night of](night-of.md) first. Confirm Workers Paid, switch off Neon autosuspend on the production branch for the night, sign both laptops into production `/admin`, keep a hotspot ready, and do not deploy while a game is running (the weekend date freeze was removed on 18 November; a deploy still drops every phone). Print [night-of.md](night-of.md). Keep the private [answer key](content/example-answer-key.md) off the projector; refresh generated content with `npm run content:export` if the order changed.
 
-1. Open https://byoq.example.com/admin on the control laptop and sign in with the magic link or email code sent to a configured administrator address (Humza or Aden). Confirm with the Sign in button. Opening the link page does not sign in.
+1. Open https://byoq.example.com/admin on the control laptop and sign in with the magic link or email code sent to a configured administrator address (the host). Confirm with the Sign in button. Opening the link page does not sign in.
 2. **Question packs → Running order:** check the order and the estimated show length. _Suggest a mixed order_ spreads out same-series rounds; review, then save or discard. A started game never changes.
 3. Create the lobby. Leave that admin tab open. It holds the control connection and stays authorised for twelve hours.
 4. **Live controls → Driving feel** (kart round): defaults are prediction on, other karts glide, sideways steering strip, auto frame rate, 3-2-1-GO countdown. If karts rubber-band on the venue Wi-Fi, choose _Conservative_ or _Off_; changes reach phones at once.
@@ -37,14 +37,14 @@ Baseer presents and can cue rounds from his phone. Humza starts the show and ope
    - **Projector laptop not signed in to admin?** Pair it instead (stretch feature; use it only after a staging rehearsal has passed). In **Live controls**, the **Projector pairing** card shows a one-time code such as `WXYZ-2345`. On the projector, open `/host`, type the room's join code, type the pairing code under _No admin login on this laptop?_ and press **Pair this screen**. The room gives that browser the same fourteen-hour stage cookie, for this room only, then connects; press **Present on this screen** as usual. A code works once and lasts ten minutes. **Show a new code** cancels the previous one. After five quick tries the room accepts only one more about every twelve seconds, and ten wrong tries cancel the open code. Read the code aloud or type it yourself: never put it on the projector or in the group chat. A paired projector replaces any other open stage tab, exactly as a second `/host` tab does. Live controls cannot revoke a paired projector: its stage cookie lasts fourteen hours, and closing the tab does not end that access. Pair only a laptop you trust for the night, and use **Hide stage content** if the screen must go blank.
 6. On the stage, press Start show once for sound. M mutes the stage. F requests full screen. Escape returns to projector setup. If full screen drops by accident the show stays up with a short hint; press F. A reload of the projector tab reconnects and keeps presenting. The stage deliberately has no operator readout: diagnostics stay on the admin screen.
 7. Press Refresh room health. Expect phase `lobby`, a control connection, and no failed scheduler jobs.
-8. In **Live controls → Presenter phone**, choose **Show pairing code**. Baseer opens **Join as presenter** from the join page or goes directly to `/presenter`, enters the room’s join code and the private code, and sees the live lobby. The code works once and expires after ten minutes. A newly paired phone replaces the previous presenter session. **Revoke presenter access** also cancels any unused presenter code.
+8. In **Live controls → Presenter phone**, choose **Show pairing code**. the presenter opens **Join as presenter** from the join page or goes directly to `/presenter`, enters the room’s join code and the private code, and sees the live lobby. The code works once and expires after ten minutes. A newly paired phone replaces the previous presenter session. **Revoke presenter access** also cancels any unused presenter code.
 9. When everyone is in, press **Start party pack** and confirm. The confirmation says how many players are in. The running order freezes at that moment, and the phones display the listening cue.
 
 ## Joining
 
 Guests open the site, enter the join code and a nickname, and keep that tab. The game id is not the join code. A second tab on the same phone is told the game is open in a newer tab. A shared Wi-Fi address can still be two players when the nicknames differ.
 
-Humza reads the nickname cloud. Press Reveal names, or press `N` while the phase is lobby and the cursor is not in a field, when Baseer is ready for the names to be public.
+the host reads the nickname cloud. Press Reveal names, or press `N` while the phase is lobby and the cursor is not in a field, when the presenter is ready for the names to be public.
 
 In the room’s **Players** page, use **Close joining** to stop new registrations or
 **Open joining** to admit late arrivals. Entry is open by default, including during
@@ -70,9 +70,9 @@ reopen entry. Try removal and recovery, and confirm an older transfer code fails
 
 ## Controls
 
-During the party pack, **Listen**, **Read the question**, and **Standings** wait for a cue. Humza or Baseer taps **Show question**, then **Open answering** when guests have had time to read. That starts the full answer clock. Either can close answering early and cue the next beat with the button on their screen. For the one-option-at-a-time round, tap through the options before opening answering. The birthday kart round starts on the **Start race** cue with GO. The standalone kart lobby keeps its timed grid countdown.
+During the party pack, **Listen**, **Read the question**, and **Standings** wait for a cue. the host or the presenter taps **Show question**, then **Open answering** when guests have had time to read. That starts the full answer clock. Either can close answering early and cue the next beat with the button on their screen. For the one-option-at-a-time round, tap through the options before opening answering. The birthday kart round starts on the **Start race** cue with GO. The standalone kart lobby keeps its timed grid countdown.
 
-Humza can pause, resume, skip, and manage the room from `/admin`. Baseer uses the room’s next-step button from `/presenter`. Shortcuts on `/admin` work when focus is outside a text field and ignore Ctrl, Alt, and Meta.
+the host can pause, resume, skip, and manage the room from `/admin`. the presenter uses the room’s next-step button from `/presenter`. Shortcuts on `/admin` work when focus is outside a text field and ignore Ctrl, Alt, and Meta.
 
 | Key           | When                                     | Action                 |
 | ------------- | ---------------------------------------- | ---------------------- |
@@ -107,7 +107,7 @@ Keep the same room. Phones and the stage reconnect on their own: they retry with
 
 What guests see: nothing for 1.5 seconds, then "Reconnecting…", then a Wi-Fi or signal hint at 10 seconds, then a Try again now button at 30 seconds. The stage hides the question straight away and adds "Check this screen’s network" after 15 seconds.
 
-Ask a guest to reload only if Try again now does not bring them back. Humza reloads `/admin` and signs in again if the control cookie has expired. Baseer reloads `/host` if the stage stays on "Reconnecting to the room." A dropped socket does not delete scores. Do not start a spare room and ask people to rejoin unless the original room cannot be opened at all.
+Ask a guest to reload only if Try again now does not bring them back. the host reloads `/admin` and signs in again if the control cookie has expired. the presenter reloads `/host` if the stage stays on "Reconnecting to the room." A dropped socket does not delete scores. Do not start a spare room and ask people to rejoin unless the original room cannot be opened at all.
 
 ### The projector lost its connection
 
@@ -119,7 +119,7 @@ Ask a guest to reload only if Try again now does not bring them back. Humza relo
 
 ### One phone sending too much
 
-The room limits each phone to short bursts of taps. A phone over the limit is told "Too many taps at once. Wait a moment and try again." and recovers within seconds. There is no lifetime cap, so a guest cannot be locked out for the rest of the game. Nothing is needed from Humza.
+The room limits each phone to short bursts of taps. A phone over the limit is told "Too many taps at once. Wait a moment and try again." and recovers within seconds. There is no lifetime cap, so a guest cannot be locked out for the rest of the game. Nothing is needed from the host.
 
 ### Room health during play
 
@@ -178,7 +178,7 @@ Two rounds remain drafts (catalogue only):
 | Round         | Material needed                                     |
 | ------------- | --------------------------------------------------- |
 | Where are we? | Credited clue photo, place name and coordinates     |
-| Ed or Humza?  | Speaker (`ed` or `humza`) for each of the 18 quotes |
+| Who said it?  | Speaker (`ed` or `humza`) for each of the 18 quotes |
 
 `tribunal-reddit` and `council-ferrier-sector` were retired on 16 November.
 Figurine and Cursed Search History are **in** the default order. Property price
@@ -191,7 +191,7 @@ their existing restrictions. Each guest can send a troll whenever their own
 
 ## Physical-device and venue sign-off
 
-Use a fresh rehearsal room, with Baseer presenting and Humza on Live controls.
+Use a fresh rehearsal room, with the presenter presenting and the host on Live controls.
 Record date, device/browser, room, result and any issue for each check. An unchecked
 item is unverified; desktop browser automation does not establish a physical pass.
 
@@ -240,8 +240,8 @@ the night:
 
 ## Moderation and wall rehearsal
 
-Two phones (one iPhone, one Android), the real projector, Baseer presenting and
-Humza on Live controls, on staging first. Tick only what was actually done.
+Two phones (one iPhone, one Android), the real projector, the presenter presenting and
+the host on Live controls, on staging first. Tick only what was actually done.
 
 - [ ] **Join and reconnect:** both phones join by QR; lock one during a question,
       unlock, and confirm it rejoins with its answer kept.

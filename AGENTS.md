@@ -336,7 +336,7 @@ Applies to `apps/web/**/*.tsx` and `apps/web/**/*.css` and `apps/api/src/questio
 
 # Question experience
 
-- This is a hosted Kahoot/Jackbox-style party game: Baseer presents, Humza advances the show, guests act on their phones. Design each round as a short presentation with get-ready, answer, sending, locked-in, reveal and score beats. The server owns when each beat occurs.
+- This is a hosted Kahoot/Jackbox-style party game: the presenter talks to the room, the host advances the show, guests act on their phones. Design each round as a short presentation with get-ready, answer, sending, locked-in, reveal and score beats. The server owns when each beat occurs.
 - Phone questions occupy the usable screen, with one unmistakable instruction, the question and generous answer controls. Keep the primary send action in the existing phone dock. Use the shared `QuestionExperience` frame and real `GuestPlay` renderer; bespoke designs keep their own identity inside that frame.
 - Make the next action explicit: “Pick one, then send”, “Slide to your estimate”, or “Locked in — watch the stage”. Clearly distinguish selected, sending and server-accepted answers. Do not label an optimistic selection accepted in a live game.
 - Use deliberate space and large type. Ordinary two-to-six-option questions should fit a phone screen; long ballots, long wording, keyboard entry and enlarged text may scroll vertically. Never clip an answer or shrink essential text just to fit. Check 320, 390 and 430px widths, a short landscape viewport, safe areas and zoom.
@@ -418,7 +418,7 @@ Use Motion springs or shared duration/easing tokens. Prefer enter/exit and layou
 
 Honour `prefers-reduced-motion`. Turn off loops, parallax, blur storms, and layout thrash. Keep a short opacity or colour fade for state changes so the UI still does not pop. Motion must never hide a question, option, score, or answer on the projector, and must never put secrets or personal diagnostics on stage.
 
-## Admin workspace (Humza's control room)
+## Admin workspace (the host's control room)
 
 The party phone and projector stay loud: large type, generous tap targets, theme skins. **`/admin` is a different product surface.** It is a dense operator console for one person, often on a phone, and must stay understandable under pressure.
 

@@ -10,7 +10,7 @@ An authenticated administrator can issue a short-lived credential for a room id.
 | `presentation` | `byoq_room_presentation` | `/`  | 14 hours |
 | `presenter`    | `byoq_room_presenter`    | `/`  | 12 hours |
 
-The cookie is `HttpOnly` and `SameSite=Strict`. It is `Secure` in staging and production. A local guest cookie omits `Secure` so a phone on the same Wi-Fi can join over HTTP. The administrator session stays `Secure`, so Humza signs in on the laptop at `localhost`. The secret is not returned in JSON, placed in a URL, or written to logs. Mutating routes require the request `Origin` to match the request URL.
+The cookie is `HttpOnly` and `SameSite=Strict`. It is `Secure` in staging and production. A local guest cookie omits `Secure` so a phone on the same Wi-Fi can join over HTTP. The administrator session stays `Secure`, so the host signs in on the laptop at `localhost`. The secret is not returned in JSON, placed in a URL, or written to logs. Mutating routes require the request `Origin` to match the request URL.
 
 ## Prompt 03 interface
 
@@ -32,6 +32,6 @@ A presentation credential is rejected for the command stub. A control credential
 
 ## Presenter pairing
 
-Live controls issues a separate code through `POST /api/admin/rooms/:gameId/presenter-pairing`. Baseer redeems it at `POST /api/presenter/pair`. The code, receipt and rate limits are separate from projector pairing. A successful pairing replaces the room’s previous presenter credential.
+Live controls issues a separate code through `POST /api/admin/rooms/:gameId/presenter-pairing`. The presenter redeems it at `POST /api/presenter/pair`. The code, receipt and rate limits are separate from projector pairing. A successful pairing replaces the room’s previous presenter credential.
 
-The presenter socket receives the public room view without a guest identity, plus the current phase generation. The phone sends that generation and a request id to `POST /api/presenter/:gameId/advance`. The room checks the credential again and applies the cue once. Humza can revoke the session and any unused code from Live controls.
+The presenter socket receives the public room view without a guest identity, plus the current phase generation. The phone sends that generation and a request id to `POST /api/presenter/:gameId/advance`. The room checks the credential again and applies the cue once. The host can revoke the session and any unused code from Live controls.
