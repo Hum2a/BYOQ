@@ -150,10 +150,10 @@ Phone rehearsal now has a voting view for vote rounds, with clearly labelled sta
 
 ## Versions
 
-Editing the birthday catalogue does not change a room. `startDemo` still pins `demo-2026-09-22`.
+Editing a catalogue does not change a room. `startDemo` still pins `demo-2026-09-22`.
 
-- While drafting, edit the birthday files. Their version id is `example-draft`, and rooms cannot start it.
-- A released version is a new id, for example `birthday-2026-09-23`, with `release: "released"` and a playable `order` of ready questions only. Register that id in `apps/api/src/questions/registry.ts` beside the old one.
+- While drafting, edit the example pack (or a pack from `npm run new-pack`). The example version id is `example-draft`, and rooms cannot start it.
+- A released version is a new id, for example `quiz-night-2026-09-23`, with `release: "released"` and a playable `order` of ready questions only. Register that id in `apps/api/src/questions/registry.ts` beside the old one.
 - Rooms keep the version they already stored. Do not edit a released pack's question files in place. Do not hot-swap questions into an active game.
 - `unreleased` means the lobby. An unknown id is unavailable. The game must not silently use a different pack.
 
@@ -161,7 +161,7 @@ Editing the birthday catalogue does not change a room. `startDemo` still pins `d
 
 `npm run content:check` fails on invalid data, a draft in a running order, a duplicate id, a broken manifest reference, a ready question with a missing asset, or an unsupported presentation. An incomplete draft that is only in the catalogue is reported and does not fail the check.
 
-`npm run content:export` rewrites the offline answer key and presenter order. Pass `birthday` to export that catalogue only. The default writes both. Those files stay in `docs/content/` and are not public web assets.
+`npm run content:export` rewrites the offline answer key and presenter order. Pass a pack id to export that catalogue only. The default writes the demo and example packs. Those files stay in `docs/content/` and are not public web assets.
 
 ## Custom design
 

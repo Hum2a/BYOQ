@@ -223,7 +223,7 @@ export function AdminRoomProvider({
       },
     });
     function changed(event: StorageEvent) {
-      if (event.key === "26-admin-room-change") {
+      if (event.key === "byoq-admin-room-change") {
         socket.close();
         setBlocked(true);
         setFailure({
@@ -250,7 +250,7 @@ export function AdminRoomProvider({
     }
     resumeId.current = undefined;
     try {
-      localStorage.setItem("26-admin-room-change", crypto.randomUUID());
+      localStorage.setItem("byoq-admin-room-change", crypto.randomUUID());
     } catch {
       /* Server also revokes replaced sockets. */
     }

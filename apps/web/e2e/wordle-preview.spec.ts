@@ -25,13 +25,13 @@ test("Wordle's development stage uses an explicit stand-in reveal", async ({
   });
 });
 
-test("birthday Wordle checks guesses privately in the real phone rehearsal", async ({
+test("example Wordle checks guesses privately in the real phone rehearsal", async ({
   page,
   browser,
 }) => {
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/admin/phone-preview/example-draft/complete-a-wordle");
+  await page.goto("/admin/phone-preview/example-draft/wordle-party");
   await page.getByRole("link", { name: "Admin sign in →" }).click();
   await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
@@ -44,7 +44,7 @@ test("birthday Wordle checks guesses privately in the real phone rehearsal", asy
   const sockets: string[] = [];
   page.on("websocket", (socket) => sockets.push(socket.url()));
   const publicData = await page.request.get(
-    "/api/admin/content/example-draft/questions/complete-a-wordle/preview",
+    "/api/admin/content/example-draft/questions/wordle-party/preview",
   );
   expect(await publicData.text()).not.toContain("VULGY");
   const game = page.getByRole("region", { name: "Wordle game" });

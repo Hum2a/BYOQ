@@ -71,7 +71,7 @@ export function StagePage() {
   const connected = connection === "open" && !accessLost;
   const displayEnabled = presenting && connected && !snapshot?.stageHidden;
   useEffect(() => {
-    document.title = presenting ? "Projector · 26" : "Projector setup · 26";
+    document.title = presenting ? "Projector · BYOQ" : "Projector setup · BYOQ";
   }, [presenting]);
   useEffect(() => {
     stageShow.setMuted(show.muted || !displayEnabled);

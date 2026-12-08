@@ -44,6 +44,7 @@ The owner approved trusted device-recorded finish durations and local rollback p
 ## Scripts
 
 - Naming: `<domain>:<action>` (e.g. `test:unit`, `questions:check`, `email:preview`, `dev:jump`)
+- New event packs: `npm run new-pack -- <slug>` scaffolds `apps/api/src/questions/packs/<slug>/` from a typed skeleton and registers it in `registry.ts`. Then edit questions and run `npm run content:check`.
 - A fresh checkout is prepared with `npm install`, then `npm run setup`. Setup installs dependencies, syncs environment files, generates a missing local client API key, copies agent instructions, generates Worker types, installs Playwright Chromium, and migrates and seeds the local database. It leaves an existing local key unchanged and does not deploy or upload secrets.
 - For your own local or staging administrator identity, follow the repository-root guide `docs/agent-access.md`. Use `npm run auth:agent` from an authorised checkout and keep codes and cookies out of tool logs and PRs.
 
@@ -280,13 +281,13 @@ Recognise:
 
 For a new idea:
 
-1. Read the example pack manifest, `authoring.ts`, `defaults.ts`, and any related question.
+1. Read the example pack manifest, `authoring.ts`, `defaults.ts`, and any related question. For a new event, run `npm run new-pack -- <slug>` instead of copying folders by hand.
 2. Choose an existing mechanic when it fits: choice (with a correct, poll, threshold or push-your-luck outcome), typed, wordle, slider, rank, vote, guess, duel, or finale.
-3. Create `apps/api/src/questions/packs/example/<id>.ts` with the matching helper. The id and filename are a stable slug, with no running-order number.
+3. Create `apps/api/src/questions/packs/<pack>/<id>.ts` with the matching helper. The id and filename are a stable slug, with no running-order number.
 4. Apply defaults from `defaults.ts` for ordinary settings the user did not specify.
 5. Keep the user's wording. Record a material assumption in the question file only when it changes the mechanic.
 6. Record a missing answer or asset with `{ missing: { code, name, detail } }` or a required media ref that has no `asset`. Do not invent the fact, the person, or the file.
-7. Import the question in `packs/example/manifest.ts` `catalogue`. Do not add a draft to `order`. Do not change `startDemo`, the demo pack, a room, or a deployment.
+7. Import the question on `catalogue` in that pack’s `manifest.ts`. Do not add a draft to `order`. Do not change `startDemo`, the demo pack, a room, or a deployment.
 8. Run `npm run content:check`.
 9. Report the id, mechanic, draft or ready status, and anything still missing.
 

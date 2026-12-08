@@ -131,7 +131,7 @@ export function ScreenTroll({
   }
 }
 
-/** The cut-out face and a 4.2 second Hava Nagila clip that fades as the flood ends. */
+/** A generic silhouette and a short sting that fade as the flood ends. */
 const netanyahuCopies = Array.from({ length: 36 }, (_, index) => ({
   left: (index * 37) % 100,
   top: (index * 61) % 100,

@@ -11,7 +11,7 @@ BYOQ is a generic party quiz engine. Guests play on phones, a projector follows 
 When the user says things like "add a question", "next question idea", "make a pack about …", or "who said it round with Alex and Sam":
 
 1. Read `docs/question-authoring.md` and `apps/api/src/questions/authoring.ts`.
-2. Put new files in `apps/api/src/questions/packs/<pack>/`. Duplicate `packs/example/` for a new event. Do not invent a second registry.
+2. Put new files in `apps/api/src/questions/packs/<pack>/`. For a new event run `npm run new-pack -- <slug>`. Do not invent a second registry.
 3. Use an existing helper: `choiceQuestion`, `typedQuestion`, `sliderQuestion`, `rankQuestion`, `voteQuestion`, `guessQuestion`, `duelQuestion`, `finaleQuestion`, `wordleQuestion`, `mapGuessQuestion`, `kartQuestion`, `chessQuestion`.
 4. Id and filename are a stable lowercase slug with no running-order number.
 5. Apply defaults from `defaults.ts` for timings and points the user did not specify.

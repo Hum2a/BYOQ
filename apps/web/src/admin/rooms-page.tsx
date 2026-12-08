@@ -81,7 +81,7 @@ export function RoomsPage({ overview = false }: { overview?: boolean }) {
       }
       createId.current = undefined;
       try {
-        localStorage.setItem("26-admin-room-change", crypto.randomUUID());
+        localStorage.setItem("byoq-admin-room-change", crypto.randomUUID());
       } catch {
         /* Optional tab hint. */
       }

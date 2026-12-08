@@ -28,13 +28,45 @@ Open http://localhost:5173
 
 ## Write questions
 
-1. Duplicate or edit `apps/api/src/questions/packs/example/`.
-2. Add `apps/api/src/questions/packs/<pack>/<id>.ts` using a helper in `apps/api/src/questions/authoring.ts`.
-3. Register it on `catalogue` in `manifest.ts`. Put the id in `order` when it is ready to play.
-4. Set the party name, host, presenter, and default theme in `apps/api/src/questions/party-config.ts`.
-5. Run `npm run content:check`. Optionally `npm run content:export` for offline answer keys.
+```bash
+npm run new-pack -- quiz-night
+```
+
+That scaffolds `apps/api/src/questions/packs/quiz-night/` (typed `hello.ts` + `manifest.ts`) and registers it in `apps/api/src/questions/registry.ts`.
+
+1. Edit or add `apps/api/src/questions/packs/<pack>/<id>.ts` using a helper in `apps/api/src/questions/authoring.ts`.
+2. Register each question on `catalogue` in that pack’s `manifest.ts`. Put the id in `order` when it is ready to play.
+3. Set the party name, host, presenter, and default theme in `apps/api/src/questions/party-config.ts`.
+4. Run `npm run content:check`. Optionally `npm run content:export` for offline answer keys.
+
+A fresh clone only needs the README steps and the `.example` env files (`npm install`, then `npm run setup`, then `npm run dev`). Do not commit `.dev.vars` or `.env`.
 
 Coding agents: see [AGENTS.md](AGENTS.md), [docs/question-authoring.md](docs/question-authoring.md), and `.cursor/rules/byoq-packs.mdc`.
+
+## Write your questions with AI
+
+Paste this into Cursor, Codex, or another coding agent in a checkout of this repo:
+
+```
+Add a BYOQ question pack for my party.
+
+Run `npm run new-pack -- <slug>` if the pack folder does not exist yet.
+Read docs/question-authoring.md and apps/api/src/questions/authoring.ts.
+Put files in apps/api/src/questions/packs/<slug>/. Use an existing helper
+(choice, typed, slider, rank, vote, guess, duel, finale, wordle, map-guess,
+kart, chess). Speaker names for “Who said it?” come from the question’s tiers.
+Set party name, host, presenter and default theme in
+apps/api/src/questions/party-config.ts.
+Do not invent real people, photos, or answer keys. Use { missing: … } when a
+fact is unknown. Register ready questions on catalogue and order.
+Run npm run content:check.
+
+My party: <name>
+Host: <name>
+Presenter: <name>
+Rounds I want:
+- …
+```
 
 ## Checks
 

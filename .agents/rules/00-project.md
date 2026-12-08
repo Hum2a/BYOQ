@@ -47,6 +47,7 @@ The owner approved trusted device-recorded finish durations and local rollback p
 ## Scripts
 
 - Naming: `<domain>:<action>` (e.g. `test:unit`, `questions:check`, `email:preview`, `dev:jump`)
+- New event packs: `npm run new-pack -- <slug>` scaffolds `apps/api/src/questions/packs/<slug>/` from a typed skeleton and registers it in `registry.ts`. Then edit questions and run `npm run content:check`.
 - A fresh checkout is prepared with `npm install`, then `npm run setup`. Setup installs dependencies, syncs environment files, generates a missing local client API key, copies agent instructions, generates Worker types, installs Playwright Chromium, and migrates and seeds the local database. It leaves an existing local key unchanged and does not deploy or upload secrets.
 - For your own local or staging administrator identity, follow the repository-root guide `docs/agent-access.md`. Use `npm run auth:agent` from an authorised checkout and keep codes and cookies out of tool logs and PRs.
 

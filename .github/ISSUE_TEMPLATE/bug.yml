@@ -1,0 +1,24 @@
+name: Bug
+description: Something in the engine is wrong
+title: "[bug] "
+labels: []
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Commands, routes, and pack ids. Do not paste secrets or .dev.vars.
+    validations:
+      required: true
+  - type: input
+    id: checks
+    attributes:
+      label: Checks you ran
+      placeholder: npm run typecheck / lint / test:unit / content:check

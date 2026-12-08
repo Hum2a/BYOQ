@@ -6,4 +6,4 @@ The full credits, source links, licence links and edits are in [`apps/web/public
 
 Only the files the game plays are shipped. The pack's originals, the alternate `02b` and `10b` clips and its preview montage are not.
 
-The Netanyahu image and music, the glass smash and the Thomas theme sting in `apps/web/public/assets/` were supplied separately and are not part of this pack or its credits.
+The uninvited-guest silhouette is generated for this repository. The accompanying sting, the glass smash and the theme sting in `apps/web/public/assets/` were supplied separately and are not part of the Wikimedia pack.

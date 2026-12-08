@@ -42,9 +42,9 @@ import { sampleWallPostCount, type SampleMedia } from "./sample.ts";
 
 /** Pictures shipped with the app, used as sample wall photos. */
 const samplePictures = [
-  "/assets/questions/favourite-pokemon/mudkip.png",
-  "/assets/questions/favourite-pokemon/tepig.png",
-  "/assets/questions/favourite-pokemon/turtwig.png",
+  "/assets/questions/samples/red.png",
+  "/assets/questions/samples/blue.png",
+  "/assets/questions/samples/green.png",
 ] as const;
 import type { Hono } from "hono";
 import { z } from "zod";

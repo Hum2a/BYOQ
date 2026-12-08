@@ -28,7 +28,9 @@ test("the check workflow's shell steps run in order", () => {
 });
 
 test("Playwright runs in a manual job after building the app", () => {
-  assert.match(checkWorkflow, /^on:\r?\n(?: {2}\w+:\r?\n)* {2}workflow_dispatch:\r?$/m);
+  assert.match(checkWorkflow, /push:\n {4}branches: \[main\]/);
+  assert.match(checkWorkflow, /pull_request:\n {4}branches: \[main\]/);
+  assert.match(checkWorkflow, /workflow_dispatch:/);
   assert.match(
     checkWorkflow,
     /^ {2}e2e:\r?\n {4}if: github\.event_name == 'workflow_dispatch'\r?$/m,

@@ -33,9 +33,9 @@ afterEach(() => {
 });
 
 describe("one-shot troll sounds", () => {
-  it("floods the phone with Netanyahu's face and plays the clip until it ends", () => {
+  it("floods the phone with the uninvited-guest stand-in and plays the clip until it ends", () => {
     const sound = fakeSound();
-    const view = withSound(sound, <NetanyahuFlood label="Benjamin Netanyahu" />);
+    const view = withSound(sound, <NetanyahuFlood label="Uninvited guest" />);
     const faces = document.querySelectorAll("img.troll-flood-face");
     expect(faces.length).toBeGreaterThan(10);
     expect(faces[0]?.getAttribute("src")).toBe("/assets/netanyahu.webp");

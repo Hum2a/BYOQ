@@ -180,7 +180,7 @@ export function GuestPage({
   }, [selectedId, snapshot]);
 
   useEffect(() => {
-    document.title = "Guest · 26";
+    document.title = "Guest · BYOQ";
     if (rehearsalSession) return;
     let active = true;
     void resumeGuest()

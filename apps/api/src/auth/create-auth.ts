@@ -65,7 +65,7 @@ export function createAuth(
   }
 
   const options = {
-    appName: "26",
+    appName: "BYOQ",
     baseURL: input.origin,
     basePath: "/api/auth",
     secret,

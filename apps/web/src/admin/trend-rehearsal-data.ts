@@ -83,23 +83,23 @@ export function rehearsalTrendInput(scenario: TrendScenario, seed: number): Tren
     const roll = random();
     const pick = dark
       ? roll < 0.6
-        ? "mudkip"
+        ? "apple"
         : roll < 0.85
-          ? "turtwig"
-          : "tepig"
+          ? "pear"
+          : "banana"
       : roll < 0.35
-        ? "mudkip"
+        ? "apple"
         : roll < 0.7
-          ? "tepig"
+          ? "banana"
           : roll < 0.95
-            ? "turtwig"
-            : "osama";
+            ? "pear"
+            : "grape";
     return {
       playerId: player.playerId,
       picks: [pick],
       value: null,
-      correct: pick === "mudkip",
-      points: pick === "mudkip" ? 100 : 0,
+      correct: pick === "apple",
+      points: pick === "apple" ? 100 : 0,
       elapsedMs,
       windowMs: 20_000,
       device: player.device,
@@ -133,12 +133,12 @@ export function rehearsalTrendInput(scenario: TrendScenario, seed: number): Tren
         : {
             questionId: "rehearsal-choice",
             kind: "choice",
-            prompt: "Stand-in: favourite Pokémon",
+            prompt: "Stand-in: favourite fruit",
             options: [
-              { id: "turtwig", label: "Turtwig" },
-              { id: "mudkip", label: "Mudkip" },
-              { id: "tepig", label: "Tepig" },
-              { id: "osama", label: "A very wrong answer" },
+              { id: "pear", label: "Pear" },
+              { id: "apple", label: "Apple" },
+              { id: "banana", label: "Banana" },
+              { id: "grape", label: "Grape" },
             ],
             pickVerb: "picked",
             numeric: null,

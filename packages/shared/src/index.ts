@@ -84,6 +84,8 @@ export {
   wallRushQueue,
   wallRushShowMs,
   wallCaptionMax,
+  canonicalWallFrame,
+  wallFrameAliases,
   wallFrameSchema,
   wallFrames,
   wallPostStatuses,

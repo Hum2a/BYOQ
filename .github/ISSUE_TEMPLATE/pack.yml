@@ -1,0 +1,17 @@
+name: Question pack
+description: Help adding or changing a pack
+title: "[pack] "
+labels: []
+body:
+  - type: textarea
+    id: night
+    attributes:
+      label: The night
+      description: Party name, host, presenter, and the rounds you want. Neutral placeholder names are fine.
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: AI prompt you used (optional)
+      description: Paste the README “Write your questions with AI” prompt if an agent generated the draft.

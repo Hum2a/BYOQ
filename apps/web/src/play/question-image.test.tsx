@@ -33,18 +33,16 @@ it("uses the supplied alt when the question names one", () => {
   render(
     <QuestionImage
       question={question({
-        src: "/assets/questions/property-price-roulette/photo.jpg",
-        credit: "Listing photograph · copyrighted, private use",
-        alt: "Interior of a compact London studio advertised as a flat",
+        src: "/assets/questions/colour/photo.jpg",
+        credit: "Original demo illustration · CC0",
+        alt: "A block of colour for this question",
       })}
     />,
   );
   const image = screen.getByRole("img", {
-    name: "Interior of a compact London studio advertised as a flat",
+    name: "A block of colour for this question",
   });
-  expect(image.getAttribute("src")).toBe(
-    "/assets/questions/property-price-roulette/photo.jpg",
-  );
+  expect(image.getAttribute("src")).toBe("/assets/questions/colour/photo.jpg");
 });
 
 it("falls back to a map-clue alt for map-guess rounds without a named alt", () => {

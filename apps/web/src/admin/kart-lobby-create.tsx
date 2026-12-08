@@ -24,7 +24,7 @@ export function KartLobbyCreate() {
       }
       requestId.current = undefined;
       try {
-        localStorage.setItem("26-admin-room-change", crypto.randomUUID());
+        localStorage.setItem("byoq-admin-room-change", crypto.randomUUID());
       } catch {
         /* Optional hint to other operator tabs. */
       }

@@ -6,13 +6,13 @@ import { StagePlay } from "./stage-play";
 
 afterEach(cleanup);
 const options = [
-  { id: "turtwig", label: "Turtwig" },
-  { id: "mudkip", label: "Mudkip" },
-  { id: "tepig", label: "Tepig" },
-  { id: "osama-bin-laden", label: "Osama bin laden" },
+  { id: "red", label: "Red" },
+  { id: "blue", label: "Blue" },
+  { id: "green", label: "Green" },
+  { id: "yellow", label: "Yellow" },
 ].map((option) => ({
   ...option,
-  image: `/assets/questions/favourite-pokemon/${option.id}.png`,
+  image: `/assets/questions/samples/${option.id}.png`,
 }));
 const play: PlaySnapshot = {
   question: {
@@ -59,7 +59,7 @@ it("renders illustrations inside existing phone buttons without changing their n
     <GuestPlay
       snapshot={snapshot()}
       pending={false}
-      selectedId="tepig"
+      selectedId="green"
       onSelect={select}
       onSubmit={send}
       onEstimate={vi.fn()}
@@ -84,16 +84,13 @@ it("renders illustrations inside existing phone buttons without changing their n
   expect(view.container.querySelectorAll(".question-choice-tile")).toHaveLength(4);
   // If a picture fails, the label and interactive card remain usable.
   fireEvent.error(view.container.querySelector("img")!);
-  expect(screen.getByRole("button", { name: "Turtwig" })).toHaveProperty(
-    "disabled",
-    false,
-  );
+  expect(screen.getByRole("button", { name: "Red" })).toHaveProperty("disabled", false);
 });
 
 it("also draws images on stage and keeps answering closed during the prompt", () => {
   const view = render(<StagePlay snapshot={snapshot("prompt")} />);
   expect(view.container.querySelectorAll(".vote-option img")).toHaveLength(4);
-  expect(screen.getByText("Osama bin laden")).toBeTruthy();
+  expect(screen.getByText("Yellow")).toBeTruthy();
   view.unmount();
   render(
     <GuestPlay
@@ -108,8 +105,5 @@ it("also draws images on stage and keeps answering closed during the prompt", ()
       onDuel={vi.fn()}
     />,
   );
-  expect(screen.getByRole("button", { name: "Mudkip" })).toHaveProperty(
-    "disabled",
-    true,
-  );
+  expect(screen.getByRole("button", { name: "Blue" })).toHaveProperty("disabled", true);
 });

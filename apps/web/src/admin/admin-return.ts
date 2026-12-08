@@ -1,4 +1,4 @@
-const key = "26-admin-return";
+const key = "byoq-admin-return";
 
 /** Only known admin destinations; never tokens, queries, escapes or external URLs. */
 export function safeAdminReturnTo(value: string | null): string {

@@ -133,7 +133,8 @@
   rotate: -1.5deg;
 }
 
-/* Birthday: accent border with a big 26 badge. */
+/* Party: accent border with a star badge. */
+.wall-frame--party,
 .wall-frame--birthday {
   background: var(--color-accent);
   color: var(--color-accent-foreground);

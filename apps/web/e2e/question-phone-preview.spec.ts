@@ -4,7 +4,7 @@ test("a full-size phone preview supports signing in on another device", async ({
   page,
 }) => {
   test.setTimeout(90_000);
-  await page.goto("/admin/phone-preview/example-draft/favourite-pokemon");
+  await page.goto("/admin/phone-preview/example-draft/trivia-capital");
   await page.getByRole("link", { name: "Admin sign in →" }).click();
   await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
@@ -14,7 +14,7 @@ test("a full-size phone preview supports signing in on another device", async ({
     .click();
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(
-    /\/admin\/phone-preview\/example-draft\/favourite-pokemon$/,
+    /\/admin\/phone-preview\/example-draft\/trivia-capital$/,
   );
   await expect(page.getByRole("region", { name: "Question experience" })).toBeVisible();
 });
@@ -46,24 +46,24 @@ test("pack phone rehearsal draws real designs, isolates inputs and explains draf
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.getByRole("button", { name: "Question catalogue", exact: true }).click();
   await expect(page.getByLabel("Search questions")).toBeVisible();
-  await page.getByLabel("Search questions").fill("pokemon");
-  await page.locator('[data-question-id="favourite-pokemon"]').click();
+  await page.getByLabel("Search questions").fill("capital");
+  await page.locator('[data-question-id="trivia-capital"]').click();
   await expect(
     page.getByRole("button", { name: "Next →", exact: true }),
   ).toBeDisabled();
   await page.getByRole("link", { name: /^View / }).click();
   await page.getByRole("link", { name: /Back to question packs/ }).click();
-  await expect(page.getByLabel("Search questions")).toHaveValue("pokemon");
-  await expect(page.locator('[data-question-id="favourite-pokemon"]')).toHaveAttribute(
+  await expect(page.getByLabel("Search questions")).toHaveValue("capital");
+  await expect(page.locator('[data-question-id="trivia-capital"]')).toHaveAttribute(
     "aria-current",
     "true",
   );
   await page.getByLabel("Search questions").fill("");
-  await page.locator('[data-question-id="favourite-pokemon"]').click();
+  await page.locator('[data-question-id="trivia-capital"]').click();
   await openRehearsal();
   const stage = page.frameLocator('iframe[title="Big-screen preview"]');
   await expect(stage.getByRole("heading", { name: "Answers are open" })).toBeVisible();
-  await expect(stage.getByText("Mudkip", { exact: true })).toBeVisible();
+  await expect(stage.getByText("Paris", { exact: true })).toBeVisible();
   expect(
     await stage
       .locator("body")
@@ -136,24 +136,20 @@ test("pack phone rehearsal draws real designs, isolates inputs and explains draf
   await page.locator('[data-question-id="favourite-genre"]').click();
   await openRehearsal();
   await expect(phone.locator(".design-phone")).toBeVisible();
-  await page.locator('[data-question-id="christianity-branches"]').click();
+  await page.locator('[data-question-id="true-fruits"]').click();
   await openRehearsal();
   await expect(phone.getByText(/requested interaction is not implemented/)).toHaveCount(
     0,
   );
-  await expect(
-    phone.getByRole("button", { name: "muggletonians", exact: true }),
-  ).toBeEnabled();
-  await page.locator('[data-question-id="inflation-freddo"]').click();
+  await page.locator('[data-question-id="inflation-estimate"]').click();
   await openRehearsal();
   await expect(phone.getByRole("slider", { name: "Estimate" })).toBeVisible();
-  await expect(phone.getByText(/typically 20p in 2012/)).toBeVisible();
-  await expect(stage.locator(".stage-prompt")).toContainText(/Freddo/i);
+  await expect(stage.locator(".stage-prompt")).toBeVisible();
   expect(await stage.getByRole("button").count()).toBe(0);
   expect(sockets).toEqual([]);
   const anonymous = await browser.newContext();
   const denied = await anonymous.request.get(
-    "http://localhost:4173/api/admin/content/example-draft/questions/favourite-pokemon/preview",
+    "http://localhost:4173/api/admin/content/example-draft/questions/trivia-capital/preview",
   );
   expect([401, 403]).toContain(denied.status());
   expect(await denied.text()).not.toContain("options");

@@ -5,7 +5,7 @@ test("individual questions support private inspection, direct links and responsi
   browser,
 }) => {
   test.setTimeout(180_000);
-  await page.goto("/admin/content/example-draft/favourite-pokemon");
+  await page.goto("/admin/content/example-draft/trivia-capital");
   // A cold local auth adapter can exceed the first bounded session request.
   const email = page.getByLabel("Administrator email");
   const retry = page.getByRole("button", { name: "Try again", exact: true });
@@ -21,10 +21,10 @@ test("individual questions support private inspection, direct links and responsi
     .first()
     .click();
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page).toHaveURL(/\/admin\/content\/example-draft\/favourite-pokemon$/);
+  await expect(page).toHaveURL(/\/admin\/content\/example-draft\/trivia-capital$/);
   await expect(page.getByRole("region", { name: "Question wording" })).toBeVisible();
   const response = await page.request.get(
-    "/api/admin/content/example-draft/questions/favourite-pokemon",
+    "/api/admin/content/example-draft/questions/trivia-capital",
   );
   expect(response.status()).toBe(200);
   expect(response.headers()["cache-control"]).toContain("no-store");
@@ -32,7 +32,7 @@ test("individual questions support private inspection, direct links and responsi
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     detail.question.title,
   );
-  await expect(page).toHaveTitle(`${detail.question.title} · Question packs · 26`);
+  await expect(page).toHaveTitle(`${detail.question.title} · Question packs · BYOQ`);
   await expect(
     page.getByRole("heading", { name: "Recorded answer", exact: true }),
   ).toHaveCount(0);
@@ -121,7 +121,7 @@ test("individual questions support private inspection, direct links and responsi
   ).toBeVisible();
   const anonymous = await browser.newContext();
   const denied = await anonymous.request.get(
-    "http://localhost:4173/api/admin/content/example-draft/questions/favourite-pokemon",
+    "http://localhost:4173/api/admin/content/example-draft/questions/trivia-capital",
   );
   expect([401, 403]).toContain(denied.status());
   expect(await denied.text()).not.toContain(detail.question.answer.lines[0]);

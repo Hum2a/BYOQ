@@ -301,7 +301,7 @@ export function createCircuit(
     ctx.fillStyle = `#${ground.getHexString()}`;
     ctx.font = "900 150px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("26", 256, 160);
+    ctx.fillText("Q", 256, 160);
     ctx.font = "700 25px sans-serif";
     ctx.fillText("GRAND PRIX", 256, 210);
     const texture = new THREE.CanvasTexture(canvas);

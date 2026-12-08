@@ -28,7 +28,7 @@ export function QuestionPhonePreview() {
   const [params] = useSearchParams();
   const data = !content.loading && !content.error ? content.data : undefined;
   useEffect(() => {
-    document.title = "Phone preview · 26";
+    document.title = "Phone preview · BYOQ";
   }, []);
   if (!data?.question)
     return (

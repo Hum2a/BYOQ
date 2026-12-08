@@ -38,7 +38,7 @@ export function AdminLoginPage() {
     if (sent && !pending) codeField.current?.focus();
   }, [sent, pending]);
   useEffect(() => {
-    document.title = "Admin sign in · 26";
+    document.title = "Admin sign in · BYOQ";
   }, []);
   useEffect(() => {
     if (signedIn) clearAdminReturn();

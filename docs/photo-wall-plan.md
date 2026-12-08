@@ -11,7 +11,7 @@ Guests send a photo from their phone at any point in the night, and it appears o
 
 - [What it feels like](#what-it-feels-like)
 - [Ground rules](#ground-rules)
-- [Decisions for the host](#decisions-for-humza)
+- [Decisions for the host](#decisions-for-the-host)
 - [Data](#data)
 - [The queue engine](#the-queue-engine)
 - [Server commands](#server-commands)
@@ -196,15 +196,15 @@ Add these to the snapshot schema in `packages/shared/src/index.ts` with exact Zo
 
 Frame catalogue (`packages/shared/src/wall-frames.ts`). Frames are drawn on the stage with CSS and SVG; they are never burned into the uploaded image.
 
-| Frame                | Look                                                          |
-| -------------------- | ------------------------------------------------------------- |
-| `polaroid` (default) | A white border, with the handwritten-style caption underneath |
-| `birthday`           | Balloons, confetti and "26"                                   |
-| `wanted`             | Old west poster: "WANTED: {nickname}"                         |
-| `tabloid`            | Newspaper front page, with the caption as the headline        |
-| `magazine`           | Glossy cover, with the nickname as the cover star             |
-| `museum`             | Gilded frame with a gallery label                             |
-| `vhs`                | Scanlines, a REC dot and a timestamp                          |
+| Frame                | Look                                                                    |
+| -------------------- | ----------------------------------------------------------------------- |
+| `polaroid` (default) | A white border, with the handwritten-style caption underneath           |
+| `party`              | Accent border and a star badge (older rooms may still store `birthday`) |
+| `wanted`             | Old west poster: "WANTED: {nickname}"                                   |
+| `tabloid`            | Newspaper front page, with the caption as the headline                  |
+| `magazine`           | Glossy cover, with the nickname as the cover star                       |
+| `museum`             | Gilded frame with a gallery label                                       |
+| `vhs`                | Scanlines, a REC dot and a timestamp                                    |
 
 ## Projector
 

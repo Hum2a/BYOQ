@@ -105,7 +105,7 @@ it("blocks a stale tab and closes its socket after a switch", async () => {
   act(() =>
     window.dispatchEvent(
       new StorageEvent("storage", {
-        key: "26-admin-room-change",
+        key: "byoq-admin-room-change",
         newValue: "another-selection",
       }),
     ),

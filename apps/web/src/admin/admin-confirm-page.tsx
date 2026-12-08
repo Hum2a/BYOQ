@@ -18,7 +18,7 @@ export function AdminConfirmPage() {
   const inFlight = useRef(false);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    document.title = "Confirm sign-in · 26";
+    document.title = "Confirm sign-in · BYOQ";
   }, []);
 
   async function onConfirm() {

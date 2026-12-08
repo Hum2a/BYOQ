@@ -136,7 +136,7 @@ test("an illustrative quiz runs for the host, the stage, and three phones", asyn
     "That was not the answer.",
   );
 
-  await advanceUntil(admin, stage, "how many letters are in birthday?");
+  await advanceUntil(admin, stage, "how many letters are in question?");
   await advanceUntil(admin, stage, "Answers are open");
   await bilal
     .getByRole("navigation", { name: "Game sections" })
