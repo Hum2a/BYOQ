@@ -1,0 +1,50 @@
+.solo-kart-page {
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+.solo-kart-page iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.solo-kart-page {
+  position: relative;
+}
+.solo-kart-back {
+  position: absolute;
+  top: max(0.75rem, env(safe-area-inset-top));
+  left: 0.75rem;
+  z-index: 5;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 1rem;
+  color: var(--foreground);
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.18s var(--ease-party);
+}
+.solo-kart-back:active {
+  transform: scale(0.95);
+}
+.solo-kart-back:focus-visible {
+  outline: 3px solid var(--highlight);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .solo-kart-back:active {
+    transform: none;
+  }
+}
+@media (max-width: 48rem), (max-height: 32rem) {
+  .solo-kart-back {
+    top: max(0.3rem, env(safe-area-inset-top));
+    left: max(0.45rem, env(safe-area-inset-left));
+    min-height: 1.85rem;
+    padding: 0 0.55rem;
+    font-size: 0.72rem;
+  }
+}

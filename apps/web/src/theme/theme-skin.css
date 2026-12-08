@@ -1,0 +1,491 @@
+/*
+ * Skin chrome. Grounds, corners, marks, and finishes use the palette variables
+ * already set by the theme. Nothing here introduces a new colour.
+ * The deep layer (type, scene, texture, controls, panels, headings, motion)
+ * is in theme-deep.css.
+ */
+@import "./theme-deep.css";
+@import "./theme-scenes.css";
+@import "./theme-identity.css";
+
+:root {
+  --radius-control: 999px;
+  --radius-panel: 1.5rem;
+  --radius-field: 1rem;
+  --radius-status: 1rem;
+}
+
+html[data-shape="sharp"] {
+  --radius-control: 0.2rem;
+  --radius-panel: 0.35rem;
+  --radius-field: 0.2rem;
+  --radius-status: 0.2rem;
+}
+
+html[data-shape="chunky"] {
+  --radius-control: 0.55rem;
+  --radius-panel: 0.85rem;
+  --radius-field: 0.45rem;
+  --radius-status: 0.55rem;
+}
+
+html[data-shape="soft"] {
+  --radius-control: 999px;
+  --radius-panel: 2rem;
+  --radius-field: 1.35rem;
+  --radius-status: 1.35rem;
+}
+
+html[data-shape="ticket"] {
+  --radius-control: 0.3rem;
+  --radius-panel: 0.45rem;
+  --radius-field: 0.3rem;
+  --radius-status: 0.35rem;
+}
+
+html[data-shape="cut"] {
+  --radius-control: 0.45rem;
+  --radius-panel: 0.85rem;
+  --radius-field: 0.4rem;
+  --radius-status: 0.45rem;
+}
+
+.skin-control {
+  border-radius: var(--radius-control);
+}
+
+.skin-panel {
+  border-radius: var(--radius-panel);
+}
+
+.skin-field {
+  border-radius: var(--radius-field);
+}
+
+.skin-status {
+  border-radius: var(--radius-status);
+}
+
+.skin-control,
+.skin-panel,
+.skin-field,
+.skin-status,
+dialog {
+  transition:
+    border-radius 200ms var(--ease-party),
+    background-color 150ms var(--ease-party),
+    color 150ms var(--ease-party),
+    border-color 150ms var(--ease-party),
+    box-shadow 200ms var(--ease-party);
+}
+
+html[data-shape] dialog {
+  border-radius: var(--radius-panel);
+}
+
+.skin-ground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+html[data-ground="slash"] .skin-ground {
+  background: linear-gradient(
+    128deg,
+    transparent 0 6%,
+    color-mix(in srgb, var(--accent) 42%, transparent) 6% 11%,
+    transparent 11% 100%
+  );
+}
+
+html[data-ground="split"] .skin-ground {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 40%, var(--background)) 0%,
+    var(--background) 34%
+  );
+}
+
+html[data-ground="stripes"] .skin-ground {
+  background: repeating-linear-gradient(
+    -28deg,
+    transparent 0 20px,
+    color-mix(in srgb, var(--highlight) 16%, transparent) 20px 22px
+  );
+}
+
+html[data-ground="grid"] .skin-ground {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--accent) 22%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--accent) 22%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 18px 18px;
+}
+
+html[data-skin="ps2"] .skin-ground {
+  background-image:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--foreground) 7%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--accent) 20%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--accent) 20%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    100% 4px,
+    18px 18px,
+    18px 18px;
+}
+
+html[data-ground="tiles"] .skin-ground {
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--accent) 32%, transparent) 1.4px,
+    transparent 1.7px
+  );
+  background-size: 26px 26px;
+}
+
+html[data-ground="sunset"] .skin-ground {
+  background: linear-gradient(
+    180deg,
+    var(--background) 0,
+    var(--background) 42vh,
+    color-mix(in srgb, var(--accent) 38%, var(--background)) 100vh
+  );
+}
+
+html[data-ground="charge"] .skin-ground {
+  background: radial-gradient(
+    ellipse at 50% 118%,
+    color-mix(in srgb, var(--accent) 32%, transparent),
+    transparent 52%
+  );
+}
+
+html[data-ground="glow"] .skin-ground {
+  background: radial-gradient(
+    ellipse at 50% 12%,
+    color-mix(in srgb, var(--highlight) 34%, transparent),
+    transparent 58%
+  );
+}
+
+html[data-ground="horizon"] .skin-ground {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--highlight) 30%, var(--background)) 0,
+    var(--background) 34vh
+  );
+}
+
+html[data-ground="ruled"] .skin-ground {
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 1.4rem,
+      color-mix(in srgb, var(--accent) 40%, transparent) 1.4rem,
+      color-mix(in srgb, var(--accent) 40%, transparent) calc(1.4rem + 2px),
+      transparent calc(1.4rem + 2px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 1.7rem,
+      color-mix(in srgb, var(--line) 50%, transparent) 1.7rem calc(1.7rem + 1px)
+    );
+}
+
+html[data-ground="floodlight"] .skin-ground {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--highlight) 45%, var(--background)) 0,
+    transparent 26vh
+  );
+}
+
+html[data-ground="foil"] .skin-panel {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--highlight) 72%, transparent);
+}
+
+html[data-ground="tape"] .skin-ground {
+  inset: 0 0 auto 0;
+  height: 0.7rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--highlight) 78%, var(--background)) 0 8px,
+    color-mix(in srgb, var(--background) 86%, var(--foreground)) 8px 16px
+  );
+}
+
+html[data-shape="ticket"] .skin-panel {
+  position: relative;
+}
+
+html[data-shape="ticket"] .skin-panel::before,
+html[data-shape="ticket"] .skin-panel::after {
+  content: "";
+  position: absolute;
+  top: 2.75rem;
+  z-index: 1;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: var(--background);
+  box-shadow: 0 0 0 1px var(--line);
+  pointer-events: none;
+}
+
+html[data-shape="ticket"] .skin-panel::before {
+  left: -0.7rem;
+}
+
+html[data-shape="ticket"] .skin-panel::after {
+  right: -0.7rem;
+}
+
+.skin-mark {
+  display: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+}
+
+.skin-mark svg {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+html[data-mark]:not([data-mark="numeral"]) .skin-mark {
+  display: block;
+}
+
+html[data-mark="mask"] .mark-mask,
+html[data-mark="card"] .mark-card,
+html[data-mark="cup"] .mark-cup,
+html[data-mark="shades"] .mark-shades,
+html[data-mark="spoon"] .mark-spoon,
+html[data-mark="skyline"] .mark-skyline,
+html[data-mark="terminal"] .mark-terminal,
+html[data-mark="note"] .mark-note,
+html[data-mark="sun"] .mark-sun,
+html[data-mark="beam"] .mark-beam,
+html[data-mark="ring"] .mark-ring,
+html[data-mark="stamp"] .mark-stamp,
+html[data-mark="star"] .mark-star,
+html[data-mark="mic"] .mark-mic,
+html[data-mark="leaf"] .mark-leaf,
+html[data-mark="plus"] .mark-plus {
+  display: block;
+}
+
+/*
+ * Finish. The shared frame only: panels, controls, fields, and status.
+ * Question text stays on the panel. Nothing here loops.
+ */
+
+html[data-finish="solid"] .skin-panel,
+html[data-finish="solid"] .skin-control,
+html[data-finish="solid"] .skin-field,
+html[data-finish="solid"] .skin-status,
+html[data-finish="solid"] dialog {
+  box-shadow: none;
+}
+
+html[data-finish="glass"] .skin-panel,
+html[data-finish="glass"] .skin-field,
+html[data-finish="glass"] .skin-status,
+html[data-finish="glass"] dialog {
+  background-color: color-mix(in srgb, var(--surface) 82%, transparent);
+  border-color: color-mix(in srgb, var(--highlight) 35%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--highlight) 28%, transparent);
+}
+
+html[data-finish="cartoon"] .skin-panel,
+html[data-finish="cartoon"] .skin-control,
+html[data-finish="cartoon"] .skin-field,
+html[data-finish="cartoon"] .skin-status,
+html[data-finish="cartoon"] dialog {
+  border-width: 2.5px;
+  border-style: solid;
+  border-color: var(--foreground);
+  box-shadow: 4px 4px 0 var(--foreground);
+}
+
+html[data-finish="realistic"] .skin-panel,
+html[data-finish="realistic"] dialog {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--highlight) 45%, transparent),
+    0 10px 24px color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+html[data-finish="realistic"] .skin-control,
+html[data-finish="realistic"] .skin-field,
+html[data-finish="realistic"] .skin-status {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--highlight) 35%, transparent),
+    0 4px 12px color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+html[data-finish="minimal"] .skin-panel,
+html[data-finish="minimal"] .skin-control,
+html[data-finish="minimal"] .skin-field,
+html[data-finish="minimal"] .skin-status,
+html[data-finish="minimal"] dialog {
+  border-color: color-mix(in srgb, var(--line) 55%, transparent);
+  box-shadow: none;
+}
+
+html[data-finish="extravagant"] .skin-panel,
+html[data-finish="extravagant"] dialog {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--highlight) 72%, transparent),
+    0 18px 42px color-mix(in srgb, var(--foreground) 28%, transparent);
+}
+
+html[data-finish="extravagant"] .skin-control,
+html[data-finish="extravagant"] .skin-field,
+html[data-finish="extravagant"] .skin-status {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--highlight) 55%, transparent),
+    0 8px 18px color-mix(in srgb, var(--foreground) 22%, transparent);
+}
+
+html[data-finish="extravagant"] .skin-mark {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/*
+ * Motif. A static icon on the ground. Cards paint above it.
+ */
+
+.motif {
+  display: none;
+  position: absolute;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.motif-copy {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+html[data-motif="crest"][data-motif-icon="nissan"] .motif-nissan,
+html[data-motif="crest"][data-motif-icon="toyota"] .motif-toyota,
+html[data-motif="crest"][data-motif-icon="sun"] .motif-sun,
+html[data-motif="crest"][data-motif-icon="card"] .motif-card,
+html[data-motif="crest"][data-motif-icon="mic"] .motif-mic,
+html[data-motif="scatter"][data-motif-icon="star"] .motif-star,
+html[data-motif="scatter"][data-motif-icon="utensils"] .motif-utensils,
+html[data-motif="bleed"][data-motif-icon="mask"] .motif-mask {
+  display: block;
+}
+
+html[data-motif="crest"] .motif {
+  right: -10vmin;
+  bottom: -8vmin;
+  width: 40vmin;
+  height: 40vmin;
+  opacity: 0.16;
+}
+
+html[data-motif="crest"][data-motif-icon="sun"] .motif-sun {
+  top: -10vmin;
+  right: -6vmin;
+  bottom: auto;
+}
+
+html[data-motif="crest"] .motif-copy:not(.motif-copy-0),
+html[data-motif="bleed"] .motif-copy:not(.motif-copy-0) {
+  display: none;
+}
+
+html[data-motif="bleed"] .motif {
+  top: 18vh;
+  left: -28vmin;
+  width: 70vmin;
+  height: 70vmin;
+  opacity: 0.14;
+}
+
+html[data-motif="scatter"] .motif {
+  inset: 0;
+  opacity: 0.12;
+}
+
+html[data-motif="scatter"] .motif-copy {
+  width: 12vmin;
+  height: 12vmin;
+}
+
+html[data-motif="scatter"] .motif-copy-0 {
+  top: 8vh;
+  left: 6vw;
+}
+
+html[data-motif="scatter"] .motif-copy-1 {
+  top: 22vh;
+  right: 8vw;
+  left: auto;
+}
+
+html[data-motif="scatter"] .motif-copy-2 {
+  top: 48vh;
+  left: 12vw;
+}
+
+html[data-motif="scatter"] .motif-copy-3 {
+  bottom: 18vh;
+  right: 10vw;
+  left: auto;
+}
+
+html[data-motif="scatter"] .motif-copy-4 {
+  bottom: 8vh;
+  left: 28vw;
+}
+
+html[data-motif="scatter"] .motif-copy-5 {
+  top: 36vh;
+  right: 22vw;
+  left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-control,
+  .skin-panel,
+  .skin-field,
+  .skin-status,
+  dialog {
+    transition: none;
+  }
+
+  html[data-finish="glass"] .skin-panel,
+  html[data-finish="glass"] .skin-field,
+  html[data-finish="glass"] .skin-status,
+  html[data-finish="glass"] dialog {
+    backdrop-filter: none;
+    background-color: color-mix(in srgb, var(--surface) 94%, transparent);
+  }
+}
