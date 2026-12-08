@@ -22,6 +22,7 @@ import bot from "@iconify-icons/lucide/bot";
 import settings from "@iconify-icons/lucide/settings";
 import menu from "@iconify-icons/lucide/menu";
 import x from "@iconify-icons/lucide/x";
+import { isDemoBuild } from "../api/demo-mode";
 import { readCurrentRoom } from "../admin/rooms-api";
 import { EntryFrame } from "./entry-frame";
 import {
@@ -131,8 +132,10 @@ export function AdminShell({
           className="admin-sidebar"
           data-open={menuOpen ? "" : undefined}
         >
-          <p className="admin-brand-kicker">Control room</p>
-          <p className="admin-label">26 admin</p>
+          <p className="admin-brand-kicker">
+            {isDemoBuild ? "Live demo" : "Control room"}
+          </p>
+          <p className="admin-label">{isDemoBuild ? "Demo host" : "26 admin"}</p>
           {selectedRoom ? (
             <p className="admin-room-chip">Room {selectedRoom.label}</p>
           ) : (

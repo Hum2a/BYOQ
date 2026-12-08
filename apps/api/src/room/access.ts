@@ -4,9 +4,11 @@ import { authFailure } from "../auth/http.ts";
 import { administratorForRequest } from "../auth/routes.ts";
 import { validLocalAdminProof } from "./local-auth-proof.ts";
 import {
+  readCredentialCookie,
   sameOriginRejection,
   sameOriginReadRejection,
 } from "../credentials/cookies.ts";
+import { demoLockedMessage, isPublicLiveDemo } from "./limits.ts";
 
 /**
  * Local development asks the existing session route, which Node answers
@@ -25,6 +27,9 @@ export async function rejectUnlessRoomCreator(
   ) {
     return authFailure("forbidden", 403);
   }
+  if (isPublicLiveDemo(env.APP_ENV)) {
+    return rejectUnlessDemoHost(request);
+  }
   if (env.APP_ENV === "local") {
     if (env.LOCAL_ADMIN_PROOF_KEY)
       return validLocalAdminProof(env.LOCAL_ADMIN_PROOF_KEY, request, Date.now())
@@ -35,6 +40,34 @@ export async function rejectUnlessRoomCreator(
   const admin = await administratorForRequest(env, request);
   if (admin instanceof Response) {
     return admin;
+  }
+  return undefined;
+}
+
+/**
+ * Public demo: the person who created a room (control cookie) can run that
+ * room. Catalogue, sample rooms, developer tools and the all-rooms list stay
+ * closed so the workers.dev deployment cannot be used as an editor.
+ */
+export function demoHostPathAllowed(pathname: string): boolean {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (path === "/api/admin/rooms/current") return true;
+  if (path === "/api/admin/rooms") return false;
+  if (/^\/api\/admin\/rooms\/[^/]+\/resume$/i.test(path)) return false;
+  if (/^\/api\/admin\/rooms\/[^/]+\/(developer|rehearsal)/i.test(path)) return false;
+  return /^\/api\/admin\/rooms\/[^/]+/i.test(path);
+}
+
+function rejectUnlessDemoHost(request: Request): Response | undefined {
+  const pathname = new URL(request.url).pathname;
+  if (!demoHostPathAllowed(pathname)) {
+    return Response.json(
+      { error: "forbidden", message: demoLockedMessage },
+      { status: 403, headers: { "cache-control": "no-store" } },
+    );
+  }
+  if (!readCredentialCookie(request.headers.get("cookie") ?? undefined, "control")) {
+    return authFailure("unauthenticated", 401);
   }
   return undefined;
 }

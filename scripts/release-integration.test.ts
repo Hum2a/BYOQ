@@ -309,6 +309,10 @@ describe("package.json deploy/full routes", () => {
       }
     ).scripts;
     assert.equal(
+      scripts["deploy:demo"],
+      "node --experimental-strip-types scripts/release.ts deploy --env demo",
+    );
+    assert.equal(
       scripts["deploy:prod"],
       "node --experimental-strip-types scripts/release.ts deploy --env production",
     );

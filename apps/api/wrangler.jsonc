@@ -5,7 +5,7 @@
   "main": "./src/index.ts",
   "compatibility_date": "2026-09-22",
   "compatibility_flags": ["nodejs_compat"],
-  // Local development. Staging and production override the name and APP_ENV.
+  // Local development. Staging, production and demo override the name and APP_ENV.
   // The media bucket binding is local simulation. This stage does not create a
   // remote bucket. Blank strings are unset. A local .dev.vars file overrides them.
   // ADMIN_EMAIL is a comma-separated allow-list. A single address still works.
@@ -142,6 +142,30 @@
       "images": {
         "binding": "IMAGES",
       },
+    },
+    "demo": {
+      "observability": { "enabled": true },
+      "name": "byoq-demo",
+      "workers_dev": true,
+      "durable_objects": {
+        "bindings": [
+          { "name": "PARTY_ROOM", "class_name": "PartyRoom" },
+          { "name": "ROOM_CODE_REGISTRY", "class_name": "RoomCodeRegistry" },
+        ],
+      },
+      "vars": {
+        "APP_ENV": "demo",
+        "MEDIA_BUCKET_NAME": "byoq-media-demo",
+      },
+      "secrets": {
+        "required": ["CLIENT_API_KEY"],
+      },
+      "r2_buckets": [
+        {
+          "binding": "MEDIA_BUCKET",
+          "bucket_name": "byoq-media-demo",
+        },
+      ],
     },
   },
 }

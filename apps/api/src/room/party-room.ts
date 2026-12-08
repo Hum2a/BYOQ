@@ -112,7 +112,7 @@ import {
   digestMismatchMessage,
   mediaMissingMessage,
   maxPayloadBytes,
-  maxPlayers,
+  playerCapForApp,
   maxTransfers,
   messageLimitMessage,
   nicknameTakenMessage,
@@ -676,7 +676,7 @@ export class PartyRoom extends DurableObject<Env> {
           return;
         }
         const count = this.countActivePlayers();
-        if (count >= maxPlayers) {
+        if (count >= playerCapForApp(this.env.APP_ENV)) {
           result = { ok: false, error: "full", message: roomFullMessage };
           this.writeReceipt("join", input.requestId, digest, result);
           return;

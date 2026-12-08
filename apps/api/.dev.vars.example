@@ -3,6 +3,7 @@
 #   local:      apps/api/.dev.vars
 #   staging:    apps/api/.dev.vars.staging
 #   production: apps/api/.dev.vars.production
+#   demo:       apps/api/.dev.vars.demo (CLIENT_API_KEY only; see docs/deploy-demo.md)
 # Those copies are gitignored. Do not commit real secrets.
 #
 # Migration and seed commands refuse to run without --env, and each flag

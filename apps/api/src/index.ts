@@ -50,7 +50,7 @@ app.get("/api/health", (c) => {
     return Response.json(
       {
         error: "misconfigured",
-        message: "APP_ENV must be local, staging, or production.",
+        message: "APP_ENV must be local, staging, production, or demo.",
       },
       { status: 500 },
     );

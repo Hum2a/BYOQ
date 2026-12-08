@@ -27,6 +27,7 @@ const wranglerText = readFileSync(
 test("prod is an alias for the production Worker environment", () => {
   assert.equal(resolveDeployableEnvironment("prod"), "production");
   assert.deepEqual(resolveReleaseTargets("both"), ["staging", "production"]);
+  assert.equal(resolveDeployableEnvironment("demo"), "demo");
   assert.equal(resolveMigrateEnvironment("dev"), "local");
   assert.throws(() => resolveDeployableEnvironment("local"), /not deployable/);
 });
@@ -179,6 +180,66 @@ test("wrangler.jsonc attaches one custom domain per remote Worker", () => {
     ),
     config.env.production.secrets?.required,
   );
+});
+
+test("demo Worker is workers.dev only and needs only a client API key", () => {
+  const config = parseJsonc<{
+    env: Record<
+      string,
+      {
+        name: string;
+        workers_dev?: boolean;
+        routes?: Array<{ custom_domain?: boolean }>;
+        vars?: { APP_ENV?: string; MEDIA_BUCKET_NAME?: string };
+        secrets?: { required?: string[] };
+        r2_buckets?: Array<{ bucket_name?: string }>;
+      }
+    >;
+  }>(wranglerText);
+  assert.equal(config.env.demo.name, "byoq-demo");
+  assert.equal(config.env.demo.workers_dev, true);
+  assert.equal(config.env.demo.vars?.APP_ENV, "demo");
+  assert.equal(config.env.demo.vars?.MEDIA_BUCKET_NAME, "byoq-media-demo");
+  assert.deepEqual(config.env.demo.secrets?.required, ["CLIENT_API_KEY"]);
+  assert.equal(config.env.demo.r2_buckets?.[0]?.bucket_name, "byoq-media-demo");
+  assert.equal(config.env.demo.routes, undefined);
+  const demo = workerRelease("demo");
+  assert.equal(demo.workerName, "byoq-demo");
+  assert.equal(demo.hostname, "byoq-demo.<your-subdomain>.workers.dev");
+  assertGeneratedWorkerConfig(
+    {
+      name: "byoq-demo",
+      targetEnvironment: "demo",
+      workers_dev: true,
+    },
+    demo,
+  );
+  assert.throws(
+    () =>
+      assertGeneratedWorkerConfig(
+        {
+          name: "byoq-demo",
+          targetEnvironment: "demo",
+          workers_dev: false,
+        },
+        demo,
+      ),
+    /workers_dev/,
+  );
+  assert.throws(
+    () =>
+      assertGeneratedWorkerConfig(
+        {
+          name: "byoq-demo",
+          targetEnvironment: "demo",
+          workers_dev: true,
+          routes: [{ pattern: "demo.example.com", custom_domain: true }],
+        },
+        demo,
+      ),
+    /custom domain/,
+  );
+  assert.equal(resolveDeployableEnvironment("demo"), "demo");
 });
 
 test("direct production and combined deploys are allowed at any date", () => {

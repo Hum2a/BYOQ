@@ -26,6 +26,16 @@ Open http://localhost:5173
 
 `npm run setup` installs dependencies, creates gitignored environment files from the example templates, generates a local client API key when one is missing, copies agent instructions, generates Worker types, then migrates and seeds the local database. It does not deploy.
 
+## Live demo
+
+A public workers.dev deployment of the example pack, with no admin login and no email:
+
+`https://byoq-demo.<your-subdomain>.workers.dev`
+
+Host a room from the home page, then join on a phone with the code. Photo uploads, catalogue editing, and magic-link sign-in are switched off.
+
+[Fork it / Use this template](https://github.com/Hum2a/BYOQ) and follow [docs/deploy-demo.md](docs/deploy-demo.md) to put your own demo on your Cloudflare account (`npm run deploy:demo`). Postgres and Resend are not required for that environment.
+
 ## Write questions
 
 ```bash
@@ -92,6 +102,8 @@ npm run build
 6. Seed an administrator: set `ADMIN_EMAIL` and run `npm run auth:seed -- --env local` (and the matching command after uploading staging/production secrets).
 7. Deploy with `npm run deploy:staging` or `npm run deploy:prod` when you are ready. This repository does not ship a Cloudflare account, zone, or Durable Object id.
 
+For a public workers.dev demo (no custom domain, no Postgres, no email), see [docs/deploy-demo.md](docs/deploy-demo.md) and `npm run deploy:demo`.
+
 See [docs/deployment.md](docs/deployment.md) for the secret list and Worker names.
 
 ## Configuration
@@ -101,6 +113,7 @@ See [docs/deployment.md](docs/deployment.md) for the secret list and Worker name
 | Local       | Top level of `apps/api/wrangler.jsonc`, used by `npm run dev` | `local`      |
 | Staging     | `CLOUDFLARE_ENV=staging` at build time                        | `staging`    |
 | Production  | `CLOUDFLARE_ENV=production` at build time                     | `production` |
+| Demo        | `CLOUDFLARE_ENV=demo` (`npm run deploy:demo`)                 | `demo`       |
 
 One Worker serves the React app and the API. Durable Object classes are `PartyRoom` and `RoomCodeRegistry`.
 

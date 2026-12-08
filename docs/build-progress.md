@@ -2,27 +2,27 @@
 
 BYOQ is a generic, open-source fork of a personal party-quiz snapshot. Personal question packs, names, and deployment ids were removed. The example pack in `apps/api/src/questions/packs/example/` is the default party script.
 
-## Public-ready follow-up
+## Public live demo (`APP_ENV=demo`)
 
-Photo-wall frame id is `party` (`birthday` still accepted). Unused personal/pack images were deleted. `npm run new-pack -- <slug>` scaffolds a pack. GitHub Check runs on `main` and PRs; e2e stays manual.
+Wrangler `env.demo` deploys Worker `byoq-demo` on workers.dev. Anyone can host the example pack from the home page. Email, Better Auth / Postgres, catalogue editing, and persistent photo uploads are off. Caps: 32 rooms, 24 players. See `docs/deploy-demo.md`. This change does not deploy.
 
 ## Current
 
 - Packages: `@byoq/api`, `@byoq/web`, `@byoq/shared`, `@byoq/emails`, `@byoq/kart-solo`
-- Workers: `byoq-local`, `byoq-staging`, `byoq`
-- Public hosts: placeholders `byoq-staging.example.com` / `byoq.example.com`
+- Workers: `byoq-local`, `byoq-staging`, `byoq`, `byoq-demo`
+- Public hosts: placeholders `byoq-staging.example.com` / `byoq.example.com` / `byoq-demo.<your-subdomain>.workers.dev`
 - Packs: illustrative `demo-2026-09-22` and draft `example-draft`
 
-## Checks (this public-ready pass)
+## Checks (this demo-env pass)
 
 - `npm run typecheck` — pass
 - `npm run lint` — pass (existing react-refresh warnings only)
 - `npm run format:check` — pass
-- `npm run test:unit` — 1027 passed
-- `npm run test -w @byoq/api` — 802 passed
-- `npm run test:release` — 88 passed
+- `npm run test:unit` — 1028 passed
+- `npm run test -w @byoq/api` — 805 passed
+- `npm run test:release` — 89 passed
 - `npm run content:check` — demo and example packs pass
-- `npm run build` — pass, web gzip budgets hold; dist folder is `byoq_local`
+- `npm run build` — pass, web gzip budgets hold
 
 ## How to verify
 

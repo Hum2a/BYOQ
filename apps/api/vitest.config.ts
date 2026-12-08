@@ -146,6 +146,7 @@ export default defineConfig({
             "test/auth.spec.ts",
             "test/email-design.spec.ts",
             "test/admin-rooms-auth.spec.ts",
+            "test/demo-mode.spec.ts",
             "test/developer-routes.spec.ts",
             "test/local-auth-proof.spec.ts",
             "test/credentials.spec.ts",

@@ -23,6 +23,7 @@ const devDefaults: Record<TargetEnvironment, Record<string, string>> = {
   production: {
     BETTER_AUTH_URL: "https://byoq.example.com",
   },
+  demo: {},
 };
 
 const shellDefaults: Record<TargetEnvironment, Record<string, string>> = {
@@ -32,6 +33,9 @@ const shellDefaults: Record<TargetEnvironment, Record<string, string>> = {
   },
   production: {
     CLOUDFLARE_ENV: "production",
+  },
+  demo: {
+    CLOUDFLARE_ENV: "demo",
   },
 };
 

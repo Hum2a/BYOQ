@@ -13,6 +13,7 @@ import { signOutAdmin } from "./admin-api";
 
 import { safeAdminReturnTo } from "./admin-return";
 
+import { isDemoBuild } from "../api/demo-mode";
 import { useAdminSession } from "./use-admin-session";
 
 export function AdminPage() {
@@ -43,15 +44,18 @@ export function AdminPage() {
       return;
     }
 
-    await navigate("/admin/login", { replace: true });
+    await navigate(isDemoBuild ? "/" : "/admin/login", { replace: true });
   }
 
   if (auth.state === "ready" && !auth.session.signedIn) {
     return (
       <Navigate
         replace
-
-        to={`/admin/login?returnTo=${encodeURIComponent(safeAdminReturnTo(location.pathname))}`}
+        to={
+          isDemoBuild
+            ? "/"
+            : `/admin/login?returnTo=${encodeURIComponent(safeAdminReturnTo(location.pathname))}`
+        }
       />
     );
   }
@@ -60,16 +64,20 @@ export function AdminPage() {
     return (
       <AdminShell
         account={
-          <>
-            <p role="status">You are signed in as {auth.session.email}.</p>
-            <Button
-              variant="secondary"
-              disabled={pending}
-              onClick={() => void onSignOut()}
-            >
-              {pending ? "Signing out…" : "Sign out"}
-            </Button>
-          </>
+          isDemoBuild ? (
+            <p role="status">Demo host for this browser’s room.</p>
+          ) : (
+            <>
+              <p role="status">You are signed in as {auth.session.email}.</p>
+              <Button
+                variant="secondary"
+                disabled={pending}
+                onClick={() => void onSignOut()}
+              >
+                {pending ? "Signing out…" : "Sign out"}
+              </Button>
+            </>
+          )
         }
       >
         {notice ? <StatusMessage>{notice}</StatusMessage> : null}

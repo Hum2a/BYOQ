@@ -227,7 +227,8 @@ function prepareSecrets(environment: DeployableEnvironment) {
     ),
     values: readEnvValues(filePath),
     fileLabel,
-    publicOrigin: workerRelease(environment).origin,
+    publicOrigin:
+      environment === "demo" ? undefined : workerRelease(environment).origin,
   });
 }
 

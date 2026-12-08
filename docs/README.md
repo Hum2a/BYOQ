@@ -14,6 +14,7 @@
 | Add or refine a question            | [Question authoring](question-authoring.md)                                  |
 | Prepare content and media           | [Content guide](content-guide.md)                                            |
 | Release or recover a deployment     | [Deployment guide](deployment.md)                                            |
+| Put a public demo on workers.dev    | [Live demo deploy](deploy-demo.md)                                           |
 | See what has been built and checked | [Build progress](build-progress.md)                                          |
 
 ## Product and implementation

@@ -98,7 +98,9 @@ function readDevVar(name: string): string {
   return readEnvValue(devVarsPath, name);
 }
 
-function resolveClientApiKeyForEnvironment(target: "staging" | "production"): string {
+function resolveClientApiKeyForEnvironment(
+  target: "staging" | "production" | "demo",
+): string {
   const fromProcess = process.env.VITE_CLIENT_API_KEY?.trim();
   if (fromProcess) {
     return fromProcess;
@@ -112,7 +114,7 @@ function resolveClientApiKeyForBuild(): string {
     return fromProcess;
   }
   const target = process.env.CLOUDFLARE_ENV?.trim();
-  if (target === "staging" || target === "production") {
+  if (target === "staging" || target === "production" || target === "demo") {
     return resolveClientApiKeyForEnvironment(target);
   }
   return (
@@ -407,6 +409,9 @@ export default defineConfig(({ command }) => ({
     ),
     "import.meta.env.VITE_CLIENT_API_KEY_PRODUCTION": JSON.stringify(
       resolveClientApiKeyForEnvironment("production"),
+    ),
+    "import.meta.env.VITE_APP_ENV": JSON.stringify(
+      process.env.CLOUDFLARE_ENV?.trim() || "local",
     ),
     "import.meta.env.VITE_BUILD_ID": JSON.stringify(resolveBuildId()),
   },
