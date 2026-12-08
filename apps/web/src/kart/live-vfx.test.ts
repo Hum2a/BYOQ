@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { defaultKartVfxPreset, kartVfxPresetSchema } from "@26/shared";
+import { defaultKartVfxPreset, kartVfxPresetSchema } from "@byoq/shared";
 import { liveKartVfxPreset } from "./live-vfx";
 it("keeps old races legacy, explicitly enables or disables the validated presentation", () => {
   expect(liveKartVfxPreset(undefined)).toBeUndefined();

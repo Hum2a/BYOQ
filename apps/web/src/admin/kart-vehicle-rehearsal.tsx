@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { driverStyles, type DriverStyle, kartRehearsalBeatSchema } from "@26/shared";
+import { driverStyles, type DriverStyle, kartRehearsalBeatSchema } from "@byoq/shared";
 import { KartDriverView } from "../kart/KartDriverView";
 import { KartDriversContext } from "../kart/drivers-context";
 import { Button } from "../ui/primitives";

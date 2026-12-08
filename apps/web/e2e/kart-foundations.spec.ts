@@ -6,7 +6,7 @@ test("admin verifies actual asset hashes, reports a missing decoder, retries and
   test.setTimeout(180_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/admin");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })

@@ -4,7 +4,7 @@ import {
   projectKartRace,
   kartRaceSchema,
   emptyWordleBoard,
-} from "@26/shared";
+} from "@byoq/shared";
 import { playingFixture } from "../admin/controls.test-support";
 import { planBot } from "./bot-plan";
 

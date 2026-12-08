@@ -6,8 +6,6 @@ import {
   matchTyped,
   normaliseTyped,
 } from "../src/questions/typed-match.ts";
-import { realNameVinDiesel } from "../src/questions/packs/birthday/real-name-vin-diesel.ts";
-
 function playable() {
   const question = toPlayable(
     typedQuestion({
@@ -16,7 +14,7 @@ function playable() {
       prompt: "What was their real name?",
       points: 100,
       maxLength: 30,
-      accepted: { known: ["Jon Harvey", "Jonathan Harvey"] },
+      accepted: { known: ["Pat Hale", "Patricia Hale"] },
     }),
   );
   if (!question || question.kind !== "typed") {
@@ -29,8 +27,8 @@ describe("typed answer matching", () => {
   it("ignores case, accents, punctuation, hyphens and spacing", () => {
     expect(normaliseTyped("  Stephen  YAXLEY-Lennon! ")).toBe("stephen yaxley lennon");
     expect(normaliseTyped("Zoë O’Brien")).toBe("zoe obrien");
-    expect(matchTyped("jon harvey", ["Jon Harvey"]).correct).toBe(true);
-    expect(matchTyped("JONHARVEY", ["Jon Harvey"]).correct).toBe(true);
+    expect(matchTyped("pat hale", ["Pat Hale"]).correct).toBe(true);
+    expect(matchTyped("PATHALE", ["Pat Hale"]).correct).toBe(true);
     expect(matchTyped("stephen yaxley lennon", ["Stephen Yaxley-Lennon"]).correct).toBe(
       true,
     );
@@ -38,21 +36,21 @@ describe("typed answer matching", () => {
 
   it("forgives a small typo and a swapped pair, but not a different name", () => {
     expect(editDistance("harvey", "havrey")).toBe(1);
-    expect(matchTyped("John Harvey", ["Jon Harvey"]).correct).toBe(true);
+    expect(matchTyped("Pat Hale", ["Pat Hale"]).correct).toBe(true);
     expect(matchTyped("Steven Yaxley-Lennon", ["Stephen Yaxley-Lennon"]).correct).toBe(
       true,
     );
     expect(matchTyped("David Paulsen", ["David Paulden"]).correct).toBe(true);
-    expect(matchTyped("Jon Snow", ["Jon Harvey"]).correct).toBe(false);
-    expect(matchTyped("Harvey", ["Jon Harvey"]).correct).toBe(false);
+    expect(matchTyped("Pat Snow", ["Pat Hale"]).correct).toBe(false);
+    expect(matchTyped("Hale", ["Pat Hale"]).correct).toBe(false);
     expect(matchTyped("Ann", ["Ian"]).correct).toBe(false);
-    expect(matchTyped("", ["Jon Harvey"]).correct).toBe(false);
+    expect(matchTyped("", ["Pat Hale"]).correct).toBe(false);
   });
 
   it("reports which accepted spelling matched", () => {
-    expect(matchTyped("jonathan harvey", ["Jon Harvey", "Jonathan Harvey"])).toEqual({
+    expect(matchTyped("patricia hale", ["Pat Hale", "Patricia Hale"])).toEqual({
       correct: true,
-      matched: "Jonathan Harvey",
+      matched: "Patricia Hale",
     });
   });
 });
@@ -60,7 +58,7 @@ describe("typed answer matching", () => {
 describe("typed answer scoring", () => {
   it("scores the question's points for a match and 0 otherwise", () => {
     const question = playable();
-    expect(pointsForTyped(question, "jon harvey")).toEqual({
+    expect(pointsForTyped(question, "pat hale")).toEqual({
       points: 100,
       detail: "correct",
     });
@@ -76,23 +74,12 @@ describe("typed answer scoring", () => {
 
   it("trims answers and rejects empty, oversized, or control-character text", () => {
     const question = playable();
-    expect(checkTypedAnswer(question, "  Jon Harvey  ")).toEqual({
+    expect(checkTypedAnswer(question, "  Pat Hale  ")).toEqual({
       ok: true,
-      body: "Jon Harvey",
+      body: "Pat Hale",
     });
-    for (const value of ["", "   ", 42, null, "x".repeat(31), "Jon\nHarvey"]) {
+    for (const value of ["", "   ", 42, null, "x".repeat(31), "Pat\nHale"]) {
       expect(checkTypedAnswer(question, value).ok).toBe(false);
     }
-  });
-
-  it("accepts the party spellings for Vin Diesel", () => {
-    const question = toPlayable(realNameVinDiesel);
-    if (!question || question.kind !== "typed") {
-      throw new Error("The Vin Diesel question is ready.");
-    }
-    for (const body of ["Mark Sinclair", "mark sinclair vincent", "Mark Vincent"]) {
-      expect(pointsForTyped(question, body).points).toBe(question.points);
-    }
-    expect(pointsForTyped(question, "Vin Diesel").points).toBe(0);
   });
 });

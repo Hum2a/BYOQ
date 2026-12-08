@@ -1,4 +1,4 @@
-import { indexWalls, type Wall } from "@26/shared";
+import { indexWalls, type Wall } from "@byoq/shared";
 import data from "./colliders.json";
 
 // Generated from the pinned visible geometry by scripts/kart-colliders.mjs.

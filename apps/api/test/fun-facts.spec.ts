@@ -1,4 +1,4 @@
-import { funFactCardSchema } from "@26/shared";
+import { funFactCardSchema } from "@byoq/shared";
 import { describe, expect, it } from "vitest";
 import {
   funFactFigures,

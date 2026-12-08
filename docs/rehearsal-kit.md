@@ -1,6 +1,6 @@
 # Rehearsal kit
 
-[Home](../README.md) · [Documentation](README.md) · [Event runbook](event-runbook.md) · [Decisions for Humza](decisions-for-humza.md)
+[Home](../README.md) · [Documentation](README.md) · [Event runbook](event-runbook.md)
 
 One evening on staging, ideally with the projector laptop and at least one iPhone and one Android phone. Every step says what to look for. Record each result in the table at the end and paste it into [verification-report.md](verification-report.md).
 
@@ -8,9 +8,8 @@ Nothing here touches production. Staging email only reaches `EMAIL_TEST_RECIPIEN
 
 ## 0. Prepare (15 minutes)
 
-1. Merge `kart-mobile-multiplayer` into `master` once you are happy with it (see [decisions-for-humza.md](decisions-for-humza.md)).
-2. Deploy staging: `npm run release` (staging is the default). It runs typecheck, content, unit, lint and script checks first. Add `--full-checks` to include the API suite.
-3. Open https://26-staging.humza.website/api/health and confirm the new version.
+1. Deploy staging: `npm run release` (staging is the default). It runs typecheck, content, unit, lint and script checks first. Add `--full-checks` to include the API suite.
+2. Open https://byoq-staging.example.com/api/health and confirm the new version.
 
 ## 1. Room and projector (10 minutes)
 
@@ -30,11 +29,11 @@ Nothing here touches production. Staging email only reaches `EMAIL_TEST_RECIPIEN
 | Join with a real iPhone and Android in portrait.  | _Connecting…_ briefly, then _In the lobby_.                                      |
 | Try joining with an offensive nickname.           | _Choose a different nickname_. Ordinary names, Scunthorpe and the like are fine. |
 | Rotate a phone sideways in the quiz lobby.        | _Rotate your phone_ appears (quiz is portrait).                                  |
-| Add bots: room → Developer tools → _Set 10 bots_. | Bots join (allowed until the birthday game starts).                              |
+| Add bots: room → Developer tools → _Set 10 bots_. | Bots join (allowed until the party pack starts).                                 |
 
 ## 3. Quiz rounds (20 minutes)
 
-Use **Start the illustrative demo instead** for a rehearsal room (it asks first), or **Start birthday game** to rehearse the real order.
+Use **Start the illustrative demo instead** for a rehearsal room (it asks first), or **Start party pack** to rehearse the real order.
 
 | Step                                                                      | Look for                                                                                    |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -64,11 +63,11 @@ Create a kart lobby (Admin → Kart → Create kart lobby) or reach `kart-sprint
 
 ## 5. Network and load (15 minutes)
 
-| Step                                                                                       | Look for                                                  |
-| ------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Turn the Wi-Fi access point off for 20 seconds mid-question, then on.                      | Phones reconnect without a reload and keep their answers. |
-| From your laptop, `LOAD_SIZES=80 npm run load:realtime -w @26/api` (local) for comparison. | Around 4.7 race updates per second at 80 racers locally.  |
-| Room → Health.                                                                             | No failed scheduler jobs; no overdue alarms.              |
+| Step                                                                                         | Look for                                                  |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Turn the Wi-Fi access point off for 20 seconds mid-question, then on.                        | Phones reconnect without a reload and keep their answers. |
+| From your laptop, `LOAD_SIZES=80 npm run load:realtime -w @byoq/api` (local) for comparison. | Around 4.7 race updates per second at 80 racers locally.  |
+| Room → Health.                                                                               | No failed scheduler jobs; no overdue alarms.              |
 
 ## 6. Wrap up
 

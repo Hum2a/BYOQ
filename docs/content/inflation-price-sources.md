@@ -29,7 +29,7 @@ Both questions retain the ordinary slider defaults: 20 seconds, 100 points for t
 
 ## Three student-budget additions — 20 October 2026
 
-The user requested three new, comic UK indicators. These use the same 2012-to-2026 guessing format, with original comic prompts and a clearly specified dated comparison. They are ready catalogue entries, outside the unreleased birthday running order. Prices below are frozen question facts; a later website change does not silently update a room.
+The user requested three new, comic UK indicators. These use the same 2012-to-2026 guessing format, with original comic prompts and a clearly specified dated comparison. They are ready catalogue entries, outside the unreleased party running order. Prices below are frozen question facts; a later website change does not silently update a room.
 
 | Question id              | 2012 reference | Specified 2026 answer                        | Slider, in pence                         |
 | ------------------------ | -------------- | -------------------------------------------- | ---------------------------------------- |

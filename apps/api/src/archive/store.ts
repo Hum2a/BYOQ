@@ -1,4 +1,4 @@
-import { analyticsFactSchema } from "@26/shared";
+import { analyticsFactSchema } from "@byoq/shared";
 import type { AppDatabase, SqlQuery } from "../auth/create-database.ts";
 import { applyArchiveSchema } from "./schema.ts";
 import type {

@@ -1,5 +1,5 @@
 import { env, evictDurableObject, runInDurableObject } from "cloudflare:test";
-import { kartNeutral, type KartRace } from "@26/shared";
+import { kartNeutral, type KartRace } from "@byoq/shared";
 import { expect, it } from "vitest";
 import { withClientApiQuery } from "./client-api-key.ts";
 import { payloadDigest } from "../src/room/digest.ts";
@@ -361,7 +361,7 @@ it("saves the live race when a phone reconnects and when it drops", async () => 
         Upgrade: "websocket",
         Connection: "Upgrade",
         Origin: "http://example.com",
-        Cookie: `26_guest=${player.gameId}.${player.playerId}.${player.secret}`,
+        Cookie: `byoq_guest=${player.gameId}.${player.playerId}.${player.secret}`,
       },
     }),
   );

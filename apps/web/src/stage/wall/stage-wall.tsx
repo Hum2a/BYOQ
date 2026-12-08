@@ -6,7 +6,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { animate } from "motion";
-import { type LobbySnapshot, type WallReaction } from "@26/shared";
+import { type LobbySnapshot, type WallReaction } from "@byoq/shared";
 import { FramedPhoto, reactionEmoji } from "../../wall/framed-photo";
 import { serverOffset } from "../../live/server-clock";
 import { withClientApiKey } from "../../api/client-key";

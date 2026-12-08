@@ -5,7 +5,7 @@ import {
   createDrivingBody,
   type KartFrame,
   type LobbySnapshot,
-} from "@26/shared";
+} from "@byoq/shared";
 import { roomFixture } from "../admin/room-fixture.test-support";
 import {
   applySnapshotPatch,

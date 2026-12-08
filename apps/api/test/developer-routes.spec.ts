@@ -16,7 +16,7 @@ const env = {
     get: () => ({ hostAction, openBotSessions, openRehearsalPhone }),
   },
 } as unknown as Env;
-const control = "26_room_control=00000000-0000-4000-8000-000000000001.secret";
+const control = "byoq_room_control=00000000-0000-4000-8000-000000000001.secret";
 const post = (
   path: string,
   data?: unknown,
@@ -63,12 +63,12 @@ it("validates course choices before forwarding the receipted host command", asyn
         gameId: "ABCDEFGH",
         requestId: crypto.randomUUID(),
         action: "kart-track",
-        kartTrack: "26-park-v1",
+        kartTrack: "park-v1",
       })
     ).status,
   ).toBe(200);
   expect(hostAction).toHaveBeenCalledWith(
-    expect.objectContaining({ action: "kart-track", kartTrack: "26-park-v1" }),
+    expect.objectContaining({ action: "kart-track", kartTrack: "park-v1" }),
   );
 });
 it("requires administrator, control credential and same origin for bot transport bootstrap", async () => {

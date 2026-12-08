@@ -4,7 +4,7 @@ import {
   draftRateLimit,
   takeToken,
   type RateBucket,
-} from "@26/shared";
+} from "@byoq/shared";
 
 function drain(
   limit: typeof commandRateLimit,

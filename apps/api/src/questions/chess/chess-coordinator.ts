@@ -17,9 +17,9 @@ import {
   type ChessGameStatus,
   type ChessPlayerGame,
   type ChessRoundState,
-} from "@26/shared";
+} from "@byoq/shared";
 
-export type { ChessPlayerGame, ChessRoundState } from "@26/shared";
+export type { ChessPlayerGame, ChessRoundState } from "@byoq/shared";
 
 /**
  * Initialize a new chess round for all active participants.

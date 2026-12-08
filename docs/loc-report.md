@@ -81,7 +81,7 @@ Excludes `node_modules`, build outputs (`dist`, `.wrangler`, `.vite`, `kart-engi
 | `apps/kart-solo/src` | 13 | 2,657 | 0 | 0 | 0 | 2,657 | 1.3% | 204 |
 | `apps/web/src/developer` | 16 | 1,759 | 0 | 810 | 0 | 2,569 | 1.3% | 161 |
 | `apps/api/src/troll` | 2 | 2,156 | 0 | 0 | 0 | 2,156 | 1.1% | 1,078 |
-| `apps/api/src/questions/packs/birthday` | 82 | 0 | 2,101 | 0 | 0 | 2,101 | 1.0% | 26 |
+| `apps/api/src/questions/packs/example` | 82 | 0 | 2,101 | 0 | 0 | 2,101 | 1.0% | 26 |
 | `apps/api/src/media` | 11 | 1,853 | 0 | 0 | 0 | 1,853 | 0.9% | 168 |
 | `packages/shared/src/trends` | 2 | 1,767 | 0 | 0 | 0 | 1,767 | 0.9% | 884 |
 | `apps/api/src/archive` | 6 | 1,496 | 0 | 0 | 0 | 1,496 | 0.7% | 249 |
@@ -207,13 +207,13 @@ Excludes `node_modules`, build outputs (`dist`, `.wrangler`, `.vite`, `kart-engi
 
 | File | Area | Code | Comment | Blank | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `apps/api/src/questions/packs/birthday/manifest.ts` | `apps/api/src/questions/packs/birthday` | 187 | 14 | 5 | 206 |
-| `apps/api/src/questions/packs/birthday/ed-or-humza.ts` | `apps/api/src/questions/packs/birthday` | 179 | 2 | 4 | 185 |
-| `apps/api/src/questions/packs/birthday/retired.ts` | `apps/api/src/questions/packs/birthday` | 50 | 1 | 1 | 52 |
-| `apps/api/src/questions/packs/birthday/whos-that-pokemon.ts` | `apps/api/src/questions/packs/birthday` | 44 | 0 | 1 | 45 |
-| `apps/api/src/questions/packs/birthday/nextdoor-paranoia.ts` | `apps/api/src/questions/packs/birthday` | 43 | 0 | 1 | 44 |
+| `apps/api/src/questions/packs/example/manifest.ts` | `apps/api/src/questions/packs/example` | 187 | 14 | 5 | 206 |
+| `apps/api/src/questions/packs/example/quote-sort.ts` | `apps/api/src/questions/packs/example` | 179 | 2 | 4 | 185 |
+| `apps/api/src/questions/packs/example/retired.ts` | `apps/api/src/questions/packs/example` | 50 | 1 | 1 | 52 |
+| `apps/api/src/questions/packs/example/whos-that-pokemon.ts` | `apps/api/src/questions/packs/example` | 44 | 0 | 1 | 45 |
+| `apps/api/src/questions/packs/example/nextdoor-paranoia.ts` | `apps/api/src/questions/packs/example` | 43 | 0 | 1 | 44 |
 | `apps/api/src/questions/packs/demo/manifest.ts` | `apps/api/src/questions/packs/demo` | 42 | 4 | 1 | 47 |
-| `apps/api/src/questions/packs/birthday/tribunal-reddit.ts` | `apps/api/src/questions/packs/birthday` | 36 | 0 | 1 | 37 |
-| `apps/api/src/questions/packs/birthday/accommodation-01.ts` | `apps/api/src/questions/packs/birthday` | 35 | 0 | 1 | 36 |
-| `apps/api/src/questions/packs/birthday/accommodation-02.ts` | `apps/api/src/questions/packs/birthday` | 35 | 0 | 1 | 36 |
-| `apps/api/src/questions/packs/birthday/accommodation-03.ts` | `apps/api/src/questions/packs/birthday` | 35 | 0 | 1 | 36 |
+| `apps/api/src/questions/packs/example/tribunal-reddit.ts` | `apps/api/src/questions/packs/example` | 36 | 0 | 1 | 37 |
+| `apps/api/src/questions/packs/example/accommodation-01.ts` | `apps/api/src/questions/packs/example` | 35 | 0 | 1 | 36 |
+| `apps/api/src/questions/packs/example/accommodation-02.ts` | `apps/api/src/questions/packs/example` | 35 | 0 | 1 | 36 |
+| `apps/api/src/questions/packs/example/accommodation-03.ts` | `apps/api/src/questions/packs/example` | 35 | 0 | 1 | 36 |

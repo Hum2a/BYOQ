@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { kartProjectileTuning, type KartProjectilePose } from "@26/shared";
+import { kartProjectileTuning, type KartProjectilePose } from "@byoq/shared";
 import { mapX, mapZ } from "./navigation";
 
 /** Original, bounded item geometry; accepts visible poses, not private target/history data. */
@@ -10,7 +10,7 @@ export function KartProjectileLayer({
 }: {
   projectiles: readonly KartProjectilePose[];
   elapsedMs: number;
-  trackId?: import("@26/shared").KartRaceView["trackId"];
+  trackId?: import("@byoq/shared").KartRaceView["trackId"];
 }) {
   const reduced = useReducedMotion();
   return (

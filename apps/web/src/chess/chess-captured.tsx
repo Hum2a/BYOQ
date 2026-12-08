@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { ChessGuestSnapshot } from "@26/shared";
+import type { ChessGuestSnapshot } from "@byoq/shared";
 import { missingPieces, pieceNames, pieceSrc, type PieceColour } from "./board-model";
 
 export function ChessCapturedScore({

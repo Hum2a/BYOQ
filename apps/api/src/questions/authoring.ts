@@ -1,3 +1,14 @@
+/**
+ * Pack helpers. One function per mechanic.
+ *
+ * Create `apps/api/src/questions/packs/<pack>/<id>.ts`, call a helper below,
+ * export the question, then list it on `catalogue` in that pack's `manifest.ts`.
+ * Add the id to `order` only when it is ready to play. `npm run content:check`
+ * validates every pack. See `docs/question-authoring.md` and `.cursor/rules`.
+ *
+ * Do not invent personal facts. Leave unknown answers as `{ missing: { … } }`.
+ * Public snapshots never include `correctOption`, `truth`, or `notes`.
+ */
 import { ordinaryDefaults } from "./defaults.ts";
 import {
   isKnown,
@@ -285,7 +296,7 @@ export function rankQuestion(
     input?: "ordered" | "buckets";
     ties?: "forbidden" | "shared";
     items?: { id: string; label: string }[];
-    tiers?: { id: string; label: string }[];
+    tiers?: { id: string; label: string; image?: string }[];
     truth?: Answer<{ tierId: string; itemIds: string[] }[]>;
   },
 ): AuthoredRank {
@@ -421,7 +432,7 @@ export function finaleQuestion(
 
 export function kartQuestion(
   input: SharedInput & {
-    trackId?: "party-ring-v1" | "mario-circuit-v1" | "26-park-v1";
+    trackId?: "party-ring-v1" | "mario-circuit-v1" | "park-v1";
   },
 ): AuthoredKart {
   // Full courses get three minutes; the ring is a 45-second sprint.

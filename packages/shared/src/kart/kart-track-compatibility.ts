@@ -5,9 +5,8 @@ export const kartTrackRefreshMessage =
 /** Old track readers cannot parse a new course or the new control-only selection. */
 export function needsKartTrackUpdate(view: LobbySnapshot) {
   return (
-    view.play?.kart?.trackId === "26-park-v1" ||
-    (view.play?.question.kind === "kart" &&
-      view.play.question.trackId === "26-park-v1") ||
+    view.play?.kart?.trackId === "park-v1" ||
+    (view.play?.question.kind === "kart" && view.play.question.trackId === "park-v1") ||
     view.kartLobby?.trackId !== undefined
   );
 }

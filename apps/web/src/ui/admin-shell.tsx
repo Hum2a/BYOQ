@@ -3,7 +3,7 @@ import { NavLink, useLocation } from "react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { Icon } from "@iconify/react/dist/offline";
-import { appVersion } from "@26/shared";
+import { appVersion } from "@byoq/shared";
 import house from "@iconify-icons/lucide/house";
 import doorOpen from "@iconify-icons/lucide/door-open";
 import bookOpen from "@iconify-icons/lucide/book-open";

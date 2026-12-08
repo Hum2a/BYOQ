@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { kartTrialQuality, type KartTrial } from "@26/shared";
+import { kartTrialQuality, type KartTrial } from "@byoq/shared";
 import "./time-trial.css";
 import { Button } from "../ui/primitives";
 import { trialTime } from "./trial-time";

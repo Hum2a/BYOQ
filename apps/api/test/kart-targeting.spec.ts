@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { selectKartTarget, type KartTarget } from "@26/shared";
+import { selectKartTarget, type KartTarget } from "@byoq/shared";
 const owner: KartTarget = { playerId: "a", number: 1, progress: 0.2, status: "RACING" };
 it("selects the nearest active racer ahead with a deterministic number tie-break", () => {
   const actors: KartTarget[] = [

@@ -3,7 +3,7 @@ import {
   entertainmentCueDecision,
   trollZoomCueLabel,
   type LobbySnapshot,
-} from "@26/shared";
+} from "@byoq/shared";
 import { withClientApiKey } from "../api/client-key.ts";
 import { evictMediaUrl, useCachedMediaSrc } from "../media/media-cache";
 import { stageShow } from "./audio";

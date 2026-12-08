@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { GuestWall } from "./guest-wall";
 
 const sendWallPhoto = vi.fn();

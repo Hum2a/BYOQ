@@ -1,6 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { playSnapshotSchema, type LobbySnapshot, type PlaySnapshot } from "@26/shared";
+import {
+  playSnapshotSchema,
+  type LobbySnapshot,
+  type PlaySnapshot,
+} from "@byoq/shared";
 import { guestRoundCopy } from "./copy";
 import { choiceNote, GuestPlay } from "./guest-play";
 import { outcomeLine } from "./stage-play";

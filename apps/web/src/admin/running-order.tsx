@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { MotionConfig, Reorder, useDragControls, useReducedMotion } from "motion/react";
-import type { AdminContent, BirthdayOrder } from "@26/shared";
+import type { AdminContent, PartyOrder } from "@byoq/shared";
 import { Button, Disclosure, TextField } from "../ui/primitives";
 import { saveRunningOrder } from "./sections-api";
 import {
@@ -16,7 +16,7 @@ export function RunningOrder({
   pack,
   onSaved,
 }: {
-  pack: Pack & { runningOrder: BirthdayOrder };
+  pack: Pack & { runningOrder: PartyOrder };
   onSaved?: () => void;
 }) {
   const [saved, setSaved] = useState(pack.runningOrder);
@@ -77,7 +77,7 @@ export function RunningOrder({
     setIds(next);
   }
   return (
-    <section className="running-order" aria-label="Birthday running order">
+    <section className="running-order" aria-label="Party running order">
       <header className="running-order-heading">
         <div>
           <h2>Running order</h2>
@@ -122,7 +122,7 @@ export function RunningOrder({
         </div>
       </header>
       <p className="running-order-help">
-        Drag a handle or use the move buttons. New birthday games use this order.
+        Drag a handle or use the move buttons. New party packs use this order.
       </p>
       <p role="status" className="admin-meta">
         {notice}

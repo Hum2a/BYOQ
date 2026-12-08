@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react/dist/offline";
 import imageOff from "@iconify-icons/lucide/image-off";
-import type { WallFrame, WallReaction } from "@26/shared";
+import type { WallFrame, WallReaction } from "@byoq/shared";
 import { evictMediaUrl, useCachedMediaSrc } from "../media/media-cache";
 import "./wall.css";
 
 /** Names and short descriptions for the frame chips. */
 export const frameLabels: Record<WallFrame, string> = {
   polaroid: "Polaroid",
-  birthday: "Birthday 26",
+  birthday: "Party",
   wanted: "Wanted",
   tabloid: "Tabloid",
   magazine: "Magazine",

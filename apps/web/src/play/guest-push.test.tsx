@@ -3,7 +3,7 @@ import { expect, it, vi } from "vitest";
 vi.mock("@number-flow/react", () => ({
   default: ({ value }: { value: number }) => <span>{value}</span>,
 }));
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { playingFixture } from "../admin/controls.test-support";
 import { GuestPush } from "./guest-push";
 

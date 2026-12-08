@@ -7,19 +7,19 @@ it("reserves a normalised custom code, replays it after eviction and refuses col
     requestId: crypto.randomUUID(),
     digest: "custom-code",
     now: new Date().toISOString(),
-    joinCode: " humza1 ",
+    joinCode: " party1 ",
   };
   const first = await registry.createLobby(input);
-  expect(first).toMatchObject({ ok: true, result: { joinCode: "HUMZA1" } });
+  expect(first).toMatchObject({ ok: true, result: { joinCode: "PARTY1" } });
   await evictDurableObject(registry);
   expect(await registry.createLobby(input)).toEqual(first);
-  expect(await registry.resolve("humza1")).toEqual(
+  expect(await registry.resolve("party1")).toEqual(
     first.ok ? { gameId: first.result.gameId } : null,
   );
   expect(
     await registry.createLobby({ ...input, requestId: crypto.randomUUID() }),
   ).toMatchObject({ ok: false, error: "invalid" });
-  expect(await registry.createLobby({ ...input, joinCode: "HUMZA2" })).toMatchObject({
+  expect(await registry.createLobby({ ...input, joinCode: "PARTY2" })).toMatchObject({
     ok: false,
     error: "digest_mismatch",
   });

@@ -29,8 +29,8 @@ CLIENT_API_KEY=
 # After adding an address, run `npm run auth:seed -- --env <env>`.
 ADMIN_EMAIL=
 BETTER_AUTH_SECRET=
-# Staging: https://26-staging.humza.website
-# Production: https://26.humza.website
+# Staging: https://byoq-staging.example.com
+# Production: https://byoq.example.com
 BETTER_AUTH_URL=
 DATABASE_URL=
 RESEND_API_KEY=

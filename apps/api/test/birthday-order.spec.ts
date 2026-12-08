@@ -7,21 +7,16 @@ import {
   importedSurfaceAt,
   nearbyImportedWalls,
 } from "../../../packages/shared/src/kart/kart-track.ts";
-import { reduceKartTimeline, projectKartRace } from "@26/shared";
+import { reduceKartTimeline, projectKartRace } from "@byoq/shared";
 import { expect, it } from "vitest";
-import { createKartRace, ringWalls, clearOfWalls } from "@26/shared";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
-import {
-  freezeBirthdayOrder,
-  validateBirthdayOrder,
-} from "../src/questions/birthday-order.ts";
+import { createKartRace, ringWalls, clearOfWalls } from "@byoq/shared";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
+import { freezePartyOrder, validatePartyOrder } from "../src/questions/party-order.ts";
 import { questionFor, unavailableContentMessage } from "../src/questions/registry.ts";
 
 it("defaults to completed rounds with kart and best dressed at the end, and refuses drafts, unknowns, duplicates and oversized orders", () => {
-  expect(birthdayPack.order.slice(-2)).toEqual(["kart-sprint", "best-dressed"]);
-  expect(validateBirthdayOrder(birthdayPack.order)).toHaveLength(
-    birthdayPack.order.length,
-  );
+  expect(examplePack.order.slice(-2)).toEqual(["kart-sprint", "best-dressed"]);
+  expect(validatePartyOrder(examplePack.order)).toHaveLength(examplePack.order.length);
   for (const ids of [
     [],
     ["kart-sprint", "kart-sprint"],
@@ -29,18 +24,18 @@ it("defaults to completed rounds with kart and best dressed at the end, and refu
     ["tribunal-reddit"],
     Array(81).fill("kart-sprint"),
   ])
-    expect(() => validateBirthdayOrder(ids)).toThrow();
+    expect(() => validatePartyOrder(ids)).toThrow();
 });
 
 it("freezes server questions under a deterministic content version without depending on the later catalogue", async () => {
   const order = {
     revision: 3,
-    ids: ["car-name", "kart-sprint"],
+    ids: ["trivia-capital", "kart-sprint"],
     updatedAt: 1000,
     history: [],
   };
-  const script = await freezeBirthdayOrder(order);
-  expect(script).toEqual(await freezeBirthdayOrder(order));
+  const script = await freezePartyOrder(order);
+  expect(script).toEqual(await freezePartyOrder(order));
   const room = {
     questionSetVersion: script.version,
     questionIndex: 1,
@@ -52,7 +47,7 @@ it("freezes server questions under a deterministic content version without depen
   expect(unavailableContentMessage(room)).toBeUndefined();
   expect(questionFor({ ...room, questionScript: undefined })).toBeUndefined();
   expect(
-    (await freezeBirthdayOrder({ ...order, ids: [...order.ids].reverse() })).version,
+    (await freezePartyOrder({ ...order, ids: [...order.ids].reverse() })).version,
   ).not.toBe(script.version);
 });
 

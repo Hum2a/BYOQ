@@ -119,7 +119,7 @@ function NowPlayingPhone({
                     exit={{ opacity: 0 }}
                     transition={motionSet.soft}
                   >
-                    Number one on Humza's chart
+                    Number one on the house chart
                   </motion.p>
                 ) : null}
               </AnimatePresence>

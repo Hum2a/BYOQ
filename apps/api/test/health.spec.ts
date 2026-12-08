@@ -1,7 +1,7 @@
 import { env } from "cloudflare:workers";
 import { createExecutionContext, waitOnExecutionContext } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
-import { appVersion, healthResponseSchema } from "@26/shared";
+import { appVersion, healthResponseSchema } from "@byoq/shared";
 import worker from "../src/index";
 
 const IncomingRequest = Request<unknown, IncomingRequestCfProperties>;
@@ -20,7 +20,7 @@ describe("health", () => {
     const body: unknown = await response.json();
     expect(healthResponseSchema.parse(body)).toEqual({
       ok: true,
-      service: "26-humza-website",
+      service: "byoq",
       environment: env.APP_ENV,
       // So a deploy can be checked against the release that was meant to go out.
       version: appVersion,

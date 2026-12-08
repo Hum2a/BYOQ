@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { advanceKartLap, type KartLapCursor } from "@26/shared";
+import { advanceKartLap, type KartLapCursor } from "@byoq/shared";
 import {
   importedLapLength,
   importedRoute,

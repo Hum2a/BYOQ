@@ -1,4 +1,4 @@
-import { reportedScreenGroup } from "@26/shared";
+import { reportedScreenGroup } from "@byoq/shared";
 import { resolveContent } from "../questions/registry.ts";
 import { createSqlStore } from "../room/sql-store.ts";
 import type { Question } from "../questions/definition.ts";

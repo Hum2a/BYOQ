@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 vi.mock("./rooms-api", () => ({ readAdminRoom: vi.fn() }));
 vi.mock("../live/room-socket", () => ({ openRoomSocket: vi.fn() }));
 vi.mock("../live/room-api", () => ({ playRoom: vi.fn(), issueTransfer: vi.fn() }));
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { playRoom } from "../live/room-api";
 import { WallPage } from "./wall-page";
 import {

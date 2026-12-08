@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
-import { clientApiKeyHeader } from "@26/shared";
+import { clientApiKeyHeader } from "@byoq/shared";
 import { isConfiguredAdminEmail, parseAdminEmails } from "../src/auth/bindings.ts";
 import { agentAdminEmail, isAgentAdministrator } from "../src/auth/agent-identity.ts";
 import { createEmail } from "../src/auth/create-email.ts";
@@ -16,8 +16,8 @@ import {
 import { app } from "../src/index.ts";
 
 const roomId = "ABCDEFGH";
-const adminEmail = "humzab1711@hotmail.com";
-const secondAdminEmail = "adenreh@gmail.com";
+const adminEmail = "admin@example.com";
+const secondAdminEmail = "host2@example.com";
 const origin = "http://example.com";
 
 function unusedRoomNamespace<T>(): T {
@@ -54,7 +54,7 @@ function localEnv(id: string): Env {
     R2_SECRET_ACCESS_KEY: "",
     EMAIL_TEST_RECIPIENT: "",
     CLIENT_API_KEY: "",
-    MEDIA_BUCKET_NAME: "26-humza-media-local",
+    MEDIA_BUCKET_NAME: "byoq-media-local",
     MEDIA_BUCKET: unusedRoomNamespace<Env["MEDIA_BUCKET"]>(),
     PARTY_ROOM: unusedRoomNamespace<Env["PARTY_ROOM"]>(),
     ROOM_CODE_REGISTRY: unusedRoomNamespace<Env["ROOM_CODE_REGISTRY"]>(),
@@ -472,8 +472,8 @@ describe("administrator auth", () => {
     });
     expect(control.status).toBe(200);
     expect(presentation.status).toBe(200);
-    const controlCookie = cookiePair(control, "26_room_control");
-    const presentationCookie = cookiePair(presentation, "26_room_presentation");
+    const controlCookie = cookiePair(control, "byoq_room_control");
+    const presentationCookie = cookiePair(presentation, "byoq_room_presentation");
     expect(controlCookie).toBeTruthy();
     expect(presentationCookie).toBeTruthy();
     expect(JSON.stringify(await control.json())).not.toContain(
@@ -489,7 +489,10 @@ describe("administrator auth", () => {
 
     const wrongRole = await send(env, `/api/admin/rooms/${roomId}/commands`, {
       method: "POST",
-      cookie: presentationCookie?.replace("26_room_presentation=", "26_room_control="),
+      cookie: presentationCookie?.replace(
+        "byoq_room_presentation=",
+        "byoq_room_control=",
+      ),
     });
     expect(wrongRole.status).toBe(403);
 
@@ -503,7 +506,7 @@ describe("administrator auth", () => {
       env,
       `/api/stage/presentation?roomId=${roomId}`,
       {
-        cookie: controlCookie?.replace("26_room_control=", "26_room_presentation="),
+        cookie: controlCookie?.replace("byoq_room_control=", "byoq_room_presentation="),
       },
     );
     expect(stageWithControl.status).toBe(403);
@@ -518,7 +521,7 @@ describe("administrator auth", () => {
       body: { role: "control" },
     });
     const issuedBody = (await issued.json()) as { credentialId: string };
-    const controlCookie = cookiePair(issued, "26_room_control");
+    const controlCookie = cookiePair(issued, "byoq_room_control");
     const revoked = await send(env, `/api/admin/rooms/${roomId}/credentials/revoke`, {
       method: "POST",
       cookie: session,
@@ -554,7 +557,7 @@ describe("administrator auth", () => {
     );
     const command = await send(env, `/api/admin/rooms/${roomId}/commands`, {
       method: "POST",
-      cookie: cookiePair(issued, "26_room_control"),
+      cookie: cookiePair(issued, "byoq_room_control"),
     });
     expect(command.status).toBe(401);
     expect(await command.json()).toMatchObject({ error: "expired" });
@@ -591,7 +594,7 @@ describe("administrator auth", () => {
     await ensurePrepared(env, database, { seed: false, devInbox: true });
     const local = createEmail({ APP_ENV: "local", ADMIN_EMAIL: adminEmail }, database);
     expect(local.kind).toBe("local-inbox");
-    await local.send({ to: adminEmail, subject: "Sign in to 26", text: "confirm" });
+    await local.send({ to: adminEmail, subject: "Sign in to BYOQ", text: "confirm" });
     const rows = await database.executor.query(`select recipient from dev_inbox`);
     expect(rows).toHaveLength(1);
 
@@ -601,13 +604,13 @@ describe("administrator auth", () => {
     );
     expect(production.kind).toBe("unconfigured");
     await expect(
-      production.send({ to: adminEmail, subject: "Sign in to 26", text: "confirm" }),
+      production.send({ to: adminEmail, subject: "Sign in to BYOQ", text: "confirm" }),
     ).rejects.toThrow("Email delivery is not configured.");
   });
 
   it("parses ADMIN_EMAIL as a comma-separated allow-list", () => {
-    expect(parseAdminEmails("humzab1711@hotmail.com")).toEqual([adminEmail]);
-    expect(parseAdminEmails(` ${adminEmail} , AdenReh@gmail.com `)).toEqual([
+    expect(parseAdminEmails("admin@example.com")).toEqual([adminEmail]);
+    expect(parseAdminEmails(` ${adminEmail} , host2@example.com `)).toEqual([
       adminEmail,
       secondAdminEmail,
     ]);
@@ -619,10 +622,10 @@ describe("administrator auth", () => {
       ADMIN_EMAIL: `${adminEmail},${secondAdminEmail}`,
     };
     expect(isConfiguredAdminEmail(listed, adminEmail)).toBe(true);
-    expect(isConfiguredAdminEmail(listed, "AdenReh@gmail.com")).toBe(true);
+    expect(isConfiguredAdminEmail(listed, "host2@example.com")).toBe(true);
     expect(isConfiguredAdminEmail(listed, "guest@example.com")).toBe(false);
-    expect(administratorDisplayName(adminEmail)).toBe("Humza");
-    expect(administratorDisplayName(secondAdminEmail)).toBe("Aden");
+    expect(administratorDisplayName(adminEmail)).toBe("Alex");
+    expect(administratorDisplayName(secondAdminEmail)).toBe("Sam");
     expect(administratorDisplayName("jane.doe@example.com")).toBe("Jane");
   });
 
@@ -678,13 +681,13 @@ describe("administrator auth", () => {
     ).toBe(400);
   }, 30_000);
 
-  it("seeds every configured administrator without renaming an existing Humza user", async () => {
+  it("seeds every configured administrator without renaming an existing Alex user", async () => {
     const env = localEnv(`seed-admins-${crypto.randomUUID()}`);
     const first = await authForRequest(env, origin);
     const before = await first.database.executor.query(
       `select email, name from "user" order by email`,
     );
-    expect(before).toEqual([{ email: adminEmail, name: "Humza" }]);
+    expect(before).toEqual([{ email: adminEmail, name: "Alex" }]);
 
     env.ADMIN_EMAIL = `${adminEmail},${secondAdminEmail}`;
     const updated = await authForRequest(env, origin);
@@ -693,14 +696,14 @@ describe("administrator auth", () => {
       `select email, name, "emailVerified" from "user" order by email`,
     );
     expect(after).toEqual([
-      { email: secondAdminEmail, name: "Aden", emailVerified: true },
-      { email: adminEmail, name: "Humza", emailVerified: true },
+      { email: adminEmail, name: "Alex", emailVerified: true },
+      { email: secondAdminEmail, name: "Sam", emailVerified: true },
     ]);
 
     await seedAdministrator(updated.auth, env);
     const again = await first.database.executor.query(`select email, name from "user"`);
     expect(again).toHaveLength(2);
-    expect(again.find((row) => row.email === adminEmail)?.name).toBe("Humza");
+    expect(again.find((row) => row.email === adminEmail)?.name).toBe("Alex");
   }, 30_000);
 
   it("keeps server auth out of the web source", () => {

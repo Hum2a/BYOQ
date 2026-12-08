@@ -18,7 +18,7 @@ it("sends baseline security headers on every page", () => {
   // Photo and voice tools need the camera and microphone on this site only.
   expect(all).toContain("camera=(self)");
   expect(all).toContain("microphone=(self)");
-  // HSTS stays on this subdomain; other humza.website sites are unaffected.
+  // HSTS stays on this hostname; sibling sites are unaffected.
   expect(all).not.toContain("includeSubDomains");
 });
 

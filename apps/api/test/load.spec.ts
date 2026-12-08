@@ -380,11 +380,11 @@ function control(created: Awaited<ReturnType<typeof createRoom>>) {
 }
 
 function presentationCookie(created: Awaited<ReturnType<typeof createRoom>>) {
-  return `26_room_presentation=${created.presentation.credentialId}.${created.presentation.secret}`;
+  return `byoq_room_presentation=${created.presentation.credentialId}.${created.presentation.secret}`;
 }
 
 function guestCookie(joined: { gameId: string; playerId: string; secret: string }) {
-  return `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
+  return `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
 }
 
 async function connect(

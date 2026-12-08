@@ -11,7 +11,7 @@ it("estimates each round from its fixed beats and its own windows", () => {
 });
 
 it("gives the admin running order an estimate for every birthday round", () => {
-  const birthday = adminContent()?.packs.find((pack) => pack.id === "birthday");
+  const birthday = adminContent()?.packs.find((pack) => pack.id === "example");
   expect(birthday).toBeTruthy();
   for (const question of birthday!.questions) {
     expect(question.estimatedSeconds).toBeGreaterThanOrEqual(fixedBeatsMs / 1000);

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { PhaseTransition } from "../anim/PhaseTransition";
 import { StagePlay } from "../play/stage-play";
 import { SafeArea } from "../stage/SafeArea";

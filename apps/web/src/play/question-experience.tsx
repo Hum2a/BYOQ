@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import "./question-experience.css";
 import { answerStatus, questionBeat, questionDirection } from "./question-direction";
 import { useThemeVoice } from "../theme/voices";

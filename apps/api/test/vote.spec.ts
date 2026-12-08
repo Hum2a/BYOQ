@@ -1,7 +1,7 @@
 import { env, evictDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { withClientApiQuery } from "./client-api-key.ts";
-import type { PlaySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
 import { payloadDigest } from "../src/room/digest.ts";
 import {
   answerClosedMessage,
@@ -576,7 +576,7 @@ function guestCookie(joined: {
   playerId: string;
   secret: string;
 }): string {
-  return `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
+  return `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
 }
 
 async function connect(

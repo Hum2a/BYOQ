@@ -1,4 +1,4 @@
-import { blockedAnswer } from "@26/shared";
+import { blockedAnswer } from "@byoq/shared";
 import {
   answerBlockedMessage,
   answerClosedMessage,

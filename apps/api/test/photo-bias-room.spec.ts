@@ -91,7 +91,7 @@ it.each(["iphone", "android", "unknown"])(
     await env.MEDIA_BUCKET.put(finalKey, jpeg);
     const url = `http://example.com/api/rooms/${room.gameId}/media/${mediaId}`;
     const headers = {
-      cookie: `26_guest=${room.gameId}.${joined.playerId}.${joined.secret}`,
+      cookie: `byoq_guest=${room.gameId}.${joined.playerId}.${joined.secret}`,
     };
     expect((await apiFetch(url)).status).toBe(401);
     const shown = await apiFetch(url, { headers });

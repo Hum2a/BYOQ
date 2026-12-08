@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { cleanWallCaption, wallCaptionMax } from "@26/shared";
+import { cleanWallCaption, wallCaptionMax } from "@byoq/shared";
 
 it("removes unsafe controls without damaging emoji or ordinary captions", () => {
   expect(cleanWallCaption(" \u0000Cake\n\u001f time\u007f 🎂 ")).toBe("Cake time 🎂");

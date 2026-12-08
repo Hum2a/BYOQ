@@ -1,4 +1,4 @@
-import { isNeutralKartGrade, type KartLookPreset } from "@26/shared";
+import { isNeutralKartGrade, type KartLookPreset } from "@byoq/shared";
 import type { GraphicsTier } from "./graphics";
 import type { EnvironmentFrame } from "./look-environment";
 

@@ -1,4 +1,4 @@
-import { galleryCacheSeconds } from "@26/shared";
+import { galleryCacheSeconds } from "@byoq/shared";
 import { mediaChangedMessage, mediaLargeMessage } from "../room/limits.ts";
 import type { PhotoCheck } from "./photo.ts";
 import type { ClaimedUpload, MediaFailure } from "./records.ts";

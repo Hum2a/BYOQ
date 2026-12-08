@@ -4,7 +4,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useKartContactFeedback } from "./useKartContactFeedback";
 import type { KartContactSample } from "./contact-feedback";
 import { GuestKart } from "./GuestKart";
-import { createKartRace, projectKartRace, type LobbySnapshot } from "@26/shared";
+import { createKartRace, projectKartRace, type LobbySnapshot } from "@byoq/shared";
 
 const fakes = vi.hoisted(() => ({
   audio: {

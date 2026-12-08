@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { publicResultsSchema } from "@26/shared";
+import { publicResultsSchema } from "@byoq/shared";
 import { readSection } from "./read-data";
 afterEach(() => {
   vi.useRealTimers();

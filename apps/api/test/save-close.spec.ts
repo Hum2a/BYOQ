@@ -364,7 +364,7 @@ function control(created: Awaited<ReturnType<typeof createRoom>>) {
 }
 
 function guestCookie(joined: { gameId: string; playerId: string; secret: string }) {
-  return `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
+  return `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
 }
 
 async function connect(stub: ReturnType<typeof room>, gameId: string, cookie: string) {

@@ -1,5 +1,5 @@
 import type * as Native from "three";
-import type { KartLookPreset } from "@26/shared";
+import type { KartLookPreset } from "@byoq/shared";
 import type { GraphicsTier } from "./graphics";
 
 export type LookPalette = Record<

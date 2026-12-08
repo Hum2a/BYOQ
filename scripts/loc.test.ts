@@ -103,7 +103,7 @@ test("classifyRole, classifyArea, and classifyFeature separate app, content, tes
   );
   assert.equal(classifyRole("apps/api/test/room.spec.ts", ".ts"), "test");
   assert.equal(
-    classifyRole("apps/api/src/questions/packs/birthday/best-dressed.ts", ".ts"),
+    classifyRole("apps/api/src/questions/packs/example/best-dressed.ts", ".ts"),
     "content",
   );
   assert.equal(
@@ -128,8 +128,8 @@ test("classifyRole, classifyArea, and classifyFeature separate app, content, tes
     "apps/api/src/room/kart",
   );
   assert.equal(
-    classifyArea("apps/api/src/questions/packs/birthday/manifest.ts"),
-    "apps/api/src/questions/packs/birthday",
+    classifyArea("apps/api/src/questions/packs/example/manifest.ts"),
+    "apps/api/src/questions/packs/example",
   );
   assert.equal(
     classifyArea("packages/shared/src/trends/trend-engine.ts"),
@@ -139,7 +139,7 @@ test("classifyRole, classifyArea, and classifyFeature separate app, content, tes
   assert.equal(classifyFeature("apps/web/src/kart/KartCanvas.tsx", "app"), "kart");
   assert.equal(classifyFeature("apps/api/src/room/kart/kart-lobby.ts", "app"), "kart");
   assert.equal(
-    classifyFeature("apps/api/src/questions/packs/birthday/kart-sprint.ts", "content"),
+    classifyFeature("apps/api/src/questions/packs/example/kart-sprint.ts", "content"),
     "question packs",
   );
   assert.equal(
@@ -182,7 +182,7 @@ test("collectStats, pathAtDepth, groupStats, size distribution, and report gener
   const fixtureRoot = await mkdtemp(path.join(os.tmpdir(), "26-loc-"));
   try {
     await mkdir(path.join(fixtureRoot, "apps/web/src/kart"), { recursive: true });
-    await mkdir(path.join(fixtureRoot, "apps/api/src/questions/packs/birthday"), {
+    await mkdir(path.join(fixtureRoot, "apps/api/src/questions/packs/example"), {
       recursive: true,
     });
     await mkdir(path.join(fixtureRoot, "apps/api/test"), { recursive: true });
@@ -198,7 +198,7 @@ test("collectStats, pathAtDepth, groupStats, size distribution, and report gener
       "// test\nexpect(1).toBe(1);\n",
     );
     await writeFile(
-      path.join(fixtureRoot, "apps/api/src/questions/packs/birthday/q1.ts"),
+      path.join(fixtureRoot, "apps/api/src/questions/packs/example/q1.ts"),
       "export const q1 = { id: 'q1' };\n",
     );
     await writeFile(

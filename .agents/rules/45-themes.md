@@ -34,12 +34,12 @@ Add the palette in `themes.ts`. That file is the only place colour values are wr
 - Set `colorScheme` from the ground. Use `light` when the ground is cream, paper, white, or yellow. Otherwise use `dark`.
 - Accent and highlight are both text on the page background and fills for buttons. Both pairs need contrast, and so do their foreground colours on those fills. `mark` on `markQuiet` stays strong enough for a join code.
 - List the theme in exactly one `themeCategories` group. A missing or repeated id fails the typecheck.
-- Leave `DEFAULT_THEME_ID` as `26-basic` unless the user asks to change the party default.
+- Leave `DEFAULT_THEME_ID` as `byoq-basic` unless the user asks to change the party default.
 - Do not recolour `apps/web/public/favicon.svg`. It stays the 26 basic mark.
 
 ## Skin
 
-`26-basic` is the only plain theme. Every other theme has an entry in `skins.ts`. The map is every theme id except `26-basic`, so a new theme that only has colours fails typecheck.
+`byoq-basic` is the only plain theme. Every other theme has an entry in `skins.ts`. The map is every theme id except `byoq-basic`, so a new theme that only has colours fails typecheck.
 
 Choose the skin for the idea, not for whichever family was used last.
 
@@ -90,7 +90,7 @@ A family is a starting point, not the finished theme. Every theme has its own fl
 
 ## Icons
 
-Icon packs are installed in `@26/web`. Search the live set before adding an icon, and import one icon at a time. Do not trace a logo from a brand site or a fan page. If Simple Icons has no slug, say so and use a generic icon.
+Icon packs are installed in `@byoq/web`. Search the live set before adding an icon, and import one icon at a time. Do not trace a logo from a brand site or a fan page. If Simple Icons has no slug, say so and use a generic icon.
 
 Render with the offline Iconify component so a missing icon does not call the network:
 
@@ -104,11 +104,11 @@ import car from "@iconify-icons/lucide/car";
 From the repo root, the pinned installs are:
 
 ```
-npm install @iconify/react@6.0.2 -w @26/web
-npm install @iconify-icons/lucide@2.0.13 -w @26/web
-npm install @iconify-icons/simple-icons@2.0.4 -w @26/web
-npm install @iconify-icons/game-icons@2.0.0 -w @26/web
-npm install @iconify-icons/mdi@2.0.0 -w @26/web
+npm install @iconify/react@6.0.2 -w @byoq/web
+npm install @iconify-icons/lucide@2.0.13 -w @byoq/web
+npm install @iconify-icons/simple-icons@2.0.4 -w @byoq/web
+npm install @iconify-icons/game-icons@2.0.0 -w @byoq/web
+npm install @iconify-icons/mdi@2.0.0 -w @byoq/web
 ```
 
 The import path is `@iconify-icons/{prefix}/{icon-name}`.

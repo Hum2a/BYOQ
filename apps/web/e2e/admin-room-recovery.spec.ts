@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 async function signIn(page: Page) {
   await page.goto("/admin");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -77,7 +77,7 @@ test("explicit switching stops stale controls and expired cookies can be renewed
   await tab.goto(second.url);
   await tab.getByRole("button", { name: "Open room in this browser" }).click();
   await expect(tab.locator(".admin-room-code")).toHaveText(second.joinCode);
-  await context.clearCookies({ name: "26_room_control" });
+  await context.clearCookies({ name: "byoq_room_control" });
   await tab.reload();
   await tab.getByRole("button", { name: "Open room in this browser" }).click();
   await expect(tab.locator(".admin-room-code")).toHaveText(second.joinCode);

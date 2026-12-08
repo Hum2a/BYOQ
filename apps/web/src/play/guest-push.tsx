@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import NumberFlow from "@number-flow/react";
-import type { LobbySnapshot, PlaySnapshot } from "@26/shared";
+import type { LobbySnapshot, PlaySnapshot } from "@byoq/shared";
 import { usePhaseCountdown } from "../live/use-phase-countdown";
 import { SubmitButton } from "./controls/SubmitButton";
 import { roundSubmitState } from "./controls/submit-state";

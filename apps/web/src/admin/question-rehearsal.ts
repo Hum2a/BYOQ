@@ -1,4 +1,4 @@
-import { playSnapshotSchema, type PlaySnapshot } from "@26/shared";
+import { playSnapshotSchema, type PlaySnapshot } from "@byoq/shared";
 
 export type RehearsalPhase = "prompt" | "collect" | "vote";
 

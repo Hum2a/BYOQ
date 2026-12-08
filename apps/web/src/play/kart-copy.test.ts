@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { createKartRace, projectKartRace, type LobbySnapshot } from "@26/shared";
+import { createKartRace, projectKartRace, type LobbySnapshot } from "@byoq/shared";
 import { guestRoundCopy } from "./copy";
 
 it("describes server-accepted race results without claiming a missing quiz answer", () => {

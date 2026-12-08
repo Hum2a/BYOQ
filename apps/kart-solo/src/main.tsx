@@ -41,7 +41,7 @@ import {
   kartHandlingNames,
   kartPracticeBotCountSchema,
   kartPracticeBotMax,
-} from "@26/shared";
+} from "@byoq/shared";
 import { PowerUpControl } from "../../web/src/kart/PowerUpControl";
 import { PlayerController } from "./upstream/PlayerController.jsx";
 import { Track } from "./upstream/models/Mario-circuit-test.jsx";

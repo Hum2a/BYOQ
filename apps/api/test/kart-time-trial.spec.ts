@@ -7,7 +7,7 @@ import {
   kartTrialQuality,
   type KartTrial,
   type KartTrialConfig,
-} from "@26/shared";
+} from "@byoq/shared";
 import { importedRoute } from "../../../packages/shared/src/kart/kart-route.ts";
 const config: KartTrialConfig = {
   version: 1,

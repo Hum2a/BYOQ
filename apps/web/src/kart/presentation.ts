@@ -1,4 +1,4 @@
-import type { KartDriver } from "@26/shared";
+import type { KartDriver } from "@byoq/shared";
 
 export type KartPose = Pick<KartDriver, "x" | "z" | "heading" | "height">;
 

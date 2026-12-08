@@ -1,4 +1,4 @@
-import type { RoomDiagnostics } from "@26/shared";
+import type { RoomDiagnostics } from "@byoq/shared";
 
 type Series = { total: number; totalBytes: number; buckets: Bucket[] };
 type Bucket = { second: number; count: number; bytes: number };

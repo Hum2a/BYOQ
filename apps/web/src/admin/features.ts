@@ -1,4 +1,4 @@
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 
 /**
  * Every feature of the app and where the host sees, controls and rehearses it.
@@ -83,7 +83,7 @@ export const adminFeatures: readonly AdminFeature[] = [
     scope: "global",
     path: "content",
     summary:
-      "Manage the birthday running order and inspect questions, answers, readiness and media.",
+      "Manage the party running order and inspect questions, answers, readiness and media.",
     rehearsal: "Each question opens on a rehearsal phone and stage with no room.",
     owns: [
       "apps/api/src/questions",
@@ -134,7 +134,7 @@ export const adminFeatures: readonly AdminFeature[] = [
     scope: "room",
     path: "live",
     summary:
-      "Cue the running game, pair Baseer’s phone, and read talking points while the room answers.",
+      "Cue the running game, pair the presenter phone, and read talking points while the room answers.",
     rehearsal:
       "Pair the presenter page in a second tab of a throwaway room. Start the show with no guests and try cueing the next beat from that tab.",
     owns: ["apps/api/src/room", "apps/web/src/live", "apps/web/src/stage"],

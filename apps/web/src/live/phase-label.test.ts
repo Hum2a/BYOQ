@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { roomPhaseSchema } from "@26/shared";
+import { roomPhaseSchema } from "@byoq/shared";
 import { phaseLabel } from "./phase-label";
 
 it("has plain words for every room phase", () => {

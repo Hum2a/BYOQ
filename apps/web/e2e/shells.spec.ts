@@ -58,7 +58,7 @@ test("admin can request a local sign-in link and confirm it", async ({ page }) =
     page.getByRole("button", { name: /pause|advance|recover/i }),
   ).toHaveCount(0);
 
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await expect(page.getByRole("status")).toContainText(
     "If this is the administrator address, a sign-in email has been requested.",
@@ -74,7 +74,7 @@ test("admin can request a local sign-in link and confirm it", async ({ page }) =
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(
     page.getByRole("status").filter({ hasText: "You are signed in as" }),
-  ).toContainText("You are signed in as humzab1711@hotmail.com.");
+  ).toContainText("You are signed in as admin@example.com.");
   await expect(
     page.getByText(
       "Pick up where you left off, or open a fresh lobby for the guests. Creating or switching rooms selects one room for this browser, including its stage access.",
@@ -91,7 +91,7 @@ test("admin can request a local sign-in link and confirm it", async ({ page }) =
 
 test("an administrator can open a lobby and a guest can join it", async ({ page }) => {
   await page.goto("/admin");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })

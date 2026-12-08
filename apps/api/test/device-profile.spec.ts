@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normaliseDeviceReport } from "@26/shared";
+import { normaliseDeviceReport } from "@byoq/shared";
 import {
   deviceExtreme,
   deviceOddOneOut,

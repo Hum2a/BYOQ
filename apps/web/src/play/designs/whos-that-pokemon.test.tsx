@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import type { LobbySnapshot, PlaySnapshot } from "@26/shared";
+import type { LobbySnapshot, PlaySnapshot } from "@byoq/shared";
 import { GuestPlay } from "../guest-play";
 import { StagePlay } from "../stage-play";
 import { previewQuestions } from "./preview/fixtures";

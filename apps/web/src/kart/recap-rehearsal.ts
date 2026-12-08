@@ -1,4 +1,4 @@
-import { createKartRace, reduceKart, kartNeutral, type KartRace } from "@26/shared";
+import { createKartRace, reduceKart, kartNeutral, type KartRace } from "@byoq/shared";
 export type KartRecapRehearsal =
   "timeout" | "host-ended" | "finished" | "recovery" | "older";
 /** Labelled stand-ins driven through the actual reducer; no live room or fabricated splits. */

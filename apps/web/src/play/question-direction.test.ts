@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { questionDirection } from "./question-direction";
 const snapshot = (kind: string, extra: object = {}, play: object = {}) =>
   ({

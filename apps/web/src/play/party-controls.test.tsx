@@ -1,13 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { MotionConfig } from "motion/react";
-import { playSnapshotSchema, type PlaySnapshot } from "@26/shared";
+import { playSnapshotSchema, type PlaySnapshot } from "@byoq/shared";
 import { GuestMultiple } from "./guest-multiple";
 import { GuestOrdered } from "./guest-ordered";
 import { GuestSlider } from "./guest-slider";
 import { GuestBallot } from "./guest-ballot";
 import { StagePlay } from "./stage-play";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 
 const core = {
   id: "fixture",

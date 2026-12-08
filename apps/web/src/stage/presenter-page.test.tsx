@@ -52,7 +52,7 @@ it("pairs with a presenter code and pins each action and retry to the cue on scr
       phaseGeneration: 1,
     });
   });
-  expect(screen.getByText(/when Humza starts the show/)).toBeTruthy();
+  expect(screen.getByText(/when the host starts the show/)).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Open answering" })).toBeNull();
 
   act(() =>

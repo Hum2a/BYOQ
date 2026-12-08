@@ -39,7 +39,7 @@ import zap from "@iconify-icons/lucide/zap";
 import clock from "@iconify-icons/lucide/clock";
 import apple from "@iconify-icons/simple-icons/apple";
 import android from "@iconify-icons/simple-icons/android";
-import type { QuestionTrends, SelfTrends, TrendCard, TrendIcon } from "@26/shared";
+import type { QuestionTrends, SelfTrends, TrendCard, TrendIcon } from "@byoq/shared";
 import "./trends.css";
 
 const icons: Record<TrendIcon, IconifyIcon> = {

@@ -1,18 +1,18 @@
 import { env, evictDurableObject, runInDurableObject } from "cloudflare:test";
 import { expect, it } from "vitest";
-import { kartOpenRaceMs } from "@26/shared";
+import { kartOpenRaceMs } from "@byoq/shared";
 import { payloadDigest } from "../src/room/digest.ts";
 import { createSqlStore } from "../src/room/sql-store.ts";
 import { questionFor } from "../src/questions/registry.ts";
 
 it("refuses birthday start with rehearsal bots, then starts once after their removal", async () => {
   const registry = env.ROOM_CODE_REGISTRY.getByName("codes");
-  const current = await registry.birthdayOrder();
-  const order = await registry.updateBirthdayOrder(
+  const current = await registry.partyOrder();
+  const order = await registry.updatePartyOrder(
     {
       requestId: crypto.randomUUID(),
       expectedRevision: current.revision,
-      ids: ["car-name"],
+      ids: ["trivia-capital"],
     },
     1000,
   );
@@ -47,14 +47,14 @@ it("refuses birthday start with rehearsal bots, then starts once after their rem
     ).ok,
   ).toBe(true);
   const input = { ...control, requestId: crypto.randomUUID(), nowMs: now };
-  expect((await stub.startBirthday({ ...input, secret: "wrong" })).ok).toBe(false);
-  const refused = await stub.startBirthday(input);
+  expect((await stub.startParty({ ...input, secret: "wrong" })).ok).toBe(false);
+  const refused = await stub.startParty(input);
   expect(refused).toMatchObject({
     ok: false,
-    message: "Remove rehearsal bots before starting the birthday game.",
+    message: "Remove rehearsal bots before starting the party pack.",
   });
   await evictDurableObject(stub);
-  expect(await stub.startBirthday(input)).toEqual(refused);
+  expect(await stub.startParty(input)).toEqual(refused);
   const lobby = await stub.snapshotFor("control");
   expect(lobby.phase).toBe("lobby");
   expect(lobby.players).toHaveLength(3);
@@ -74,40 +74,40 @@ it("refuses birthday start with rehearsal bots, then starts once after their rem
     ).ok,
   ).toBe(true);
   const retry = { ...input, requestId: crypto.randomUUID(), nowMs: now + 2 };
-  const started = await stub.startBirthday(retry);
+  const started = await stub.startParty(retry);
   expect(started.ok).toBe(true);
   await evictDurableObject(stub);
-  expect(await stub.startBirthday(retry)).toEqual(started);
+  expect(await stub.startParty(retry)).toEqual(started);
   const live = await stub.snapshotFor("control");
-  expect(live.play?.question.id).toBe("car-name");
+  expect(live.play?.question.id).toBe("trivia-capital");
   expect(live.players.map((player) => player.playerId)).toEqual([guest.playerId]);
   expect(live.developerTools?.bots).toHaveLength(0);
 });
 
 it("persists order saves and receipts, rejects stale/invalid edits and survives eviction", async () => {
   const registry = env.ROOM_CODE_REGISTRY.getByName("codes");
-  const current = await registry.birthdayOrder();
+  const current = await registry.partyOrder();
   const input = {
     requestId: crypto.randomUUID(),
     expectedRevision: current.revision,
-    ids: ["car-name", "kart-sprint"],
+    ids: ["trivia-capital", "kart-sprint"],
   };
-  const saved = await registry.updateBirthdayOrder(input, 1000);
+  const saved = await registry.updatePartyOrder(input, 1000);
   if ("error" in saved) throw new Error(saved.message);
   await evictDurableObject(registry);
-  expect(await registry.updateBirthdayOrder(input, 2000)).toEqual(saved);
-  expect((await registry.birthdayOrder()).history.at(-1)).toMatchObject({
+  expect(await registry.updatePartyOrder(input, 2000)).toEqual(saved);
+  expect((await registry.partyOrder()).history.at(-1)).toMatchObject({
     count: 2,
     at: 1000,
   });
   await expect(
-    registry.updateBirthdayOrder({ ...input, requestId: crypto.randomUUID() }, 2000),
+    registry.updatePartyOrder({ ...input, requestId: crypto.randomUUID() }, 2000),
   ).resolves.toMatchObject({
     error: "invalid",
     message: expect.stringContaining("another tab"),
   });
   await expect(
-    registry.updateBirthdayOrder(
+    registry.updatePartyOrder(
       {
         ...input,
         expectedRevision: saved.revision,
@@ -117,17 +117,17 @@ it("persists order saves and receipts, rejects stale/invalid edits and survives 
       2000,
     ),
   ).resolves.toMatchObject({ error: "invalid" });
-  expect(await registry.birthdayOrder()).toEqual(saved);
+  expect(await registry.partyOrder()).toEqual(saved);
 });
 
 it("starts the saved birthday order, freezes it through edits/restarts, and never exposes private script data", async () => {
   const registry = env.ROOM_CODE_REGISTRY.getByName("codes");
-  const current = await registry.birthdayOrder();
-  const saved = await registry.updateBirthdayOrder(
+  const current = await registry.partyOrder();
+  const saved = await registry.updatePartyOrder(
     {
       requestId: crypto.randomUUID(),
       expectedRevision: current.revision,
-      ids: ["car-name", "kart-sprint"],
+      ids: ["trivia-capital", "kart-sprint"],
     },
     1000,
   );
@@ -152,46 +152,46 @@ it("starts the saved birthday order, freezes it through edits/restarts, and neve
     requestId: crypto.randomUUID(),
     nowMs: now,
   };
-  const started = await stub.startBirthday(input);
+  const started = await stub.startParty(input);
   expect(started.ok).toBe(true);
-  await registry.updateBirthdayOrder(
+  await registry.updatePartyOrder(
     {
       requestId: crypto.randomUUID(),
       expectedRevision: saved.revision,
-      ids: ["kart-sprint", "car-name"],
+      ids: ["kart-sprint", "trivia-capital"],
     },
     2000,
   );
   await evictDurableObject(stub);
-  expect(await stub.startBirthday(input)).toEqual(started);
+  expect(await stub.startParty(input)).toEqual(started);
   for (const audience of ["control", "stage", "guest"] as const) {
     const snapshot = await stub.snapshotFor(
       audience,
       audience === "guest" ? joined.playerId : undefined,
     );
-    expect(snapshot.play?.question.id).toBe("car-name");
+    expect(snapshot.play?.question.id).toBe("trivia-capital");
     expect(snapshot).not.toHaveProperty("questionScript");
     expect(JSON.stringify(snapshot)).not.toContain("__pack");
   }
   await runInDurableObject(stub, (_instance, state) => {
     const room = createSqlStore(state.storage.sql).readRoom();
     expect(room.questionScript?.questions.map((q) => q.id)).toEqual([
-      "car-name",
+      "trivia-capital",
       "kart-sprint",
     ]);
     expect(questionFor({ ...room, questionIndex: 1 })?.kind).toBe("kart");
   });
   const refusedInput = { ...input, requestId: crypto.randomUUID() };
-  const refused = await stub.startBirthday(refusedInput);
+  const refused = await stub.startParty(refusedInput);
   expect(refused.ok).toBe(false);
   await evictDurableObject(stub);
-  expect(await stub.startBirthday(refusedInput)).toEqual(refused);
+  expect(await stub.startParty(refusedInput)).toEqual(refused);
 });
 
 it("starts eighty racers on the imported circuit using ledger totals and adjustments, then pauses and restores", async () => {
   const registry = env.ROOM_CODE_REGISTRY.getByName("codes");
-  const current = await registry.birthdayOrder();
-  const order = await registry.updateBirthdayOrder(
+  const current = await registry.partyOrder();
+  const order = await registry.updatePartyOrder(
     {
       requestId: crypto.randomUUID(),
       expectedRevision: current.revision,
@@ -237,7 +237,7 @@ it("starts eighty racers on the imported circuit using ledger totals and adjustm
   };
   expect(
     (
-      await stub.startBirthday({
+      await stub.startParty({
         ...credential,
         requestId: crypto.randomUUID(),
         nowMs: now,

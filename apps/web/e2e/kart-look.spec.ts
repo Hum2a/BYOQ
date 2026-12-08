@@ -16,7 +16,7 @@ test("native176 solo look uses its own renderer, preserves a face while tuning a
       errors.push(m.text());
   });
   await page.goto("/admin");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -91,7 +91,7 @@ test("real look pass changes pixels, restores neutral exactly and recovers the c
   });
   page.on("websocket", (socket) => sockets.push(socket.url()));
   await page.goto("/admin");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })

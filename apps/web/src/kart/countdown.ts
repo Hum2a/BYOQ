@@ -1,4 +1,4 @@
-import { resolveKartSettings, type LobbySnapshot } from "@26/shared";
+import { resolveKartSettings, type LobbySnapshot } from "@byoq/shared";
 import { usePhaseCountdown } from "../live/use-phase-countdown";
 
 export type RaceCountdown = 3 | 2 | 1 | "GO" | null;

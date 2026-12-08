@@ -1,4 +1,4 @@
-import { mapGuessPoints, mapPinSchema, pinDistanceKm, type MapPin } from "@26/shared";
+import { mapGuessPoints, mapPinSchema, pinDistanceKm, type MapPin } from "@byoq/shared";
 import {
   answerClosedMessage,
   answerDuplicateMessage,

@@ -17,7 +17,7 @@ import {
   type KartProjectileActor,
   type KartProjectileKind,
   type KartProjectileWorld,
-} from "@26/shared";
+} from "@byoq/shared";
 import { KartMap } from "../kart/KartMap";
 import { KartProjectileLayer } from "../kart/KartProjectileLayer";
 import { Button } from "../ui/primitives";

@@ -26,7 +26,7 @@ async function openGuest() {
             Upgrade: "websocket",
             Connection: "Upgrade",
             Origin: "http://example.com",
-            Cookie: `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`,
+            Cookie: `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`,
           },
         },
       ),

@@ -1,4 +1,4 @@
-import { kartHueBands, isNeutralKartGrade, type KartLookPreset } from "@26/shared";
+import { kartHueBands, isNeutralKartGrade, type KartLookPreset } from "@byoq/shared";
 export type LookColour = [number, number, number];
 export const hueCentres = [0, 30, 60, 120, 180, 240, 270, 300] as const;
 const clamp = (v: number, min = 0, max = 1) => Math.max(min, Math.min(max, v));

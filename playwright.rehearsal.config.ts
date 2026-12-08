@@ -7,7 +7,7 @@ export default defineConfig({
   // Script budgets measure a production build: see playwright.performance.config.ts.
   testIgnore: "**/performance.spec.ts",
   webServer: {
-    command: "npm run dev:rehearsal -w @26/web",
+    command: "npm run dev:rehearsal -w @byoq/web",
     url: "http://localhost:4173",
     reuseExistingServer: false,
     timeout: 120_000,

@@ -14,7 +14,7 @@ it("recognises a stale build's missing code file", () => {
   expect(
     isStaleBuildError(
       new TypeError(
-        "Failed to fetch dynamically imported module: https://26.humza.website/assets/kart-page-old.js",
+        "Failed to fetch dynamically imported module: https://byoq.example.com/assets/kart-page-old.js",
       ),
     ),
   ).toBe(true);

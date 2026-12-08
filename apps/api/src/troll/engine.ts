@@ -1,4 +1,4 @@
-import { trollCooldown, trollCooldownMs } from "@26/shared";
+import { trollCooldown, trollCooldownMs } from "@byoq/shared";
 import { questionFor } from "../questions/registry.ts";
 import { quotableAnswer } from "../questions/hidden-answers.ts";
 import {

@@ -4,7 +4,7 @@ import {
   defaultRehearsalConfig,
   rehearsalConfigSchema,
   type RehearsalConfig,
-} from "@26/shared";
+} from "@byoq/shared";
 import { Button, TextField } from "../ui/primitives";
 import { EntryNotice } from "../ui/entry-frame";
 import { createLobby } from "../live/room-api";
@@ -55,7 +55,7 @@ export function RehearsalFields({
           }
         >
           <option value="demo">Illustrative demo</option>
-          <option value="birthday">Saved birthday running order</option>
+          <option value="example">Saved party running order</option>
         </select>
       </label>
       <div className="grid gap-3 sm:grid-cols-2">

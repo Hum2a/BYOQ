@@ -4,7 +4,7 @@ import {
   projectKartRace,
   kartRaceSchema,
   kartSpectatorView,
-} from "@26/shared";
+} from "@byoq/shared";
 import { changeKartStage } from "../src/questions/kart/kart";
 
 it("selects from accepted race time, stable roster order and active progress without changing race results", () => {

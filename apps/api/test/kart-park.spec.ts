@@ -9,7 +9,7 @@ import {
   projectKartRace,
   advanceKartLap,
   publicQuestionSchema,
-} from "@26/shared";
+} from "@byoq/shared";
 import {
   parkRoute,
   parkRibbon,
@@ -38,7 +38,7 @@ it("shares a closed original road strip with clear centreline, sectors, boxes an
 });
 it("uses the existing race reducer and recovery/public projection with the versioned public course contract", () => {
   const race = createKartRace("park-drive", [{ playerId: "p", name: "Stand-in" }], {
-    trackId: "26-park-v1",
+    trackId: "park-v1",
     seedGrid: true,
   });
   let driven = race;
@@ -67,8 +67,8 @@ it("uses the existing race reducer and recovery/public projection with the versi
   const recovered = reduceKart(damaged, { type: "recover", playerId: "p" }).drivers[0]!;
   expect(recovered.x).toBe(driven.drivers[0]!.lastSafe!.x);
   expect(recovered.z).toBe(driven.drivers[0]!.lastSafe!.z);
-  expect(projectKartRace(driven, "p", 0).trackId).toBe("26-park-v1");
-  // Validate that 26-park-v1 is accepted by the kart question schema
+  expect(projectKartRace(driven, "p", 0).trackId).toBe("park-v1");
+  // Validate that park-v1 is accepted by the kart question schema
   const kartQuestion = publicQuestionSchema.safeParse({
     id: "test",
     index: 1,
@@ -79,7 +79,7 @@ it("uses the existing race reducer and recovery/public projection with the versi
     attribution: "never",
     presentation: "default",
     kind: "kart",
-    trackId: "26-park-v1",
+    trackId: "park-v1",
     timeLimitMs: 180000,
   });
   expect(kartQuestion.success).toBe(true);
@@ -135,7 +135,7 @@ it("uses the actual swept driving solver at the original road edge without tunne
 });
 it("completes the original course through actual shared driving and all ordered gates", () => {
   let race = createKartRace("park-lap", [{ playerId: "p", name: "Stand-in" }], {
-    trackId: "26-park-v1",
+    trackId: "park-v1",
   });
   for (
     let elapsedMs = 100;

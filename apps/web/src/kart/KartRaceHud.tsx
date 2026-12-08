@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import type { KartRaceView } from "@26/shared";
+import type { KartRaceView } from "@byoq/shared";
 import { ordinal, raceLaps } from "./race-callouts";
 import type { RaceBanner } from "./useRaceFeedback";
 

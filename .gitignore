@@ -23,7 +23,10 @@ artifacts/
 credentials.json
 secrets.json
 .neon
-.cursor/
+.cursor/*
+!.cursor/rules/
+.cursor/rules/*
+!.cursor/rules/byoq-packs.mdc
 .claude/
 .codex/
 .github/skills/

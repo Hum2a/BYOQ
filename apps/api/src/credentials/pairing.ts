@@ -1,8 +1,8 @@
-import type { RateLimit, RoomCredentialRole } from "@26/shared";
+import type { RateLimit, RoomCredentialRole } from "@byoq/shared";
 import { hashCredentialSecret } from "./verify.ts";
 
 /**
- * Projector pairing: Humza shows a short code in Live controls and the
+ * Projector pairing: the host shows a short code in Live controls and the
  * projector laptop types it to receive the room's ordinary presentation
  * credential, so that laptop never needs an admin login.
  *

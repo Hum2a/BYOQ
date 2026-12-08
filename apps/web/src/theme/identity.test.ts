@@ -110,7 +110,7 @@ describe("theme identities", () => {
   });
 
   it("keeps 26 basic on the plain chrome", () => {
-    expect(identityFor("26-basic")).toMatchObject({
+    expect(identityFor("byoq-basic")).toMatchObject({
       scene: "none",
       marks: "classic",
       transition: "rise",

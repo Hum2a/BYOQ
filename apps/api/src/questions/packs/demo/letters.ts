@@ -2,9 +2,9 @@ import { sliderQuestion } from "../../authoring.ts";
 
 export const letters = sliderQuestion({
   id: "letters",
-  title: "Birthday letters",
+  title: "Question letters",
   status: "ready",
-  prompt: "Illustrative demo: how many letters are in birthday?",
+  prompt: "Illustrative demo: how many letters are in question?",
   minimum: 0,
   maximum: 20,
   step: 1,

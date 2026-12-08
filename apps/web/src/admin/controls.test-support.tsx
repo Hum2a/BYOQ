@@ -2,7 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { vi } from "vitest";
 import type { ReactNode } from "react";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { readAdminRoom } from "./rooms-api";
 import { openRoomSocket } from "../live/room-socket";
 import { playRoom, issueTransfer } from "../live/room-api";

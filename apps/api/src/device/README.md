@@ -18,7 +18,7 @@ Screen width and height are CSS pixels. The wider screen group is a short edge o
 
 `network.quality` may be `4g`. `network.bearer` stays `unknown`. That quality value is not proof of a mobile 4G service. IP addresses are not read or stored. The room does not ask for location, contacts, or permissions that the game does not already use for a photo or a voice clip.
 
-Detailed rows and round-trip samples are removed 30 days after `room.created_at`. The room column `telemetry_retention_days` can change that interval. The background job id is `telemetry-retention`. Removal writes `telemetry_aggregate` family counts first, then deletes `device_context` and clears the sample list. Answers, scores, players, and media stay. Prompt 15 can copy `detailedTelemetryPolicy` from `@26/shared` onto the archive. After removal, an answer may still mention a context id that no longer resolves.
+Detailed rows and round-trip samples are removed 30 days after `room.created_at`. The room column `telemetry_retention_days` can change that interval. The background job id is `telemetry-retention`. Removal writes `telemetry_aggregate` family counts first, then deletes `device_context` and clears the sample list. Answers, scores, players, and media stay. Prompt 15 can copy `detailedTelemetryPolicy` from `@byoq/shared` onto the archive. After removal, an answer may still mention a context id that no longer resolves.
 
 ## Easter egg queries
 

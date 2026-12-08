@@ -10,8 +10,8 @@ import {
 import { pointsFor } from "../src/questions/multiple-choice.ts";
 import { toPlayable } from "../src/questions/authoring.ts";
 import { choiceTally, settleChoice } from "../src/questions/choice-outcome.ts";
-import { redPillBluePill } from "../src/questions/packs/birthday/red-pill-blue-pill.ts";
-import { trolleyProblem } from "../src/questions/packs/birthday/trolley-problem.ts";
+import { redOrBlue } from "../src/questions/packs/example/red-or-blue.ts";
+import { trolleyPoll } from "../src/questions/packs/example/trolley-poll.ts";
 
 const webSource = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -115,29 +115,29 @@ describe("choice outcomes", () => {
   });
 
   it("scores nothing on a poll and counts every option", () => {
-    const poll = toPlayable(trolleyProblem);
+    const poll = toPlayable(trolleyPoll);
     if (!poll || poll.kind !== "choice") {
       throw new Error("The trolley poll is ready.");
     }
-    const answers = ["derail", "derail", "leave"];
+    const answers = ["pull", "pull", "leave"];
     const settlement = settleChoice(poll, answers);
     expect(settlement).toMatchObject({
       outcome: "poll",
       everyone: false,
       optionIds: [],
     });
-    expect(pointsFor(poll, answered("derail"), undefined, settlement)).toEqual({
+    expect(pointsFor(poll, answered("pull"), undefined, settlement)).toEqual({
       points: 0,
       detail: "poll",
     });
     expect(choiceTally(poll.options, answers)).toEqual([
-      { optionId: "derail", count: 2 },
+      { optionId: "pull", count: 2 },
       { optionId: "leave", count: 1 },
     ]);
   });
 
   it("lets everyone who answered live when more than half pick blue", () => {
-    const pills = toPlayable(redPillBluePill);
+    const pills = toPlayable(redOrBlue);
     if (!pills || pills.kind !== "choice") {
       throw new Error("The pill question is ready.");
     }
@@ -153,7 +153,7 @@ describe("choice outcomes", () => {
   });
 
   it("scores only red when blue is exactly half or fewer", () => {
-    const pills = toPlayable(redPillBluePill);
+    const pills = toPlayable(redOrBlue);
     if (!pills || pills.kind !== "choice") {
       throw new Error("The pill question is ready.");
     }

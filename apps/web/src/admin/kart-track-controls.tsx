@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { kartTrackCatalogue, type KartLaps, type KartTrackId } from "@26/shared";
+import { kartTrackCatalogue, type KartLaps, type KartTrackId } from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { useAdminRoom } from "./room-provider";
 import { CommandFeedback } from "./command-feedback";

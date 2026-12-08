@@ -7,7 +7,7 @@ import {
   type LobbySnapshot,
   type PlaySnapshot,
   type RoomPhaseName,
-} from "@26/shared";
+} from "@byoq/shared";
 import { GuestPlay } from "../../guest-play";
 import { StagePlay } from "../../stage-play";
 import { SafeArea } from "../../../stage/SafeArea";

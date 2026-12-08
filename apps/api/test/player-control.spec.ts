@@ -215,7 +215,7 @@ it("does not disconnect a recovered phone when an old removal is retried", async
           Upgrade: "websocket",
           Connection: "Upgrade",
           Origin: "http://example.com",
-          Cookie: `26_guest=${moved.gameId}.${moved.playerId}.${moved.secret}`,
+          Cookie: `byoq_guest=${moved.gameId}.${moved.playerId}.${moved.secret}`,
         },
       },
     ),

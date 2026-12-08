@@ -1,6 +1,6 @@
 Illustrative fixture pack.
 Question set `demo-2026-09-22`.
-These lines are not Humza's party questions and they are not facts about guests.
+These lines are fixture questions, not facts about guests.
 Fixture names such as Amina and Bilal exist so the demo can score a round.
 
 # Presenter running order
@@ -30,10 +30,10 @@ Say at the reveal: 26
 
 ## 4. slider · letters
 
-Illustrative demo: how many letters are in birthday?
+Illustrative demo: how many letters are in party?
 
 20s to answer. Attribution: after.
-Say at the reveal: 8 letters
+Say at the reveal: 5 letters
 
 ## 5. rank · lineup
 
@@ -65,14 +65,14 @@ Say at the reveal: Bilal
 
 ## 9. duel · clash
 
-Illustrative demo: get closer to 26 than your opponent.
+Illustrative demo: get closer to 10 than your opponent.
 
 20s to answer. Attribution: after.
-Say at the reveal: Closer to 26.
+Say at the reveal: Closer to 10.
 
 ## 10. finale · finale
 
 Illustrative demo: the final duel.
 
 20s to answer, then 20s to predict. Attribution: after.
-Say at the reveal: Target 26. Fixture contestants Amina and Bilal.
+Say at the reveal: Target 10. Fixture contestants Amina and Bilal.

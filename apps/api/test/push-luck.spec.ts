@@ -4,7 +4,7 @@ import {
   pushLineAt,
   pushPoints,
 } from "../src/questions/push-luck.ts";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
 import { toPlayable } from "../src/questions/authoring.ts";
 import { questionPreview } from "../src/room/question-preview.ts";
 import type { PushOutcome } from "../src/questions/definition.ts";
@@ -75,16 +75,14 @@ describe("push your luck", () => {
   });
 
   it("makes Cursed search history ready without exposing the Raid", () => {
-    const question = birthdayPack.catalogue.find(
-      (item) => item.id === "cursed-search-history",
-    )!;
+    const question = examplePack.catalogue.find((item) => item.id === "cursed-search")!;
     expect(question.status).toBe("ready");
-    expect(birthdayPack.order).toContain("cursed-search-history");
+    expect(examplePack.order).toContain("cursed-search");
     expect(toPlayable(question)).toMatchObject({
       kind: "choice",
       outcome: { kind: "push" },
     });
-    const preview = questionPreview(birthdayPack, question);
+    const preview = questionPreview(examplePack, question);
     expect(preview.interactive).toBe(true);
     expect(preview.question).toMatchObject({
       outcome: "push",

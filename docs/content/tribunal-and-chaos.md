@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Documentation](../README.md) · [Event runbook](../event-runbook.md)
 
-Saved all eight supplied concepts as twelve catalogue entries. They stay out of the birthday running order. The sourced property-price slider and the typeset Nextdoor post are ready. Drafts still missing facts: tribunal-reddit and the retired Ferrier-sector name check.
+Saved all eight supplied concepts as twelve catalogue entries. They stay out of the party running order. The sourced property-price slider and the typeset Nextdoor post are ready. Drafts still missing facts: tribunal-reddit and the retired Ferrier-sector name check.
 
 | Id                            | State                | Mechanic / missing item                                                                                                                                                                                                           |
 | ----------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

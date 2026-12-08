@@ -61,7 +61,7 @@ async function connect(stub: Stub, gameId: string, player: Player) {
         Upgrade: "websocket",
         Connection: "Upgrade",
         Origin: "http://example.com",
-        Cookie: `26_guest=${player.gameId}.${player.playerId}.${player.secret}`,
+        Cookie: `byoq_guest=${player.gameId}.${player.playerId}.${player.secret}`,
       },
     }),
   );

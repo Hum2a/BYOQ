@@ -1,4 +1,4 @@
-import { parkTrackId, parkRoute, type KartRaceView } from "@26/shared";
+import { parkTrackId, parkRoute, type KartRaceView } from "@byoq/shared";
 export const mapX = (trackId: KartRaceView["trackId"], x: number) =>
   trackId === parkTrackId
     ? (x - 80) * 0.52

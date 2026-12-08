@@ -88,7 +88,7 @@ function createResendSender(apiKey: string, from: string | undefined): EmailSend
         throw new Error("Email delivery is not configured.");
       }
       const [{ renderPartyEmail }, { Resend }] = await Promise.all([
-        import("@26/emails"),
+        import("@byoq/emails"),
         import("resend"),
       ]);
       const resend = new Resend(apiKey);
@@ -182,7 +182,7 @@ export async function listLocalInbox(
   }));
   const newest = messages[0];
   if (!html || !newest) return messages;
-  const { renderPartyEmail } = await import("@26/emails");
+  const { renderPartyEmail } = await import("@byoq/emails");
   return [
     {
       ...newest,

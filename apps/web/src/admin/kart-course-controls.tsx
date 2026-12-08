@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { Button } from "../ui/primitives";
 import { useAdminRoom } from "./room-provider";
 import { CommandFeedback } from "./command-feedback";
-import { kartLookNameSchema } from "@26/shared";
+import { kartLookNameSchema } from "@byoq/shared";
 import { KartCollisionOverlay } from "./kart-collision-overlay";
 import { KartRecapPanel } from "../kart/KartRecapPanel";
 import { KartItemControls } from "./kart-item-controls";

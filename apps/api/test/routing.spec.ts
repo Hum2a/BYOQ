@@ -2,7 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createTestHarness, type TestHarness } from "wrangler";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { apiNotFoundMessage, liveConnectionNotFoundMessage } from "@26/shared";
+import { apiNotFoundMessage, liveConnectionNotFoundMessage } from "@byoq/shared";
 import {
   withClientApiKeyHeaders,
   withClientApiQuery,
@@ -18,7 +18,7 @@ beforeAll(async () => {
     workers: [
       {
         config: {
-          name: "26-humza-website-test",
+          name: "byoq-test",
           main: "./src/index.ts",
           compatibility_date: "2026-09-22",
           vars: { APP_ENV: "local", CLIENT_API_KEY: "" },

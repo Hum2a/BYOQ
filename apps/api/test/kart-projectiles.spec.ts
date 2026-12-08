@@ -16,7 +16,7 @@ import {
   kartProjectilePoseSchema,
   recentKartHits,
   kartHitFeedMs,
-} from "@26/shared";
+} from "@byoq/shared";
 const empty: KartProjectileContext = { trackId: "party-ring-v1", walls: () => [] };
 function actor(playerId = "a", x = 0, z = 0, number = 1): KartProjectileActor {
   return {
@@ -193,7 +193,7 @@ it("steers homing along both public routes and the rehearsed original park at bo
   const stopped = advance(launch("homing", actors, wall), actors, 200, wall);
   expect(stopped.world.projectiles).toEqual([]);
   expect(stopped.hits).toEqual([]);
-  for (const trackId of ["party-ring-v1", "mario-circuit-v1", "26-park-v1"] as const) {
+  for (const trackId of ["party-ring-v1", "mario-circuit-v1", "park-v1"] as const) {
     const owner = {
       ...actor(),
       x: trackId === "party-ring-v1" ? 42 : 0,

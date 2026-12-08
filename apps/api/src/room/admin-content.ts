@@ -6,9 +6,9 @@ import {
   adminTrollsSchema,
   type AdminContent,
   type AdminTrolls,
-  type BirthdayOrder,
-  saveBirthdayOrderSchema,
-} from "@26/shared";
+  type PartyOrder,
+  savePartyOrderSchema,
+} from "@byoq/shared";
 import { implementedTrollKinds, trollDefinitions } from "../troll/catalogue.ts";
 import type { Hono } from "hono";
 import { authFailure, jsonData } from "../auth/http.ts";
@@ -46,21 +46,21 @@ export function adminTrollCatalogue(): AdminTrolls {
 }
 
 /** Explicit read-only authoring projection. Never serialise authored objects. */
-export function adminContent(order?: BirthdayOrder): AdminContent | null {
+export function adminContent(order?: PartyOrder): AdminContent | null {
   const parsed = adminContentSchema.safeParse({
     packs: questionPacks.map((pack) => ({
       id: pack.packId,
       version: pack.version,
       release: pack.release,
       illustrative: pack.illustrative,
-      ...(pack.packId === "birthday" && order ? { runningOrder: order } : {}),
+      ...(pack.packId === "example" && order ? { runningOrder: order } : {}),
       questions: [...pack.catalogue]
         .sort((a, b) => {
           const left = (
-              pack.packId === "birthday" && order ? order.ids : pack.order
+              pack.packId === "example" && order ? order.ids : pack.order
             ).indexOf(a.id),
             right = (
-              pack.packId === "birthday" && order ? order.ids : pack.order
+              pack.packId === "example" && order ? order.ids : pack.order
             ).indexOf(b.id);
           return (left < 0 ? Infinity : left) - (right < 0 ? Infinity : right);
         })
@@ -74,11 +74,10 @@ export function adminContent(order?: BirthdayOrder): AdminContent | null {
           estimatedSeconds: Math.round(
             estimateRoundMs(question as Parameters<typeof estimateRoundMs>[0]) / 1000,
           ),
-          order: (pack.packId === "birthday" && order
-            ? order.ids
-            : pack.order
-          ).includes(question.id)
-            ? (pack.packId === "birthday" && order ? order.ids : pack.order).indexOf(
+          order: (pack.packId === "example" && order ? order.ids : pack.order).includes(
+            question.id,
+          )
+            ? (pack.packId === "example" && order ? order.ids : pack.order).indexOf(
                 question.id,
               ) + 1
             : null,
@@ -101,7 +100,7 @@ export function adminContent(order?: BirthdayOrder): AdminContent | null {
 }
 
 export function registerAdminContentRoutes(app: Hono<{ Bindings: Env }>) {
-  app.post("/api/admin/content/birthday/order", async (c) => {
+  app.post("/api/admin/content/example/order", async (c) => {
     const rejected = await rejectUnlessRoomCreator(c.req.raw, c.env);
     if (rejected) return rejected;
     let raw: unknown;
@@ -112,12 +111,13 @@ export function registerAdminContentRoutes(app: Hono<{ Bindings: Env }>) {
     } catch {
       return authFailure("invalid", 400);
     }
-    const parsed = saveBirthdayOrderSchema.safeParse(raw);
+    const parsed = savePartyOrderSchema.safeParse(raw);
     if (!parsed.success) return authFailure("invalid", 400);
     try {
-      const result = await c.env.ROOM_CODE_REGISTRY.getByName(
-        "codes",
-      ).updateBirthdayOrder(parsed.data, Date.now());
+      const result = await c.env.ROOM_CODE_REGISTRY.getByName("codes").updatePartyOrder(
+        parsed.data,
+        Date.now(),
+      );
       return jsonData(result, "error" in result ? 409 : 200);
     } catch (error) {
       return jsonData(
@@ -162,10 +162,10 @@ export function registerAdminContentRoutes(app: Hono<{ Bindings: Env }>) {
       );
     return jsonData(
       questionPreview(
-        pack.packId === "birthday"
+        pack.packId === "example"
           ? {
               ...pack,
-              order: (await c.env.ROOM_CODE_REGISTRY.getByName("codes").birthdayOrder())
+              order: (await c.env.ROOM_CODE_REGISTRY.getByName("codes").partyOrder())
                 .ids,
             }
           : pack,
@@ -189,11 +189,10 @@ export function registerAdminContentRoutes(app: Hono<{ Bindings: Env }>) {
         404,
       );
     const detail = adminQuestion(
-      pack.packId === "birthday"
+      pack.packId === "example"
         ? {
             ...pack,
-            order: (await c.env.ROOM_CODE_REGISTRY.getByName("codes").birthdayOrder())
-              .ids,
+            order: (await c.env.ROOM_CODE_REGISTRY.getByName("codes").partyOrder()).ids,
           }
         : pack,
       question,
@@ -240,9 +239,9 @@ export function registerAdminContentRoutes(app: Hono<{ Bindings: Env }>) {
     if (rejected) {
       return rejected;
     }
-    let order: BirthdayOrder;
+    let order: PartyOrder;
     try {
-      order = await c.env.ROOM_CODE_REGISTRY.getByName("codes").birthdayOrder();
+      order = await c.env.ROOM_CODE_REGISTRY.getByName("codes").partyOrder();
     } catch {
       return authFailure("invalid", 500);
     }

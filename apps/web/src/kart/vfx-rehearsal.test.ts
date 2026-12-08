@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { createKartRace, projectKartRace } from "@26/shared";
+import { createKartRace, projectKartRace } from "@byoq/shared";
 import { importedSurfaceAt } from "../../../../packages/shared/src/kart/kart-track";
 import { vfxRehearsalRace, vfxScripts } from "./vfx-rehearsal";
 const sample = () =>

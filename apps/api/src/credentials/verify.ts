@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import type { RoomCredentialRole } from "@26/shared";
+import type { RoomCredentialRole } from "@byoq/shared";
 import type { RoomCredentialRecord } from "./types.ts";
 
 /**

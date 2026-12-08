@@ -1,9 +1,9 @@
 ---
-description: Birthday party game rules for every prompt
+description: BYOQ party quiz engine rules for every prompt
 trigger: always_on
 ---
 
-# 26.humza.website
+# byoq.example.com
 
 Product requirements: `docs/party-game-plan.md`
 Build prompts: `docs/build-prompts.md`
@@ -13,7 +13,7 @@ Every later prompt starts by reading this file.
 
 ## Rules that apply to every prompt
 
-# Project: 26.humza.website (birthday quiz)
+# Project: BYOQ (Bring Your Own Questions)
 
 ## Stack
 
@@ -50,9 +50,9 @@ The owner approved trusted device-recorded finish durations and local rollback p
 - A fresh checkout is prepared with `npm install`, then `npm run setup`. Setup installs dependencies, syncs environment files, generates a missing local client API key, copies agent instructions, generates Worker types, installs Playwright Chromium, and migrates and seeds the local database. It leaves an existing local key unchanged and does not deploy or upload secrets.
 - For your own local or staging administrator identity, follow the repository-root guide `docs/agent-access.md`. Use `npm run auth:agent` from an authorised checkout and keep codes and cookies out of tool logs and PRs.
 
-- This is a separate birthday project. Never change LifeSmart, use its production resources or copy its pupil-specific rules into this project.
+- This is a generic party quiz engine. Do not copy unrelated projects into this tree.
 - The plan's agreed decisions take precedence over its suggested defaults. Later explicit user decisions take precedence over both. Record material implementation choices.
-- Baseer presents and Humza controls. Guests play individually. No pods, guest accounts, CMS, compulsory scoring floor or automatic score multipliers.
+- One host controls `/admin`, a presenter may pair a phone, guests play individually. No pods, guest accounts, CMS, compulsory scoring floor or automatic score multipliers.
 - Keep questions in versioned server-side TypeScript. Public question data is a deliberate projection that excludes correct answers, scoring secrets and future reveals.
 - One Worker serves the application and API; one SQLite-backed Durable Object owns each room. Neon and email stay outside the live guest-action path. Image/audio processing also stays outside it.
 - Persist accepted actions before success acknowledgements. Make retries idempotent. Memory is a cache. Use one durable scheduler to own all room alarms.

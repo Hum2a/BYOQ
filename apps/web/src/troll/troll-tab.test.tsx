@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { trollCooldownMs, type LobbySnapshot } from "@26/shared";
+import { trollCooldownMs, type LobbySnapshot } from "@byoq/shared";
 import { playingFixture, playerId, secondId } from "../admin/controls.test-support";
 import { TrollTab } from "./troll-tab";
 

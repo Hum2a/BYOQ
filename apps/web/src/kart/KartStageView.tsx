@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from "react";
 import { usePrefersReducedMotion } from "../anim/use-reduced-motion";
 import { liveKartVfxPreset } from "./live-vfx";
 import { liveKartLookPreset } from "./live-look";
-import type { KartRaceView } from "@26/shared";
+import type { KartRaceView } from "@byoq/shared";
 import { KartMap } from "./KartMap";
 import { GraphicsControls } from "./graphics-controls";
 import { useKartGraphics } from "./graphics-preferences";

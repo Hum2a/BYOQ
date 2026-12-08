@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
-import { createKartRace, projectKartRace, type LobbySnapshot } from "@26/shared";
+import { createKartRace, projectKartRace, type LobbySnapshot } from "@byoq/shared";
 import { GuestKart } from "./GuestKart";
 vi.mock("./KartCanvas", () => ({
   default: function ControlledKartCanvas({

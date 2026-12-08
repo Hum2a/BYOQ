@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { kartNeutral, type KartControls } from "@26/shared";
+import { kartNeutral, type KartControls } from "@byoq/shared";
 import { TouchController } from "../kart/TouchController";
 import { Button } from "../ui/primitives";
 import { useKartContactFeedback } from "../kart/useKartContactFeedback";

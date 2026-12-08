@@ -1,4 +1,4 @@
-import { type KartTrialConfig } from "@26/shared";
+import { type KartTrialConfig } from "@byoq/shared";
 import { kartRecordKey, type KartRecords } from "./kart-records";
 import { trialTime } from "./trial-time";
 import { Button } from "../ui/primitives";

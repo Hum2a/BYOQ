@@ -31,9 +31,9 @@ test("birthday Wordle checks guesses privately in the real phone rehearsal", asy
 }) => {
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/admin/phone-preview/birthday-draft/complete-a-wordle");
+  await page.goto("/admin/phone-preview/example-draft/complete-a-wordle");
   await page.getByRole("link", { name: "Admin sign in →" }).click();
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -44,7 +44,7 @@ test("birthday Wordle checks guesses privately in the real phone rehearsal", asy
   const sockets: string[] = [];
   page.on("websocket", (socket) => sockets.push(socket.url()));
   const publicData = await page.request.get(
-    "/api/admin/content/birthday-draft/questions/complete-a-wordle/preview",
+    "/api/admin/content/example-draft/questions/complete-a-wordle/preview",
   );
   expect(await publicData.text()).not.toContain("VULGY");
   const game = page.getByRole("region", { name: "Wordle game" });
@@ -86,7 +86,7 @@ test("birthday Wordle checks guesses privately in the real phone rehearsal", asy
   expect(sockets).toEqual([]);
   const anonymous = await browser.newContext();
   const denied = await anonymous.request.post(
-    "http://localhost:4173/api/admin/content/birthday-draft/questions/complete-a-wordle/preview/wordle",
+    "http://localhost:4173/api/admin/content/example-draft/questions/complete-a-wordle/preview/wordle",
     {
       headers: { origin: "http://localhost:4173" },
       data: { history: [], word: "APPLE" },

@@ -4,7 +4,7 @@ import { payloadDigest } from "../src/room/digest.ts";
 import { createSqlStore } from "../src/room/sql-store.ts";
 import { advance, onAlarm, type GameStore } from "../src/room/lifecycle.ts";
 import { toPlayable } from "../src/questions/authoring.ts";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
 import type { VoteQuestion } from "../src/questions/definition.ts";
 import {
   acceptBallot,
@@ -21,10 +21,10 @@ import type { PartyVoteFlow } from "../../../packages/shared/src/party-scoring.t
 
 function heathrow(): VoteQuestion {
   const q = toPlayable(
-    birthdayPack.catalogue.find((item) => item.id === "heathrow-search-query"),
+    examplePack.catalogue.find((item) => item.id === "knockout-caption"),
   );
   if (q?.kind !== "vote" || q.flow?.kind !== "tournament" || !q.flow.heat)
-    throw new Error("heathrow-search-query must be a tournament with a phone round");
+    throw new Error("knockout-caption must be a tournament with a phone round");
   return q;
 }
 

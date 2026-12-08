@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, type ReactNode } from "react";
-import type { LobbyPlayer } from "@26/shared";
+import type { LobbyPlayer } from "@byoq/shared";
 import { clearRoomMediaCache } from "../media/media-cache";
 import { PlayerAvatar } from "./player-avatar";
 import {

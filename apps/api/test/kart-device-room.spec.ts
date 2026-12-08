@@ -8,7 +8,7 @@ import {
   readKart,
   acceptKartInput,
 } from "../src/questions/kart/kart.ts";
-import { kartNeutral } from "@26/shared";
+import { kartNeutral } from "@byoq/shared";
 
 it("projects exact self checkpoints without treating accepted ingress as simulated input", async () => {
   const { stub, players, now } = await setup();

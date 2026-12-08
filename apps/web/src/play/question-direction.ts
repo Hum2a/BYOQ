@@ -1,4 +1,4 @@
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 
 /** Copy follows the server phase and this guest's role; it never advances a round. */
 export function questionDirection(snapshot: LobbySnapshot, pending: boolean): string {
@@ -30,10 +30,10 @@ export function questionDirection(snapshot: LobbySnapshot, pending: boolean): st
       : play.selfAnswer
   )
     return "Locked in — watch the stage";
-  if (snapshot.phase === "intro") return "Listen to Baseer for the next cue.";
+  if (snapshot.phase === "intro") return "Listen to the presenter for the next cue.";
   if (snapshot.phase === "prompt")
     return play.question.kind === "kart"
-      ? "Wait for Baseer to start the race."
+      ? "Wait for the presenter to start the race."
       : "Read along. Wait for the signal to play.";
   if (snapshot.phase === "vote") return "Pick a line, then send your vote";
   if (snapshot.phase === "predict")

@@ -1,4 +1,4 @@
-import { kartOpenRaceMs } from "@26/shared";
+import { kartOpenRaceMs } from "@byoq/shared";
 
 /**
  * How long the room keeps a question's answering phase open. A kart race is

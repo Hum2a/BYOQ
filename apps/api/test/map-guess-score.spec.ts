@@ -4,10 +4,10 @@ import {
   mapPinSchema,
   pinDistanceKm,
   publicQuestionSchema,
-} from "@26/shared";
+} from "@byoq/shared";
 
 import { mapGuessQuestion, toPlayable } from "../src/questions/authoring.ts";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
 import { publicMapQuestion } from "../src/questions/map-guess.ts";
 import { publicQuestionCore, publicQuestionImage } from "../src/questions/project.ts";
 
@@ -56,7 +56,7 @@ describe("map guessing", () => {
   });
 
   it("keeps the birthday map target off the public projection and credit", () => {
-    const authored = birthdayPack.catalogue.find((q) => q.id === "where-are-we");
+    const authored = examplePack.catalogue.find((q) => q.id === "map-clue");
     expect(authored?.status).toBe("ready");
     expect(authored?.kind).toBe("map-guess");
     const playable = toPlayable(authored);
@@ -80,8 +80,7 @@ describe("map guessing", () => {
     expect(publicQuestion.image?.credit).not.toMatch(/agadir/i);
     expect(publicQuestion.image?.alt).not.toMatch(/agadir/i);
     expect(publicQuestion.image?.src).toBe("/assets/questions/where-are-we/photo.webp");
-    expect(birthdayPack.order).toContain("where-are-we");
-    expect(birthdayPack.order).toContain("apology-video-auction");
-    expect(birthdayPack.order).toContain("heathrow-search-query");
+    expect(examplePack.order).toContain("map-clue");
+    expect(examplePack.order).toContain("knockout-caption");
   });
 });

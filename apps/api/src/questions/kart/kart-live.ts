@@ -1,4 +1,4 @@
-import type { KartInput, KartRace } from "@26/shared";
+import type { KartInput, KartRace } from "@byoq/shared";
 
 /**
  * The live kart race is kept in memory and saved as a checkpoint, not on every

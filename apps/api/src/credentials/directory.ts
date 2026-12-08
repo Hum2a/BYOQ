@@ -1,6 +1,6 @@
 import type { AppDatabase } from "../auth/create-database.ts";
 import type { RoomCredentialDirectory, RoomCredentialRecord } from "./types.ts";
-import type { RoomCredentialRole } from "@26/shared";
+import type { RoomCredentialRole } from "@byoq/shared";
 
 export function createSqlRoomCredentialDirectory(
   database: AppDatabase,

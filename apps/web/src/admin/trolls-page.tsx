@@ -5,7 +5,7 @@ import {
   trollCooldown,
   trollCooldownMs,
   type AdminTrolls,
-} from "@26/shared";
+} from "@byoq/shared";
 import {
   cooldownSecondsLeft,
   serverNowMs,

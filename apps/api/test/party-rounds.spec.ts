@@ -8,8 +8,8 @@ import { withClientApiQuery } from "./client-api-key.ts";
 
 async function startQuestion(id: string) {
   const registry = env.ROOM_CODE_REGISTRY.getByName("codes");
-  const order = await registry.birthdayOrder();
-  const saved = await registry.updateBirthdayOrder(
+  const order = await registry.partyOrder();
+  const saved = await registry.updatePartyOrder(
     { requestId: crypto.randomUUID(), expectedRevision: order.revision, ids: [id] },
     Date.now(),
   );
@@ -34,7 +34,7 @@ async function startQuestion(id: string) {
   };
   expect(
     (
-      await stub.startBirthday({
+      await stub.startParty({
         ...control,
         requestId: crypto.randomUUID(),
         nowMs: now,
@@ -47,7 +47,7 @@ async function startQuestion(id: string) {
 }
 
 it("holds listening, reading and standings for a cue, then opens the full answer window", async () => {
-  const { stub, advance, control, now } = await startQuestion("car-name");
+  const { stub, advance, control, now } = await startQuestion("trivia-capital");
   for (const phase of ["intro", "prompt"] as const) {
     expect(await stub.snapshotFor("guest")).toMatchObject({ phase, deadlineAt: null });
     await runInDurableObject(stub, (_instance, state) => {
@@ -146,8 +146,8 @@ it("reveals options durably one at a time, withholds future labels and opens ans
   expect((await stub.snapshotFor("stage")).phase).toBe("collect");
 });
 
-it("settles a close estimate from the frozen birthday script and reveals the award", async () => {
-  const { stub, guest, advance, now } = await startQuestion("inflation-freddo");
+it("settles a close estimate from the example pack and reveals the award", async () => {
+  const { stub, guest, advance, now } = await startQuestion("inflation-estimate");
   await advance();
   await advance();
   await evictDurableObject(stub);
@@ -176,7 +176,7 @@ it("settles a close estimate from the frozen birthday script and reveals the awa
 });
 
 it("creates chess on manual advance and settles once under the actual question id", async () => {
-  const { stub, guest, advance } = await startQuestion("chess-battle");
+  const { stub, guest, advance } = await startQuestion("chess-blitz");
   await advance();
   await advance();
   const playing = await stub.snapshotFor("guest", guest.playerId);
@@ -192,7 +192,7 @@ it("creates chess on manual advance and settles once under the actual question i
   await runInDurableObject(stub, (_instance, state) => {
     expect(
       state.storage.sql.exec("SELECT question_id FROM score_ledger").toArray(),
-    ).toEqual([{ question_id: "chess-battle" }]);
+    ).toEqual([{ question_id: "chess-blitz" }]);
     expect(
       state.storage.sql
         .exec("SELECT game_id FROM chess_game WHERE status = 'in-progress'")
@@ -208,7 +208,7 @@ it("creates chess on manual advance and settles once under the actual question i
 });
 
 it("plays a live chess round over WebSocket: human move, bot reply, pause guard, resign and final standings", async () => {
-  const { stub, guest, advance, control, now } = await startQuestion("chess-battle");
+  const { stub, guest, advance, control, now } = await startQuestion("chess-blitz");
   await advance(); // prompt
   await advance(); // collect
 
@@ -226,7 +226,7 @@ it("plays a live chess round over WebSocket: human move, bot reply, pause guard,
           Upgrade: "websocket",
           Connection: "Upgrade",
           Origin: "http://example.com",
-          Cookie: `26_guest=${guest.gameId}.${guest.playerId}.${guest.secret}`,
+          Cookie: `byoq_guest=${guest.gameId}.${guest.playerId}.${guest.secret}`,
         },
       },
     ),
@@ -368,71 +368,41 @@ it("removes retired rounds from old saved orders without changing already-frozen
   const registry = env.ROOM_CODE_REGISTRY.getByName("codes");
   await runInDurableObject(registry, (_instance, state) =>
     state.storage.sql.exec(
-      "INSERT INTO pack_order (id, payload) VALUES ('birthday', ?) ON CONFLICT(id) DO UPDATE SET payload = excluded.payload",
+      "INSERT INTO pack_order (id, payload) VALUES ('example', ?) ON CONFLICT(id) DO UPDATE SET payload = excluded.payload",
       JSON.stringify({
         revision: 7,
-        ids: ["who-said-it-empathy", "trolley-your-mum", "car-name", "kart-sprint"],
+        ids: [
+          "who-said-it-empathy",
+          "trolley-your-mum",
+          "trivia-capital",
+          "kart-sprint",
+        ],
         updatedAt: 1000,
         history: [],
       }),
     ),
   );
-  expect(await registry.birthdayOrder()).toMatchObject({
+  expect(await registry.partyOrder()).toMatchObject({
     revision: 7,
-    ids: ["car-name", "kart-sprint"],
+    ids: ["trivia-capital", "kart-sprint"],
   });
 });
 
-it("adds the bracket rounds and best-dressed back to older saved orders, but leaves later host saves alone", async () => {
+it("drops unknown saved round ids and keeps the host revision", async () => {
   const registry = env.ROOM_CODE_REGISTRY.getByName("codes");
-  const save = (ids: string[], updatedAt: number | null) =>
-    runInDurableObject(registry, (_instance, state) =>
-      state.storage.sql.exec(
-        "INSERT INTO pack_order (id, payload) VALUES ('birthday', ?) ON CONFLICT(id) DO UPDATE SET payload = excluded.payload",
-        JSON.stringify({ revision: 4, ids, updatedAt, history: [] }),
-      ),
-    );
-  const old = [
-    "car-name",
-    "mock-election",
-    "trolley-problem",
-    "guess-airport-lounge",
-    "property-price-roulette",
-    "kart-sprint",
-  ];
-  await save(old, Date.UTC(2026, 10, 19, 21, 0));
-  const restored = await registry.birthdayOrder();
-  expect(restored.ids).toEqual([
-    "car-name",
-    "mock-election",
-    "apology-video-auction",
-    "trolley-problem",
-    "guess-airport-lounge",
-    "heathrow-search-query",
-    "property-price-roulette",
-    "kart-sprint",
-    "best-dressed",
-  ]);
-  expect(restored.revision).toBe(4);
-
-  await save(old, null);
-  expect((await registry.birthdayOrder()).ids).toEqual(restored.ids);
-
-  await save(old, Date.UTC(2026, 10, 20, 12, 0));
-  expect((await registry.birthdayOrder()).ids).toEqual([...old, "best-dressed"]);
-
-  await save(old, Date.UTC(2026, 10, 21, 15, 0));
-  expect((await registry.birthdayOrder()).ids).toEqual(old);
-
-  const nearlyFull = [...old, ...Array.from({ length: 73 }, () => "car-name")];
-  await save(nearlyFull, Date.UTC(2026, 10, 19, 21, 0));
-  const capped = (await registry.birthdayOrder()).ids;
-  expect(capped).toHaveLength(80);
-  expect(capped.slice(0, 3)).toEqual([
-    "car-name",
-    "mock-election",
-    "apology-video-auction",
-  ]);
-  expect(capped).not.toContain("heathrow-search-query");
-  expect(capped).not.toContain("best-dressed");
+  await runInDurableObject(registry, (_instance, state) =>
+    state.storage.sql.exec(
+      "INSERT INTO pack_order (id, payload) VALUES ('example', ?) ON CONFLICT(id) DO UPDATE SET payload = excluded.payload",
+      JSON.stringify({
+        revision: 4,
+        ids: ["trivia-capital", "unknown-round", "kart-sprint"],
+        updatedAt: 1000,
+        history: [],
+      }),
+    ),
+  );
+  expect(await registry.partyOrder()).toMatchObject({
+    revision: 4,
+    ids: ["trivia-capital", "kart-sprint"],
+  });
 });

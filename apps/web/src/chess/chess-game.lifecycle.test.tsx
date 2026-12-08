@@ -8,7 +8,7 @@
 import { fireEvent, render, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { ChessGame } from "./chess-game";
-import type { ChessGuestSnapshot, ChessPromotionPiece } from "@26/shared";
+import type { ChessGuestSnapshot, ChessPromotionPiece } from "@byoq/shared";
 
 type EngineCallbacks = {
   onReady: () => void;

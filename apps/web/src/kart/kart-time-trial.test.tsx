@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
-import { createKartTrial } from "@26/shared";
+import { createKartTrial } from "@byoq/shared";
 import { KartTimeTrial } from "./KartTimeTrial";
 import { trialTime } from "./trial-time";
 const state = createKartTrial({

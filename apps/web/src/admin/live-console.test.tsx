@@ -24,7 +24,7 @@ import {
 } from "./controls.test-support";
 beforeEach(() => setupControls());
 
-it("pairs or revokes Baseer’s phone from Live controls", async () => {
+it("pairs or revokes the presenter phone from Live controls", async () => {
   setupControls({
     ...playingFixture,
     phase: "prompt",
@@ -37,7 +37,7 @@ it("pairs or revokes Baseer’s phone from Live controls", async () => {
   });
   await mountControls(<LiveConsole />);
   expect(screen.getByRole("button", { name: "Open answering" })).toBeTruthy();
-  const card = screen.getByLabelText("Baseer’s presenter phone");
+  const card = screen.getByLabelText("Presenter phone");
   expect(within(card).getByText("Presenter connected")).toBeTruthy();
   fireEvent.click(within(card).getByRole("button", { name: "Show pairing code" }));
   await within(card).findByText("ABCD-EFGH");
@@ -79,7 +79,7 @@ it("pins an advance and its uncertain retry to the phase the host saw", async ()
 it("starts only the frozen race in a kart lobby and blocks its controls offline", async () => {
   setupControls({ ...roomFixture, kartLobby: { createdAt: 1000 } });
   await mountControls(<LiveConsole />);
-  expect(screen.queryByRole("button", { name: "Start birthday game" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Start party pack" })).toBeNull();
   expect(
     screen.queryByRole("button", { name: "Start the illustrative demo instead" }),
   ).toBeNull();
@@ -122,17 +122,17 @@ it("offers Race again on a finished kart podium to keep the same join code", asy
   );
 });
 
-it("starts the saved birthday script from the lobby", async () => {
+it("starts the saved party pack from the lobby", async () => {
   setupControls(roomFixture);
   await mountControls(<LiveConsole />);
-  fireEvent.click(screen.getByRole("button", { name: "Start birthday game" }));
+  fireEvent.click(screen.getByRole("button", { name: "Start party pack" }));
   const dialog = await screen.findByRole("dialog");
   expect(dialog.textContent).toContain("The running order freezes now");
   expect(playRoom).not.toHaveBeenCalled();
-  fireEvent.click(within(dialog).getByRole("button", { name: "Start birthday game" }));
+  fireEvent.click(within(dialog).getByRole("button", { name: "Start party pack" }));
   await waitFor(() =>
     expect(playRoom).toHaveBeenCalledWith(
-      expect.objectContaining({ action: "start-birthday" }),
+      expect.objectContaining({ action: "start-party" }),
     ),
   );
 });
@@ -144,7 +144,7 @@ it("asks before the demo start and sends nothing when cancelled", async () => {
     screen.getByRole("button", { name: "Start the illustrative demo instead" }),
   );
   const dialog = await screen.findByRole("dialog");
-  expect(dialog.textContent).toContain("not the birthday game");
+  expect(dialog.textContent).toContain("not the party pack");
   fireEvent.click(within(dialog).getByRole("button", { name: /Cancel|Close|Keep/ }));
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   expect(playRoom).not.toHaveBeenCalled();

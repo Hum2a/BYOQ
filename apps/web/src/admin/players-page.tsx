@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { nicknameSchema } from "@26/shared";
+import { nicknameSchema } from "@byoq/shared";
 import { Button, ConfirmDialog, LinkButton, TextField } from "../ui/primitives";
 import { EntryNotice } from "../ui/entry-frame";
 import { useAdminRoom, type AdminCommand } from "./room-provider";

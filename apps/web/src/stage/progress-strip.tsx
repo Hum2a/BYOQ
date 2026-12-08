@@ -1,4 +1,4 @@
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { talkingPoints } from "../live/talking-points";
 import { usePhaseCountdown } from "../live/use-phase-countdown";
 

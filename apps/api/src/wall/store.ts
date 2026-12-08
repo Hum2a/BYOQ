@@ -4,7 +4,7 @@ import {
   wallReactions,
   type WallFrame,
   type WallPostStatus,
-} from "@26/shared";
+} from "@byoq/shared";
 import {
   wallClosedMessage,
   wallCooldownMessage,

@@ -10,7 +10,7 @@ import zap from "@iconify-icons/lucide/zap";
 import apple from "@iconify-icons/simple-icons/apple";
 import type { IconifyIcon } from "@iconify/types";
 import { LayoutGroup, motion } from "motion/react";
-import type { PlaySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
 import { SubmitButton } from "../controls/SubmitButton";
 import { roundSubmitState } from "../controls/submit-state";
 import { assignTier, type TierPlacement } from "../controls/TierAssign";

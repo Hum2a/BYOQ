@@ -21,8 +21,8 @@ vi.mock("./phone-preview-panel", () => ({
   ),
 }));
 import { readContent, readKartAssets, readKartTracks } from "./sections-api";
-import { kartTrackPreview } from "@26/shared";
-import { kartAssetManifest } from "@26/shared";
+import { kartTrackPreview } from "@byoq/shared";
+import { kartAssetManifest } from "@byoq/shared";
 import { createLobby } from "../live/room-api";
 import { AdminKartPage } from "./kart-page";
 import { AdminShell } from "../ui/admin-shell";
@@ -122,8 +122,8 @@ it("unloads the driving iframe and discovers the birthday kart for the existing 
         questions: [question],
       },
       {
-        id: "birthday",
-        version: "birthday-draft",
+        id: "example",
+        version: "example-draft",
         release: "draft",
         illustrative: false,
         questions: [question],
@@ -132,13 +132,13 @@ it("unloads the driving iframe and discovers the birthday kart for the existing 
   });
   mount();
   fireEvent.click(screen.getByRole("button", { name: "Phone & stage" }));
-  await screen.findByText("Shared preview: birthday-draft/kart-sprint");
+  await screen.findByText("Shared preview: example-draft/kart-sprint");
   expect(screen.queryByTitle("Solo kart practice")).toBeNull();
   expect(
     screen
       .getByRole("link", { name: "Open kart question details →" })
       .getAttribute("href"),
-  ).toBe("/admin/content/birthday-draft/kart-sprint");
+  ).toBe("/admin/content/example-draft/kart-sprint");
 });
 
 it("reports unavailable layouts and retries without inventing a race or a question", async () => {

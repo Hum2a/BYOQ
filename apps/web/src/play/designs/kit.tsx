@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import NumberFlow from "@number-flow/react";
 import { useReducedMotion, type Transition } from "motion/react";
-import { bubbleLimit, visibleVoters, type PlaySnapshot } from "@26/shared";
+import { bubbleLimit, visibleVoters, type PlaySnapshot } from "@byoq/shared";
 import { SubmitButton } from "../controls/SubmitButton";
 import { VoterBubbles } from "../vote-board";
 import { roundSubmitState } from "../controls/submit-state";

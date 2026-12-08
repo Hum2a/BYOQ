@@ -20,7 +20,12 @@ import {
   readRoomKartHandling,
 } from "../src/questions/kart/kart.ts";
 import { questionFor } from "../src/questions/registry.ts";
-import { kartNeutral, kartOpenRaceMs, createDrivingBody, reduceKart } from "@26/shared";
+import {
+  kartNeutral,
+  kartOpenRaceMs,
+  createDrivingBody,
+  reduceKart,
+} from "@byoq/shared";
 
 it("keeps accepted recap private while racing, then persists a receipted host end across eviction", async () => {
   const { stub, players, now, credential } = await setup();

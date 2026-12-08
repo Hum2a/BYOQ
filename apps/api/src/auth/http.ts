@@ -1,4 +1,4 @@
-import { authFailureSchema, type AuthFailure } from "@26/shared";
+import { authFailureSchema, type AuthFailure } from "@byoq/shared";
 
 const messages: Record<AuthFailure["error"], string> = {
   unauthenticated: "Sign in as the administrator to continue.",

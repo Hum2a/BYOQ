@@ -4,7 +4,7 @@ import {
   lobbySnapshotSchema,
   type LobbySnapshot,
   type AdminRoomList,
-} from "@26/shared";
+} from "@byoq/shared";
 import { clientApiHeaders } from "../api/client-key";
 
 export type RoomFailure = { error: string; status: number };

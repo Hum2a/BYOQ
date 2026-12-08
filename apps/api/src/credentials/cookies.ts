@@ -1,7 +1,7 @@
-import type { RoomCredentialRole } from "@26/shared";
+import type { RoomCredentialRole } from "@byoq/shared";
 
 export function credentialCookieName(role: RoomCredentialRole): string {
-  return `26_room_${role}`;
+  return `byoq_room_${role}`;
 }
 
 export function serializeCredentialCookie(input: {
@@ -52,7 +52,7 @@ export function readCredentialCookie(
   return undefined;
 }
 
-export const guestCookieName = "26_guest";
+export const guestCookieName = "byoq_guest";
 
 export function serializeGuestCookie(input: {
   gameId: string;

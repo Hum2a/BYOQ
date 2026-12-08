@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { LobbyDriver } from "@26/shared";
+import type { LobbyDriver } from "@byoq/shared";
 
 export type KartDrivers = {
   gameId: string;

@@ -57,9 +57,9 @@ function assertTheme(theme: PartyTheme) {
 
 export const themes = {
   // Current party look. public/favicon.svg is a static mark using this accent and background.
-  "26-basic": {
-    id: "26-basic",
-    name: "26 basic",
+  "byoq-basic": {
+    id: "byoq-basic",
+    name: "BYOQ basic",
     colorScheme: "dark",
     colors: {
       background: "#14110e",
@@ -78,9 +78,9 @@ export const themes = {
   },
 
   // Personal to 26
-  "version-26": {
-    id: "version-26",
-    name: "Version 26",
+  "version-one": {
+    id: "version-one",
+    name: "Version One",
     colorScheme: "dark",
     colors: {
       background: "#07090f",
@@ -97,9 +97,9 @@ export const themes = {
       markQuiet: "#f4f7ff",
     },
   },
-  "humza-after-hours": {
-    id: "humza-after-hours",
-    name: "Humza After Hours",
+  "after-hours": {
+    id: "after-hours",
+    name: "After Hours",
     colorScheme: "dark",
     colors: {
       background: "#1a120e",
@@ -116,9 +116,9 @@ export const themes = {
       markQuiet: "#f6efe4",
     },
   },
-  "humza-os": {
-    id: "humza-os",
-    name: "HumzaOS",
+  "host-os": {
+    id: "host-os",
+    name: "HostOS",
     colorScheme: "dark",
     colors: {
       background: "#16181d",
@@ -154,9 +154,9 @@ export const themes = {
       markQuiet: "#fff6f1",
     },
   },
-  "baseer-live": {
-    id: "baseer-live",
-    name: "Baseer Live",
+  "live-wire": {
+    id: "live-wire",
+    name: "Live Wire",
     colorScheme: "dark",
     colors: {
       background: "#07111f",
@@ -173,9 +173,9 @@ export const themes = {
       markQuiet: "#f7f8fb",
     },
   },
-  "26-karat": {
-    id: "26-karat",
-    name: "26 Karat",
+  "gold-karat": {
+    id: "gold-karat",
+    name: "Gold Karat",
     colorScheme: "dark",
     colors: {
       background: "#100e0c",
@@ -192,8 +192,8 @@ export const themes = {
       markQuiet: "#f6f0e4",
     },
   },
-  "november-nights": {
-    id: "november-nights",
+  "neon-nights": {
+    id: "neon-nights",
     name: "November Nights",
     colorScheme: "dark",
     colors: {
@@ -211,8 +211,8 @@ export const themes = {
       markQuiet: "#f6efe4",
     },
   },
-  "birthday-exe": {
-    id: "birthday-exe",
+  "party-exe": {
+    id: "party-exe",
     name: "Birthday.exe",
     colorScheme: "dark",
     colors: {
@@ -230,9 +230,9 @@ export const themes = {
       markQuiet: "#f4fff4",
     },
   },
-  "the-humza-show": {
-    id: "the-humza-show",
-    name: "The Humza Show",
+  "the-host-show": {
+    id: "the-host-show",
+    name: "The Host Show",
     colorScheme: "dark",
     colors: {
       background: "#241038",
@@ -249,8 +249,8 @@ export const themes = {
       markQuiet: "#fff6e8",
     },
   },
-  "quarter-life-deluxe": {
-    id: "quarter-life-deluxe",
+  "deluxe-night": {
+    id: "deluxe-night",
     name: "Quarter-Life Deluxe",
     colorScheme: "dark",
     colors: {
@@ -599,9 +599,9 @@ export const themes = {
   },
 
   // Personal to the night
-  "humza-studio": {
-    id: "humza-studio",
-    name: "Humza Studio",
+  "studio-session": {
+    id: "studio-session",
+    name: "Studio Session",
     colorScheme: "light",
     colors: {
       background: "#f4efe6",
@@ -618,9 +618,9 @@ export const themes = {
       markQuiet: "#fffaf4",
     },
   },
-  "humza-according-to-everyone": {
-    id: "humza-according-to-everyone",
-    name: "Humza, According to Everyone",
+  "according-to-everyone": {
+    id: "according-to-everyone",
+    name: "According to Everyone",
     colorScheme: "light",
     colors: {
       background: "#f6f0dc",
@@ -637,9 +637,9 @@ export const themes = {
       markQuiet: "#fffdf6",
     },
   },
-  "the-humza-archives": {
-    id: "the-humza-archives",
-    name: "The Humza Archives",
+  "the-archives": {
+    id: "the-archives",
+    name: "The Archives",
     colorScheme: "dark",
     colors: {
       background: "#1a2438",
@@ -656,8 +656,8 @@ export const themes = {
       markQuiet: "#f3ead8",
     },
   },
-  "21-november": {
-    id: "21-november",
+  "opening-night": {
+    id: "opening-night",
     name: "21 November",
     colorScheme: "dark",
     colors: {
@@ -696,8 +696,8 @@ export const themes = {
       markQuiet: "#f3f0f6",
     },
   },
-  "persona-2-innocent-birthday": {
-    id: "persona-2-innocent-birthday",
+  "persona-2-innocent-sin": {
+    id: "persona-2-innocent-sin",
     name: "Persona 2 — Innocent Birthday",
     colorScheme: "dark",
     colors: {
@@ -945,8 +945,8 @@ export const themes = {
       markQuiet: "#f4f1ec",
     },
   },
-  "gta-vi-vice-birthday": {
-    id: "gta-vi-vice-birthday",
+  "gta-vi-vice-night": {
+    id: "gta-vi-vice-night",
     name: "GTA VI — Vice Birthday",
     colorScheme: "dark",
     colors: {
@@ -985,8 +985,8 @@ export const themes = {
   },
 
   // Anime
-  "dragon-ball-birthday-saiyan": {
-    id: "dragon-ball-birthday-saiyan",
+  "dragon-ball-saiyan": {
+    id: "dragon-ball-saiyan",
     name: "Dragon Ball — Birthday Saiyan",
     colorScheme: "dark",
     colors: {
@@ -1158,9 +1158,9 @@ export const themes = {
   },
 
   // Everyday
-  "chinese-takeaway-at-humzas": {
-    id: "chinese-takeaway-at-humzas",
-    name: "Chinese Takeaway at Humza’s",
+  "chinese-takeaway": {
+    id: "chinese-takeaway",
+    name: "Chinese Takeaway",
     colorScheme: "light",
     colors: {
       background: "#f6efe0",
@@ -1275,8 +1275,8 @@ export const themes = {
   },
 
   // School
-  "wallington-grammar-school-arc": {
-    id: "wallington-grammar-school-arc",
+  "grammar-school-arc": {
+    id: "grammar-school-arc",
     name: "Wallington — Grammar School Arc",
     colorScheme: "dark",
     colors: {
@@ -1294,8 +1294,8 @@ export const themes = {
       markQuiet: "#f6efe0",
     },
   },
-  "greenshaw-next-chapter": {
-    id: "greenshaw-next-chapter",
+  "college-next-chapter": {
+    id: "college-next-chapter",
     name: "Greenshaw — Next Chapter",
     colorScheme: "dark",
     colors: {
@@ -1313,8 +1313,8 @@ export const themes = {
       markQuiet: "#f4f6fa",
     },
   },
-  "portsmouth-student-save-file": {
-    id: "portsmouth-student-save-file",
+  "student-save-file": {
+    id: "student-save-file",
     name: "Portsmouth — Student Save File",
     colorScheme: "dark",
     colors: {
@@ -1353,9 +1353,9 @@ export const themes = {
       markQuiet: "#f6efe4",
     },
   },
-  "mchumza-birthday-meal": {
-    id: "mchumza-birthday-meal",
-    name: "McHumza — Birthday Meal",
+  "late-night-meal": {
+    id: "late-night-meal",
+    name: "Late-night meal",
     colorScheme: "light",
     colors: {
       background: "#fff4e0",
@@ -1545,8 +1545,8 @@ export const themes = {
       markQuiet: "#f6f4f0",
     },
   },
-  "bbno-birthday-budget": {
-    id: "bbno-birthday-budget",
+  "bbno-budget": {
+    id: "bbno-budget",
     name: "bbno$ — Birthday Budget",
     colorScheme: "dark",
     colors: {
@@ -1616,28 +1616,28 @@ for (const key of Object.keys(themes)) {
 
 export type ThemeId = keyof typeof themes;
 
-export const DEFAULT_THEME_ID = "26-basic" satisfies ThemeId;
+export const DEFAULT_THEME_ID = "byoq-basic" satisfies ThemeId;
 
 export function isThemeId(value: string): value is ThemeId {
   return Object.hasOwn(themes, value);
 }
 
 export const themeCategories = [
-  { id: "basic", name: "26 basic", themes: ["26-basic"] },
+  { id: "basic", name: "BYOQ basic", themes: ["byoq-basic"] },
   {
     id: "personal-26",
-    name: "Personal to 26",
+    name: "Host night",
     themes: [
-      "version-26",
-      "humza-after-hours",
-      "humza-os",
+      "version-one",
+      "after-hours",
+      "host-os",
       "main-character",
-      "baseer-live",
-      "26-karat",
-      "november-nights",
-      "birthday-exe",
-      "the-humza-show",
-      "quarter-life-deluxe",
+      "live-wire",
+      "gold-karat",
+      "neon-nights",
+      "party-exe",
+      "the-host-show",
+      "deluxe-night",
     ],
   },
   {
@@ -1673,12 +1673,12 @@ export const themeCategories = [
   },
   {
     id: "the-night",
-    name: "Personal to the night",
+    name: "After dark",
     themes: [
-      "humza-studio",
-      "humza-according-to-everyone",
-      "the-humza-archives",
-      "21-november",
+      "studio-session",
+      "according-to-everyone",
+      "the-archives",
+      "opening-night",
     ],
   },
   {
@@ -1686,7 +1686,7 @@ export const themeCategories = [
     name: "Persona",
     themes: [
       "persona-1-origins",
-      "persona-2-innocent-birthday",
+      "persona-2-innocent-sin",
       "persona-3-midnight-hour",
       "persona-3-portable-pink-route",
       "persona-4-golden-hour",
@@ -1705,7 +1705,7 @@ export const themeCategories = [
       "pokemon-gengar-hours",
       "smash-final-destination",
       "scarlet-nexus-brain-drive",
-      "gta-vi-vice-birthday",
+      "gta-vi-vice-night",
       "ps2-memory-card",
     ],
   },
@@ -1713,7 +1713,7 @@ export const themeCategories = [
     id: "anime",
     name: "Anime",
     themes: [
-      "dragon-ball-birthday-saiyan",
+      "dragon-ball-saiyan",
       "dragon-ball-capsule-corp",
       "my-hero-academia-plus-ultra",
       "naruto-hidden-leaf",
@@ -1728,7 +1728,7 @@ export const themeCategories = [
     id: "everyday",
     name: "Everyday",
     themes: [
-      "chinese-takeaway-at-humzas",
+      "chinese-takeaway",
       "tea-obviously",
       "rum-and-coke",
       "usual-table-laptop-open",
@@ -1742,18 +1742,14 @@ export const themeCategories = [
   {
     id: "school",
     name: "School",
-    themes: [
-      "wallington-grammar-school-arc",
-      "greenshaw-next-chapter",
-      "portsmouth-student-save-file",
-    ],
+    themes: ["grammar-school-arc", "college-next-chapter", "student-save-file"],
   },
   {
     id: "work",
     name: "Work",
     themes: [
       "amazon-out-for-delivery",
-      "mchumza-birthday-meal",
+      "late-night-meal",
       "spoon-world-portsmouth-edition",
       "fratton-park-matchday-shift",
       "stamford-bridge-on-the-clock",
@@ -1769,7 +1765,7 @@ export const themeCategories = [
     name: "Musicians",
     themes: [
       "pitbull-mr-worldwide",
-      "bbno-birthday-budget",
+      "bbno-budget",
       "yung-gravy-gravy-boat",
       "rick-astley-never-gonna-log-you-out",
     ],

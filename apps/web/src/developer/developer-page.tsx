@@ -480,14 +480,10 @@ export function DeveloperPage() {
                 snapshot.phase !== "lobby"
               }
               onClick={() =>
-                void execute(
-                  { action: "start-birthday" },
-                  "Start birthday game",
-                  "developer",
-                )
+                void execute({ action: "start-party" }, "Start party pack", "developer")
               }
             >
-              Start birthday game
+              Start party pack
             </Button>
             <Button
               variant="secondary"

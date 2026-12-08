@@ -6,7 +6,7 @@ import {
   reduceKart,
   reduceKartTimeline,
   type KartProjectileKind,
-} from "@26/shared";
+} from "@byoq/shared";
 
 /** Finite local script through the actual room reducer; no room, socket or scores. */
 export function noTargetHomingRehearsal() {

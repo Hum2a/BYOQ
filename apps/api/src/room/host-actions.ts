@@ -5,14 +5,14 @@ import {
   multipleChoicePlugin,
   recordRevealScores,
 } from "../questions/multiple-choice.ts";
-import { rehearsalConfigSchema, rehearsalScenarioSchema } from "@26/shared";
+import { rehearsalConfigSchema, rehearsalScenarioSchema } from "@byoq/shared";
 import {
   configureRehearsal,
   changeRunner,
   jumpRehearsal,
   setRehearsalScenario,
 } from "../developer/rehearsal.ts";
-import type { TrollKindName } from "@26/shared";
+import type { TrollKindName } from "@byoq/shared";
 import { cancelTroll, dismissCue, setTrollSwitch } from "../troll/engine.ts";
 import {
   approveWallPost,
@@ -73,7 +73,7 @@ import { clearAvatar } from "../media/avatar.ts";
 import { changeTrendSettings } from "../stats/trend-settings.ts";
 import { voidPairingCode } from "../credentials/pairing.ts";
 import { answerWindowMs } from "../questions/answer-window.ts";
-import type { TrendChange } from "@26/shared";
+import type { TrendChange } from "@byoq/shared";
 
 const shownPhases = new Set(["reveal", "scores", "final", "podium"]);
 

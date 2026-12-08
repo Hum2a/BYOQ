@@ -8,7 +8,7 @@ test("runs staged real bot connections and accepted answers without guests", asy
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/admin");
   await page.bringToFront();
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -78,7 +78,7 @@ test("creates an isolated automatic rehearsal with a real phone, question reset 
   test.setTimeout(240_000);
   await page.goto("/admin");
   await page.bringToFront();
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })

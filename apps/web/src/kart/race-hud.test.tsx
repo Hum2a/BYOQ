@@ -1,6 +1,6 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import type { KartRaceView } from "@26/shared";
+import type { KartRaceView } from "@byoq/shared";
 import { KartRaceHud, raceRivals } from "./KartRaceHud";
 import { KartStageCallouts, calloutMs } from "./KartStageCallouts";
 import { bannerMs, useRaceFeedback } from "./useRaceFeedback";

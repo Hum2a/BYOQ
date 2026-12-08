@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { type KartTrialRecord } from "@26/shared";
+import { type KartTrialRecord } from "@byoq/shared";
 import {
   addKartRecord,
   emptyKartRecords,

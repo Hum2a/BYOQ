@@ -1,6 +1,6 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
-import { createKartRace, projectKartRace, type LobbySnapshot } from "@26/shared";
+import { createKartRace, projectKartRace, type LobbySnapshot } from "@byoq/shared";
 import { raceCountdown, useRaceCountdown } from "./countdown";
 import * as haptics from "../device/haptics";
 import { KartCountdown } from "./KartCountdown";

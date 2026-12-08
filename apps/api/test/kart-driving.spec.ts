@@ -15,7 +15,7 @@ import {
   reduceKart,
   projectKartRace,
   kartBounceTuning,
-} from "@26/shared";
+} from "@byoq/shared";
 
 it("preserves exact default slide behaviour and makes the optional bounce mild and bounded", () => {
   const wall = [{ ax: 0, az: -10, bx: 0, bz: 10 }];

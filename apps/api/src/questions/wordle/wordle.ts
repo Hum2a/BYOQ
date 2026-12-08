@@ -3,7 +3,7 @@ import {
   reduceWordle,
   wordleBoardSchema,
   type WordleBoard,
-} from "@26/shared";
+} from "@byoq/shared";
 import type { GameStore } from "../../room/lifecycle.ts";
 import type { WordleQuestion } from "../definition.ts";
 import { publicQuestionCore } from "../project.ts";

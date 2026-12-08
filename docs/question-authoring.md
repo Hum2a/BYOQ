@@ -4,7 +4,7 @@
 
 Questions are versioned TypeScript. There is no CMS. Give a coding agent a question idea in ordinary language. It should choose an existing mechanic, create one file, and leave anything it does not know as an explicit gap.
 
-Do not invent personal facts, guest names, photos, or anecdotes. The illustrative pack in `apps/api/src/questions/packs/demo/` is a fixture. It is not the party script.
+Do not invent personal facts, guest names, photos, or anecdotes. The illustrative pack in `apps/api/src/questions/packs/demo/` is a fixture. The party script to copy is `apps/api/src/questions/packs/example/`.
 
 <details>
 <summary>On this page</summary>
@@ -18,7 +18,7 @@ Do not invent personal facts, guest names, photos, or anecdotes. The illustrativ
 - [Checks](#checks)
 - [Custom design](#custom-design)
 - [Kart sprint](#kart-sprint)
-- [Arrange and start the birthday pack](#arrange-and-start-the-birthday-pack)
+- [Arrange and start the party pack](#arrange-and-start-the-party-pack)
 
 </details>
 
@@ -31,15 +31,15 @@ Do not invent personal facts, guest names, photos, or anecdotes. The illustrativ
 - `Change the answer/options for …`
 - `Now customise the design of this question.`
 
-A new idea becomes a draft in the birthday catalogue. It is not added to a live running order, it does not change a room, and it does not deploy anything.
+A new idea becomes a draft in the example catalogue. It is not added to a live running order, it does not change a room, and it does not deploy anything.
 
 ## Where a question goes
 
-Create `apps/api/src/questions/packs/birthday/<id>.ts`. The id is a stable lowercase slug, such as `childhood-photo`. Do not put a running-order number in the id or the filename.
+Create `apps/api/src/questions/packs/example/<id>.ts`. The id is a stable lowercase slug, such as `childhood-photo`. Do not put a running-order number in the id or the filename.
 
 Runtime for a round does not live in the pack file. Shared schemas and reducers go in `packages/shared/src/<mechanic>/` and are exported from `packages/shared/src/index.ts`. Worker scoring for kart, chess and Wordle lives in `apps/api/src/questions/<mechanic>/`. Ordinary quiz scoring still sits in `apps/api/src/questions/multiple-choice.ts` (and slider, rank, vote, duel). Phone and stage UI for ordinary questions lives in `apps/web/src/play/` (shared widgets in `play/controls/`). A heavy engine (kart, chess) lives in `apps/web/src/<mechanic>/` and is lazy-loaded from play. The live socket stays in `apps/web/src/live/`. See `.agents/rules/05-structure.md`.
 
-Register that export in `catalogue` inside `apps/api/src/questions/packs/birthday/manifest.ts`. Leave it out of `order` until it is ready and you have explicitly included it.
+Register that export in `catalogue` inside `apps/api/src/questions/packs/example/manifest.ts`. Leave it out of `order` until it is ready and you have explicitly included it.
 
 Helpers live in `apps/api/src/questions/authoring.ts`. Defaults live only in `apps/api/src/questions/defaults.ts`.
 
@@ -76,7 +76,7 @@ A typed question lists its accepted spellings. The first is shown at the reveal.
 
 A Wordle question supplies `answer: { known: "ABCDE" }` with exactly five uppercase letters. Defaults are six guesses, two minutes and 100 points for a solve, with no speed bonus. The server validates guesses against Encore Glyph’s frozen word list, always allowing the supplied target. Repeated letters use two-pass marking. Only the guest sees their own board; the stage gets finished-board progress and the target at reveal. A reconnect restores the saved board. In Question packs, its phone rehearsal checks guesses through an authenticated, stateless server endpoint; it never starts a room or awards points.
 
-A map guess gives each guest 40 seconds to place and send one pin. Supply a credited clue photo as required `question` media and set `target.known` to the real `{ lat, lng, label }`. Use a neutral filename, remove embedded GPS metadata, and check that the displayed credit does not disclose the answer. Put any story Baseer should tell afterwards in the reveal explanation. The highest score is 100, with points falling by distance (half at about 693 km). The world basemap shows countries and selected cities, so use a clue that can be guessed at that scale.
+A map guess gives each guest 40 seconds to place and send one pin. Supply a credited clue photo as required `question` media and set `target.known` to the real `{ lat, lng, label }`. Use a neutral filename, remove embedded GPS metadata, and check that the displayed credit does not disclose the answer. Put any story the presenter should tell afterwards in the reveal explanation. The highest score is 100, with points falling by distance (half at about 693 km). The world basemap shows countries and selected cities, so use a clue that can be guessed at that scale.
 
 If the idea needs an interaction that is not in that list, say so and still save a draft. Do not force it into the wrong mechanic, and do not start a new scoring engine.
 
@@ -138,7 +138,7 @@ Use the existing helper/mechanic rather than a note that asks for a different in
 - Price bid: slider helper with `scoring: "under", input: "number"`, an actual supplied/sourced truth and explicit bounds/step. Phones enter decimal pounds. Tied highest underbids share the win; all over means no winner.
 - Subjective dial: slider helper with `scoring: "consensus", truth: { known: null }`. The room median is derived from accepted eligible responses; no dummy personal answer is stored.
 - Ordered consensus: rank helper with `scoring: "consensus", input: "ordered", truth: { known: [] }`, complete mode, no ties in submissions and one tier per item. The target's equal mean positions remain tied. The phone offers drag handles and move buttons.
-- Quote sorting: rank helper with `input: "buckets", scoring: "placement", mode: "complete", ties: "shared"`. Guests assign each quote to a named group, change picks until sending, then submit the whole list once. Points are `floor(question.points × correct assignments / quote count)`; group order does not affect scoring. Supports 2–40 quotes of up to 300 characters, 2–8 group names, and up to three minutes (the Ed/Humza draft uses two minutes and the normal 80 rank points). Ordinary rankings retain their eight-item/80-character limits. Reuses the existing rank intent, durable receipts, response storage and ledger. Reveals group quotes by speaker without broadcasting every guest's whole list.
+- Quote sorting: rank helper with `input: "buckets", scoring: "placement", mode: "complete", ties: "shared"`. Guests assign each quote to a named group, change picks until sending, then submit the whole list once. Points are `floor(question.points × correct assignments / quote count)`; group order does not affect scoring. Supports 2–40 quotes of up to 300 characters, 2–8 group names, and up to three minutes (the the speakers draft uses two minutes and the normal 80 rank points). Ordinary rankings retain their eight-item/80-character limits. Reuses the existing rank intent, durable receipts, response storage and ledger. Reveals group quotes by speaker without broadcasting every guest's whole list.
 - Three awards: vote helper with `flow: { kind: "awards", labels: [...] }`, exactly three named categories. Question points are the total available across categories; the dating round uses 180, or 60 per award. Each tied category winner receives that category's points.
 - Blind bracket: vote helper with `flow: { kind: "tournament" }`. The server freezes the random seed, pairing/byes, electorate and entries. Tied matches follow the frozen draw, no self-votes, no votes throughout means no prize.
   - `pick` is the one-line instruction for every head-to-head ("Pick the worse search.").
@@ -152,7 +152,7 @@ Phone rehearsal now has a voting view for vote rounds, with clearly labelled sta
 
 Editing the birthday catalogue does not change a room. `startDemo` still pins `demo-2026-09-22`.
 
-- While drafting, edit the birthday files. Their version id is `birthday-draft`, and rooms cannot start it.
+- While drafting, edit the birthday files. Their version id is `example-draft`, and rooms cannot start it.
 - A released version is a new id, for example `birthday-2026-09-23`, with `release: "released"` and a playable `order` of ready questions only. Register that id in `apps/api/src/questions/registry.ts` beside the old one.
 - Rooms keep the version they already stored. Do not edit a released pack's question files in place. Do not hot-swap questions into an active game.
 - `unreleased` means the lobby. An unknown id is unavailable. The game must not silently use a different pack.
@@ -175,7 +175,7 @@ Say `Now customise the design of this question.` The question file keeps its id 
 2. Set `presentation` to that slug on the question.
 3. Write `apps/web/src/play/designs/<slug>.tsx` and its CSS. Use the kit in `designs/kit.tsx`: `useDesignMotion` for eased, reduced-motion-safe motion, `choiceView` or `typedView` for state, `ChoiceSend` or `TypedSend` for the dock button, and `StagePrompt` for the projector question. A design returns nothing for a kind it does not draw, and the standard view takes over.
 4. Register it in `designs/registry.ts`.
-5. Look at it in development at `/design?q=<slug>&surface=phone|stage&phase=prompt|collect|reveal`. Add `&still=1` to skip to the end of every animation. The bench uses public question fields only and a stand-in reveal, never the answer key. Birthday map-guess uses `where-are-we`; the Ed/Humza quote sort uses `ed-or-humza`.
+5. Look at it in development at `/design?q=<slug>&surface=phone|stage&phase=prompt|collect|reveal`. Add `&still=1` to skip to the end of every animation. The bench uses public question fields only and a stand-in reveal, never the answer key. Birthday map-guess uses `where-are-we`; the the speakers quote sort uses `quote-sort`.
 
 A phone design receives the phone's `open`, `pending`, `selectedId`, and the select, send, rank, and text handlers. The stage keeps the standard scoreboard for scores, final, and podium. Colours come from the theme variables. A colour that is the content itself, such as the red and blue pill, is a named entry in `contentColours` in `themes.ts`.
 
@@ -187,18 +187,18 @@ A phone design receives the phone's `open`, `pending`, `selectedId`, and the sel
 
 The Question packs phone preview is an isolated controller layout rehearsal, labelled with no running race. For a real multi-device rehearsal, use a fresh local lobby and Admin → Live controls → Start local kart rehearsal. That explicit development start is rejected in staging/production. Full contracts, engine provenance, scoring, rendering limits and the quiz/race/podium sequence are in [kart-minigame.md](kart-minigame.md). `kart-sprint` is the final round in the default birthday order.
 
-The Tribunal/chaos ideas are recorded in [content/tribunal-and-chaos.md](content/tribunal-and-chaos.md). The removed trolley variants, all current “who said it” questions, AI Turing Test, British subcultures, Reddit tribunal and old council/dystopia rounds are retained only in `packs/birthday/retired.ts` as source/format references; they are absent from the active catalogue. The quotation presentation remains reusable. Three sourced **Uni accommodation or prison?** photo rounds replace council/dystopia; image provenance is in [accommodation-image-credits.json](content/accommodation-image-credits.json). Pokémon now has a complete Jigglypuff silhouette round. Chess, guest-voting figurine and Cursed Search History are included in the default order. Three new fictional `guess-*` scenarios are ready in the catalogue and can be added explicitly through Running order. Nextdoor and property price remain incomplete drafts. Existing rooms keep their frozen scripts; removed IDs are filtered out of previously saved orders for future starts. An order containing only retired rounds falls back to the current default order; the host can explicitly save their preferred revision.
+The Tribunal/chaos ideas are recorded in [content/tribunal-and-chaos.md](content/tribunal-and-chaos.md). The removed trolley variants, all current “who said it” questions, AI Turing Test, British subcultures, Reddit tribunal and old council/dystopia rounds are retained only in `packs/example/retired.ts` as source/format references; they are absent from the active catalogue. The quotation presentation remains reusable. Three sourced **Uni accommodation or prison?** photo rounds replace council/dystopia; image provenance is in [accommodation-image-credits.json](content/accommodation-image-credits.json). Pokémon now has a complete Jigglypuff silhouette round. Chess, guest-voting figurine and Cursed Search History are included in the default order. Three new fictional `guess-*` scenarios are ready in the catalogue and can be added explicitly through Running order. Nextdoor and property price remain incomplete drafts. Existing rooms keep their frozen scripts; removed IDs are filtered out of previously saved orders for future starts. An order containing only retired rounds falls back to the current default order; the host can explicitly save their preferred revision.
 
-## Arrange and start the birthday pack
+## Arrange and start the party pack
 
 Admin → Question packs → Running order offers drag handles, keyboard-accessible move buttons, move to end, remove and add completed rounds. Save explicitly, or discard edits. Unfinished drafts cannot be included. Saves use revisions to refuse stale edits from another tab and retain the latest 20 save summaries. This edits ordering only; question content remains versioned server-side TypeScript.
 
-The default order includes completed catalogue questions with kart last. In a fresh room’s Live controls, choose **Start birthday game**. The server validates the saved order and freezes the full private question script under `birthday-r<revision>-<content hash>`. Subsequent order or catalogue changes do not alter that game, including after eviction. The catalogue id `birthday-draft` remains unavailable as a directly playable version; the explicit birthday start creates the immutable room version. The illustrative demo is still separate.
+The default order includes completed catalogue questions with kart last. In a fresh room’s Live controls, choose **Start party pack**. The server validates the saved order and freezes the full private question script under `party-r<revision>-<content hash>`. Subsequent order or catalogue changes do not alter that game, including after eviction. The catalogue id `example-draft` remains unavailable as a directly playable version; the explicit birthday start creates the immutable room version. The illustrative demo is still separate.
 
 For a race without the birthday quiz, choose **Admin → Kart → Create kart lobby**.
 Join from a second tab or phone, connect the stage and use **Start kart race** in
 Live controls. This freezes just the existing `kart-sprint` without changing the
-birthday running order. There is no guest account or new CMS.
+party running order. There is no guest account or new CMS.
 
 ## Chess in the quiz
 

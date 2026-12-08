@@ -8,7 +8,7 @@ import {
   createKartRace,
   reduceKart,
   projectKartRace,
-} from "@26/shared";
+} from "@byoq/shared";
 const box = [{ id: "one", x: 5, z: 0 }],
   from = { x: 0, z: 0 },
   to = { x: 10, z: 0 };

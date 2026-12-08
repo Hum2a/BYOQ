@@ -13,7 +13,7 @@ import {
   appendKartContactHistory,
   kartHandlingControlSchema,
   kartHandlingHistorySchema,
-} from "@26/shared";
+} from "@byoq/shared";
 
 it("bounds optional handling metadata and private history while retaining original public driving contracts", () => {
   const race = createKartRace("handling-schema", [{ playerId: "a", name: "Amina" }], {

@@ -3,7 +3,7 @@ import {
   funFactCap,
   funFactCardSchema,
   type FunFactCard,
-} from "@26/shared";
+} from "@byoq/shared";
 
 /**
  * Fun-fact sentences are calculated before they are worded.

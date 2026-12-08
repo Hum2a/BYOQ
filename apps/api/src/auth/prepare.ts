@@ -71,8 +71,8 @@ export async function applyExtraSchema(
 }
 
 const knownAdministratorNames: Record<string, string> = {
-  "humzab1711@hotmail.com": "Humza",
-  "adenreh@gmail.com": "Aden",
+  "admin@example.com": "Alex",
+  "host2@example.com": "Sam",
 };
 
 /** Display name for a newly seeded administrator. Existing users are not renamed. */

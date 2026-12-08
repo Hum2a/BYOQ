@@ -1,4 +1,4 @@
-import type { PlaySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
 
 /** Phone label suffix at the reveal: the right answer, or the room's count and who scored. */
 export function choiceNote(

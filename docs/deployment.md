@@ -2,28 +2,28 @@
 
 [Home](../README.md) · [Documentation](README.md) · [Event runbook](event-runbook.md)
 
-This file is the deployable configuration for 26.humza.website. One Worker serves the React assets and the API. A staging or production deploy publishes both in one `wrangler deploy`.
+This file is the deployable configuration for byoq.example.com. One Worker serves the React assets and the API. A staging or production deploy publishes both in one `wrangler deploy`.
 
-| Environment | Public origin                    | Worker name                |
-| ----------- | -------------------------------- | -------------------------- |
-| Staging     | https://26-staging.humza.website | `26-humza-website-staging` |
-| Production  | https://26.humza.website         | `26-humza-website`         |
+| Environment | Public origin                    | Worker name    |
+| ----------- | -------------------------------- | -------------- |
+| Staging     | https://byoq-staging.example.com | `byoq-staging` |
+| Production  | https://byoq.example.com         | `byoq`         |
 
-Those hostnames are Worker custom domains. Remote environments set `workers_dev` to false. `apps/api/wrangler.jsonc` pins `account_id` to Humza's personal Cloudflare account so commands do not touch LifeSmart or other accounts. The `humza.website` zone must already be on that account.
+Those hostnames are Worker custom domains. Remote environments set `workers_dev` to false. Leave `account_id` unset in `apps/api/wrangler.jsonc` so Wrangler uses `wrangler login` or `CLOUDFLARE_ACCOUNT_ID`. Point the custom-domain patterns at your own zone.
 
 Pinned content for the current build:
 
-| Item                   | Value                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------------------- |
-| Compatibility date     | `2026-09-22`                                                                                      |
-| Wrangler migration tag | `v1`, classes `PartyRoom` and `RoomCodeRegistry`                                                  |
-| Room SQLite schema     | `schema_meta` version 14, applied inside the room                                                 |
-| Archive schema         | version 2                                                                                         |
-| Question set           | `demo-2026-09-22`                                                                                 |
-| Scoring version        | `unreleased`                                                                                      |
-| Worker names           | local `26-humza-website-local`, staging `26-humza-website-staging`, production `26-humza-website` |
-| Public hosts           | staging `26-staging.humza.website`, production `26.humza.website`                                 |
-| Media buckets          | `26-humza-media-local`, `26-humza-media-staging`, `26-humza-media`                                |
+| Item                   | Value                                                             |
+| ---------------------- | ----------------------------------------------------------------- |
+| Compatibility date     | `2026-09-22`                                                      |
+| Wrangler migration tag | `v1`, classes `PartyRoom` and `RoomCodeRegistry`                  |
+| Room SQLite schema     | `schema_meta` version 14, applied inside the room                 |
+| Archive schema         | version 2                                                         |
+| Question set           | `demo-2026-09-22`                                                 |
+| Scoring version        | `unreleased`                                                      |
+| Worker names           | local `byoq-local`, staging `byoq-staging`, production `byoq`     |
+| Public hosts           | staging `byoq-staging.example.com`, production `byoq.example.com` |
+| Media buckets          | `byoq-media-local`, `byoq-media-staging`, `byoq-media`            |
 
 `vars`, Durable Object bindings, R2 bindings, `secrets`, and `images` are repeated on each Wrangler environment. The `v1` migration is inherited. A later migration tag may add a class. It must not delete or recreate `PartyRoom` or `RoomCodeRegistry`. Room table changes stay additive inside `ensurePartySchema`. An unknown schema version throws. Do not delete the Durable Object database to recover.
 
@@ -109,13 +109,13 @@ A git-check bypass (`SKIP_GIT_CHECK=true` or `--skip-git-check` on `release.ts`)
 
 `npm run test:release` runs `release.ts` and `release.sh` against fake git, npm, npx, curl and gh, on Windows as well as Linux. It refuses to run a release command unless those fakes answer, and sets an invalid `CLOUDFLARE_API_TOKEN` so a real Wrangler could not use a saved login. The `release.sh` tests use a throwaway repository with a local bare remote.
 
-The Vite environment directory stays `apps/web/dist/26_humza_website_local` because that name comes from the top-level Worker. The script opens `apps/web/dist/26_humza_website_local/wrangler.json` and refuses to continue unless `"name"` is `26-humza-website-staging` and `"targetEnvironment"` is `staging`. A build that still has `"name": "26-humza-website-local"` is the local build. Do not deploy it as staging.
+The Vite environment directory stays `apps/web/dist/26_humza_website_local` because that name comes from the top-level Worker. The script opens `apps/web/dist/26_humza_website_local/wrangler.json` and refuses to continue unless `"name"` is `byoq-staging` and `"targetEnvironment"` is `staging`. A build that still has `"name": "byoq-local"` is the local build. Do not deploy it as staging.
 
 Wrangler warns that the secret names are missing from `env.staging.vars`. That warning is expected. Those names are `secrets.required`, not vars. The build also warns that the secrets are not in the local environment. That does not mean they were created.
 
 `npm run secrets-sync:staging` uploads the required names from `apps/api/.dev.vars.staging` with `wrangler secret bulk`. Empty values are rejected. Extra keys in that file are not uploaded. `npm run deploy:staging` does not upload secrets. `npm run deploy:staging:full` attaches them with `--secrets-file` on the same deploy as the new code.
 
-`npm run deploy:both` and `npm run deploy:both:full` run staging and then production. Plain deploy commands (`deploy:staging`, `deploy:prod`, `deploy:both`) build and deploy directly without running the test suite (use `--checks` to opt in). Full commands (`deploy:staging:full`, `deploy:prod:full`, `deploy:both:full`) run the full test suite (typecheck, content preflight, unit tests, linter, release tests, and the isolated API suite `@26/api`), migrate the database schemas, and deploy with secrets attached (`--secrets-file`). Combined commands (`deploy:both` and `deploy:both:full`) build the web and Worker package once, deploy staging, retarget the generated `wrangler.json` for production from `apps/api/wrangler.jsonc`, and deploy the same build to production. `npm run release` retains its existing checks and tells the deploy command those checks have already run.
+`npm run deploy:both` and `npm run deploy:both:full` run staging and then production. Plain deploy commands (`deploy:staging`, `deploy:prod`, `deploy:both`) build and deploy directly without running the test suite (use `--checks` to opt in). Full commands (`deploy:staging:full`, `deploy:prod:full`, `deploy:both:full`) run the full test suite (typecheck, content preflight, unit tests, linter, release tests, and the isolated API suite `@byoq/api`), migrate the database schemas, and deploy with secrets attached (`--secrets-file`). Combined commands (`deploy:both` and `deploy:both:full`) build the web and Worker package once, deploy staging, retarget the generated `wrangler.json` for production from `apps/api/wrangler.jsonc`, and deploy the same build to production. `npm run release` retains its existing checks and tells the deploy command those checks have already run.
 
 Add `-- --dry-run` to a secrets-sync or deploy command to check names or packaging without uploading, migrating or deploying. A deploy dry run builds the package but does not run the full pre-release check suite.
 
@@ -131,11 +131,11 @@ npm run db:migrate:prod
 npm run deploy:prod
 ```
 
-Or `npm run deploy:prod:full`. The generated worker name must be `26-humza-website` and the custom domain must be `26.humza.website`. Cloudflare creates the DNS record for the custom domain on deploy when `humza.website` is in that account.
+Or `npm run deploy:prod:full`. The generated worker name must be `byoq` and the custom domain must be `byoq.example.com`. Cloudflare creates the DNS record for the custom domain on deploy when `example.com` is in that account.
 
 ## Rollback
 
-After a real deploy, and only for that environment. `--env staging` reads `apps/api/wrangler.jsonc` and targets the Worker named `26-humza-website-staging`.
+After a real deploy, and only for that environment. `--env staging` reads `apps/api/wrangler.jsonc` and targets the Worker named `byoq-staging`.
 
 ```powershell
 npx wrangler rollback --env staging
@@ -160,14 +160,14 @@ Neon project `26` in `aws-eu-west-2` has a `development`, `staging`, and `produc
 
 ## R2
 
-`26-humza-media-staging` and `26-humza-media` exist on Humza's personal Cloudflare account, with location hint `weur`. Local development still simulates `26-humza-media-local` and does not use a remote bucket.
+`byoq-media-staging` and `byoq-media` exist on the host's personal Cloudflare account, with location hint `weur`. Local development still simulates `byoq-media-local` and does not use a remote bucket.
 
 ```powershell
-npx wrangler r2 bucket lifecycle set 26-humza-media-staging --file apps/api/r2-lifecycle.json -y
-npx wrangler r2 bucket cors set 26-humza-media-staging --file apps/api/r2-cors.json -y
+npx wrangler r2 bucket lifecycle set byoq-media-staging --file apps/api/r2-lifecycle.json -y
+npx wrangler r2 bucket cors set byoq-media-staging --file apps/api/r2-cors.json -y
 ```
 
-`r2-lifecycle.json` expires the `tmp/` prefix after one day. Accepted objects are not deleted by that rule. `r2-cors.json` allows `http://localhost:5173`, `http://localhost:4173`, `https://26-staging.humza.website`, and `https://26.humza.website`. The same policies are already applied to `26-humza-media`. Browser uploads still need an R2 S3 API token in `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY`. Those tokens are created in the R2 dashboard and are not stored in this repository.
+`r2-lifecycle.json` expires the `tmp/` prefix after one day. Accepted objects are not deleted by that rule. `r2-cors.json` allows `http://localhost:5173`, `http://localhost:4173`, `https://byoq-staging.example.com`, and `https://byoq.example.com`. The same policies are already applied to `byoq-media`. Browser uploads still need an R2 S3 API token in `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY`. Those tokens are created in the R2 dashboard and are not stored in this repository.
 
 The `IMAGES` binding is declared on the staging and production environments. It is not declared on the local config. It has not been attached to an account, and Cloudflare Images has not been called.
 
@@ -175,7 +175,7 @@ The `IMAGES` binding is declared on the staging and production environments. It 
 
 Names only. Prefer `npm run secrets-sync:staging` after filling `apps/api/.dev.vars.staging`. To set one name by hand, use `npx wrangler secret put NAME --env staging` and paste the value on stdin. Do not put the value on the command line or in `wrangler.jsonc`.
 
-- `ADMIN_EMAIL` — comma-separated administrator allow-list (`humzab1711@hotmail.com,adenreh@gmail.com`). A single address still works. After changing it, upload the secret and run `npm run auth:seed -- --env staging` (or `--env production`).
+- `ADMIN_EMAIL` — comma-separated administrator allow-list (`admin@example.com,admin@example.com`). A single address still works. After changing it, upload the secret and run `npm run auth:seed -- --env staging` (or `--env production`).
 - `BETTER_AUTH_SECRET`
 - `BETTER_AUTH_URL`
 - `DATABASE_URL`
@@ -193,19 +193,19 @@ Names only. Prefer `npm run secrets-sync:staging` after filling `apps/api/.dev.v
 
 An empty string in `vars` would replace a secret on the next deploy. Staging and production `vars` therefore contain only `APP_ENV` and `MEDIA_BUCKET_NAME`. Local `vars` still include empty placeholders so local development and type generation stay explicit.
 
-`BETTER_AUTH_URL` must be the public origin for that environment: `https://26-staging.humza.website` or `https://26.humza.website`. The release scripts refuse any other value. `npm run env:sync` writes those defaults only when the key is missing.
+`BETTER_AUTH_URL` must be the public origin for that environment: `https://byoq-staging.example.com` or `https://byoq.example.com`. The release scripts refuse any other value. `npm run env:sync` writes those defaults only when the key is missing.
 
 ## Missing external setup
 
-- A Cloudflare account that belongs to this birthday project, `wrangler login` against that account, and the `humza.website` zone on that account so the custom domains can attach.
+- A Cloudflare account that belongs to this birthday project, `wrangler login` against that account, and the `example.com` zone on that account so the custom domains can attach.
 - The staging Worker and both SQLite Durable Objects. The staging and production R2 buckets exist, with lifecycle and CORS applied.
 - An R2 S3 API token written into the gitignored vars files for presigned browser uploads.
 - Images enabled for the account so the `IMAGES` binding can run.
 - Worker secrets are not on Cloudflare yet. `ADMIN_EMAIL`, `BETTER_AUTH_SECRET`, and `DATABASE_URL` are in the gitignored vars files. `npm run secrets-sync:staging` rejects empty required values, so set `BETTER_AUTH_URL` and `RESEND_FROM` before uploading. Run that only after `wrangler login` is the birthday account.
-- `BETTER_AUTH_URL` is blank. Staging must be `https://26-staging.humza.website` and production `https://26.humza.website`. Until then those environments return 503 for auth.
+- `BETTER_AUTH_URL` is blank. Staging must be `https://byoq-staging.example.com` and production `https://byoq.example.com`. Until then those environments return 503 for auth.
 - `RESEND_FROM` is blank. Set a verified from-address before a magic link can be emailed. Local lists the link on `/admin` only when `RESEND_API_KEY` is blank.
 - One explicit `EMAIL_TEST_RECIPIENT` on staging.
-- The first staging deploy creates https://26-staging.humza.website. Do not reuse another project's hostname.
+- The first staging deploy creates https://byoq-staging.example.com. Do not reuse another project's hostname.
 
 ## Diagnostics and recovery
 

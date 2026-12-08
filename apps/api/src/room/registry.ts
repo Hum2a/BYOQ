@@ -1,10 +1,10 @@
 import { DurableObject } from "cloudflare:workers";
-import { joinCodeSchema, lobbyCreatedSchema, type LobbyCreated } from "@26/shared";
+import { joinCodeSchema, lobbyCreatedSchema, type LobbyCreated } from "@byoq/shared";
 import { randomToken } from "./codes.ts";
 import { digestMismatchMessage } from "./limits.ts";
 import { ensureRegistrySchema } from "./schema.ts";
-import { readBirthdayOrder, saveBirthdayOrder } from "../questions/birthday-order.ts";
-import { saveBirthdayOrderSchema } from "@26/shared";
+import { readPartyOrder, savePartyOrder } from "../questions/party-order.ts";
+import { savePartyOrderSchema } from "@byoq/shared";
 import { payloadDigest } from "./digest.ts";
 
 type CreateResult = LobbyCreated & {
@@ -21,15 +21,15 @@ type StoredCreate =
  * A join code maps to a game id after this isolate has slept.
  */
 export class RoomCodeRegistry extends DurableObject<Env> {
-  async birthdayOrder() {
-    return readBirthdayOrder(this.ctx.storage.sql);
+  async partyOrder() {
+    return readPartyOrder(this.ctx.storage.sql);
   }
 
-  async updateBirthdayOrder(raw: unknown, now: number) {
+  async updatePartyOrder(raw: unknown, now: number) {
     try {
-      const input = saveBirthdayOrderSchema.parse(raw);
+      const input = savePartyOrderSchema.parse(raw);
       const digest = await payloadDigest({
-        action: "birthday-order",
+        action: "party-order",
         revision: input.expectedRevision,
         ids: input.ids.join(","),
       });
@@ -44,10 +44,10 @@ export class RoomCodeRegistry extends DurableObject<Env> {
         if (prior) {
           if (prior.payload_digest !== digest) throw new Error(digestMismatchMessage);
           return JSON.parse(prior.result_json) as Awaited<
-            ReturnType<RoomCodeRegistry["birthdayOrder"]>
+            ReturnType<RoomCodeRegistry["partyOrder"]>
           >;
         }
-        const result = saveBirthdayOrder(sql, input, now);
+        const result = savePartyOrder(sql, input, now);
         sql.exec(
           "INSERT INTO receipt (principal, request_id, payload_digest, result_json) VALUES ('pack-order', ?, ?, ?)",
           input.requestId,

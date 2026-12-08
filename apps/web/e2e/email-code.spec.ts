@@ -9,7 +9,7 @@ test("admin signs in with an emailed code and keeps the original magic-link alte
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/admin/login?returnTo=%2Fadmin%2Frooms");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   const inbox = page.waitForResponse(
     (response) =>
       new URL(response.url()).pathname === "/api/dev/inbox" && response.ok(),

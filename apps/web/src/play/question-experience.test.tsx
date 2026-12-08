@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { playingFixture } from "../admin/controls.test-support";
 import { QuestionExperience } from "./question-experience";
 
@@ -23,7 +23,7 @@ it("gives listening, reading, open and closed phases distinct phone cues", () =>
     </QuestionExperience>
   );
   const view = render(show("intro"));
-  expect(screen.getByRole("status").textContent).toContain("Listen to Baseer");
+  expect(screen.getByRole("status").textContent).toContain("Listen to the presenter");
   expect(screen.getByRole("status").dataset.open).toBe("false");
   view.rerender(show("prompt"));
   expect(screen.getByRole("status").textContent).toContain("Read the question");

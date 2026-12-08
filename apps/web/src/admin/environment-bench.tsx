@@ -7,7 +7,7 @@ import {
   neutralKartLook,
   exportKartLookPreset,
   type KartLookPreset,
-} from "@26/shared";
+} from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { usePrefersReducedMotion } from "../anim/use-reduced-motion";
 import { readKartPreview } from "./sections-api";

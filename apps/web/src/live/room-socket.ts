@@ -15,7 +15,7 @@ import {
   type WallReaction,
   type ChessMoveParams,
   type ChessResignParams,
-} from "@26/shared";
+} from "@byoq/shared";
 
 export type { ChessMoveParams, ChessResignParams };
 import {

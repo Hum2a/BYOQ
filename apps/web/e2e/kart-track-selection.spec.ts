@@ -7,7 +7,7 @@ test("host freezes a chosen park course and a real phone drives it without expos
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/admin");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -24,15 +24,15 @@ test("host freezes a chosen park course and a real phone drives it without expos
   await expect(page).toHaveURL(/\/admin\/rooms\/[A-Z0-9]+\/live/);
   const region = page.getByRole("region", { name: "Kart course selection" });
   await expect(region.getByLabel("Course for this race")).toBeEnabled();
-  await region.getByLabel("Course for this race").selectOption("26-park-v1");
-  await expect(region.getByLabel("Course for this race")).toHaveValue("26-park-v1");
+  await region.getByLabel("Course for this race").selectOption("park-v1");
+  await expect(region.getByLabel("Course for this race")).toHaveValue("park-v1");
   const choice = page.waitForRequest(
     (request) =>
       new URL(request.url()).pathname === "/api/rooms/play" &&
       request.postDataJSON()?.action === "kart-track",
   );
   await region.getByRole("button", { name: "Save course" }).click();
-  expect((await choice).postDataJSON().kartTrack).toBe("26-park-v1");
+  expect((await choice).postDataJSON().kartTrack).toBe("park-v1");
   await expect(region).toContainText("Saved course: 26 Park");
   const code = await page.locator(".admin-live-side .admin-side-code").innerText();
   const context = await browser.newContext({
@@ -76,7 +76,7 @@ test("host freezes a chosen park course and a real phone drives it without expos
     await expect(gas).toHaveAttribute("aria-pressed", "true");
     await expect
       .poll(() =>
-        observed.some((m) => JSON.stringify(m).includes('"trackId":"26-park-v1"')),
+        observed.some((m) => JSON.stringify(m).includes('"trackId":"park-v1"')),
       )
       .toBe(true);
     await expect

@@ -56,14 +56,14 @@ import { funFactCardSchema, statCardSchema } from "./stats.ts";
 import { wallSnapshotSchema } from "./wall.ts";
 export {
   adminContentSchema,
-  birthdayOrderSchema,
-  saveBirthdayOrderSchema,
+  partyOrderSchema,
+  savePartyOrderSchema,
   adminMediaSchema,
   adminQuestionDetailSchema,
   adminTrollsSchema,
 } from "./admin.ts";
 export type {
-  BirthdayOrder,
+  PartyOrder,
   AdminContent,
   AdminMedia,
   AdminQuestionDetail,
@@ -165,7 +165,7 @@ export type AppEnvironment = z.infer<typeof appEnvironmentSchema>;
 
 export const healthResponseSchema = z.object({
   ok: z.literal(true),
-  service: z.literal("26-humza-website"),
+  service: z.literal("byoq"),
   environment: appEnvironmentSchema,
   /** The release this Worker was built from, e.g. "0.0.1". See release.sh. */
   version: z.string().regex(/^\d+\.\d+\.\d+$/),
@@ -357,7 +357,7 @@ export const customPresentationIds = [
   "whos-that-pokemon",
   "executive-order",
   "where-are-we",
-  "ed-or-humza",
+  "quote-sort",
 ] as const;
 
 export type CustomPresentationId = (typeof customPresentationIds)[number];
@@ -465,7 +465,7 @@ export const publicQuestionSchema = z.discriminatedUnion("kind", [
     .object({
       ...publicQuestionCore,
       kind: z.literal("kart"),
-      trackId: z.enum(["party-ring-v1", "mario-circuit-v1", "26-park-v1"]),
+      trackId: z.enum(["party-ring-v1", "mario-circuit-v1", "park-v1"]),
       // The course window × laps; three laps of a three-minute course at most.
       timeLimitMs: z.number().int().positive().max(540_000),
       laps: z.union([z.literal(2), z.literal(3)]).optional(),
@@ -1131,7 +1131,7 @@ export type TrollKindName = (typeof trollKinds)[number];
 export const kartLobbySchema = z
   .object({
     createdAt: z.number().int().nonnegative(),
-    trackId: z.enum(["party-ring-v1", "mario-circuit-v1", "26-park-v1"]).optional(),
+    trackId: z.enum(["party-ring-v1", "mario-circuit-v1", "park-v1"]).optional(),
     /** Absent means one lap. */
     laps: z.union([z.literal(2), z.literal(3)]).optional(),
     /** CPU racers added behind the guests; absent means none. */
@@ -1142,7 +1142,7 @@ export const kartLobbySchema = z
         z
           .object({
             atMs: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
-            trackId: z.enum(["party-ring-v1", "mario-circuit-v1", "26-park-v1"]),
+            trackId: z.enum(["party-ring-v1", "mario-circuit-v1", "park-v1"]),
             laps: z.union([z.literal(2), z.literal(3)]).optional(),
             cpu: z.number().int().min(1).max(7).optional(),
             source: z.literal("host"),

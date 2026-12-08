@@ -1,6 +1,6 @@
 import { env, evictDurableObject, runInDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
-import { trollCooldownMs } from "@26/shared";
+import { trollCooldownMs } from "@byoq/shared";
 import { withClientApiQuery } from "./client-api-key.ts";
 import { payloadDigest } from "../src/room/digest.ts";
 import { trollCooldownMessage, trollLockedMessage } from "../src/room/limits.ts";
@@ -480,7 +480,7 @@ function guestCookie(joined: {
   playerId: string;
   secret: string;
 }): string {
-  return `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
+  return `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
 }
 
 async function connect(

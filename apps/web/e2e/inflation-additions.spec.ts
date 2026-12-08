@@ -4,9 +4,9 @@ test("three new inflation questions use the actual isolated phone rehearsal", as
   page,
 }) => {
   test.setTimeout(150_000);
-  await page.goto("/admin/phone-preview/birthday-draft/inflation-meal-deal");
+  await page.goto("/admin/phone-preview/example-draft/inflation-meal-deal");
   await page.getByRole("link", { name: "Admin sign in →" }).click();
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -25,11 +25,11 @@ test("three new inflation questions use the actual isolated phone rehearsal", as
     ["inflation-sausage-roll", "The Greggs gold standard", "66p in 2012"],
     ["inflation-cheeseburger", "The 99p nostalgia tax", "99p in 2012"],
   ]) {
-    await page.goto(`/admin/phone-preview/birthday-draft/${id}`);
+    await page.goto(`/admin/phone-preview/example-draft/${id}`);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(heading!);
     await expect(page.getByText(baseline!, { exact: false })).toBeVisible();
     const payload = await page.request.get(
-      `/api/admin/content/birthday-draft/questions/${id}/preview`,
+      `/api/admin/content/example-draft/questions/${id}/preview`,
     );
     const body = await payload.json();
     for (const field of ["truth", "bands", "notes", "explanation"])

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import type { PlaySnapshot } from "@26/shared";
+import type { PlaySnapshot } from "@byoq/shared";
 import "./stage-phone-round.css";
 
 /**

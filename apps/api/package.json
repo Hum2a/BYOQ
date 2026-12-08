@@ -1,5 +1,5 @@
 {
-  "name": "@26/api",
+  "name": "@byoq/api",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,8 +9,8 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
-    "@26/emails": "0.0.0",
-    "@26/shared": "0.0.0",
+    "@byoq/emails": "0.0.0",
+    "@byoq/shared": "0.0.0",
     "@electric-sql/pglite": "0.5.8",
     "@neondatabase/serverless": "1.1.0",
     "aws4fetch": "1.0.20",

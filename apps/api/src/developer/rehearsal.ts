@@ -2,7 +2,7 @@ import {
   rehearsalConfigSchema,
   type RehearsalState,
   type RehearsalScenario,
-} from "@26/shared";
+} from "@byoq/shared";
 import {
   advance,
   pause,

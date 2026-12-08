@@ -5,7 +5,7 @@ import {
   customPresentationIds,
   type LobbySnapshot,
   type PlaySnapshot,
-} from "@26/shared";
+} from "@byoq/shared";
 import { GuestPlay } from "../guest-play";
 import { StagePlay } from "../stage-play";
 import { previewQuestions, previewReveal } from "./preview/fixtures";

@@ -2,7 +2,7 @@ import { env, evictDurableObject, runInDurableObject } from "cloudflare:test";
 import { expect, it } from "vitest";
 import { withClientApiQuery } from "./client-api-key.ts";
 import { mapGuessQuestion, toPlayable } from "../src/questions/authoring.ts";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { writeRoundState } from "../src/questions/round-state.ts";
 
 it("locks map pins once, replays receipts, restores a pin after eviction and reveals the location only after scoring", async () => {
@@ -62,7 +62,7 @@ it("locks map pins once, replays receipts, restores a pin after eviction and rev
     });
   await runInDurableObject(room, (_instance, state) => {
     const version = "birthday-map-fixture";
-    writeRoundState(state.storage.sql, "__pack", "birthday-script", {
+    writeRoundState(state.storage.sql, "__pack", "party-script", {
       version,
       questions: [question],
       revision: 0,
@@ -89,7 +89,7 @@ it("locks map pins once, replays receipts, restores a pin after eviction and rev
           Upgrade: "websocket",
           Connection: "Upgrade",
           Origin: "http://example.com",
-          Cookie: `26_guest=${guest.gameId}.${guest.playerId}.${guest.secret}`,
+          Cookie: `byoq_guest=${guest.gameId}.${guest.playerId}.${guest.secret}`,
         },
       },
     ),
@@ -126,7 +126,7 @@ it("locks map pins once, replays receipts, restores a pin after eviction and rev
         headers: {
           Upgrade: "websocket",
           Origin: "http://example.com",
-          Cookie: `26_room_presentation=${made.result.presentation.credentialId}.${made.result.presentation.secret}`,
+          Cookie: `byoq_room_presentation=${made.result.presentation.credentialId}.${made.result.presentation.secret}`,
         },
       },
     ),

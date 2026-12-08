@@ -5,8 +5,8 @@ import { themes, type ThemeId } from "./themes";
 
 describe("theme skins", () => {
   it("keeps 26 basic on the plain chrome", () => {
-    expect(skinFor("26-basic")).toEqual(plainSkin);
-    applyTheme("26-basic");
+    expect(skinFor("byoq-basic")).toEqual(plainSkin);
+    applyTheme("byoq-basic");
     expect(document.documentElement.dataset.skin).toBe("plain");
     expect(document.documentElement.dataset.ground).toBe("flat");
     expect(document.documentElement.dataset.shape).toBe("round");
@@ -38,7 +38,7 @@ describe("theme skins", () => {
       shape: "ticket",
       mark: "spoon",
     });
-    expect(skinFor("gta-vi-vice-birthday")).toMatchObject({
+    expect(skinFor("gta-vi-vice-night")).toMatchObject({
       ground: "sunset",
       shape: "cut",
       mark: "skyline",
@@ -49,7 +49,7 @@ describe("theme skins", () => {
     const ids = Object.keys(themes) as ThemeId[];
     expect(skinnedThemeIds).toHaveLength(ids.length - 1);
     for (const id of ids) {
-      if (id === "26-basic") {
+      if (id === "byoq-basic") {
         expect(skinFor(id).id).toBe("plain");
       } else {
         expect(skinnedThemeIds).toContain(id);
@@ -61,12 +61,12 @@ describe("theme skins", () => {
       ground: "horizon",
       mark: "sun",
     });
-    expect(skinFor("wallington-grammar-school-arc").ground).toBe("ruled");
+    expect(skinFor("grammar-school-arc").ground).toBe("ruled");
     expect(skinFor("fratton-park-matchday-shift")).toMatchObject({
       ground: "floodlight",
       mark: "beam",
     });
-    expect(skinFor("26-karat")).toMatchObject({ ground: "foil", mark: "star" });
+    expect(skinFor("gold-karat")).toMatchObject({ ground: "foil", mark: "star" });
     expect(skinFor("friendly-sabotage").ground).toBe("tape");
     expect(skinFor("nissan-leaf")).toMatchObject({
       ground: "charge",
@@ -81,12 +81,12 @@ describe("theme skins", () => {
     expect(skinFor("the-velvet-room").finish).toBe("glass");
     expect(skinFor("persona-5-take-your-time").finish).toBe("cartoon");
     expect(skinFor("fratton-park-matchday-shift").finish).toBe("realistic");
-    expect(skinFor("humza-os").finish).toBe("minimal");
-    expect(skinFor("26-karat").finish).toBe("extravagant");
-    expect(skinFor("wallington-grammar-school-arc").finish).toBe("solid");
-    expect(skinFor("humza-os").motif).toBe("none");
+    expect(skinFor("host-os").finish).toBe("minimal");
+    expect(skinFor("gold-karat").finish).toBe("extravagant");
+    expect(skinFor("grammar-school-arc").finish).toBe("solid");
+    expect(skinFor("host-os").motif).toBe("none");
     expect(skinFor("nissan-leaf")).toMatchObject({ motif: "crest", icon: "nissan" });
-    expect(skinFor("26-karat")).toMatchObject({ motif: "scatter", icon: "star" });
+    expect(skinFor("gold-karat")).toMatchObject({ motif: "scatter", icon: "star" });
     expect(skinFor("persona-5-take-your-time")).toMatchObject({
       motif: "bleed",
       icon: "mask",
@@ -94,8 +94,8 @@ describe("theme skins", () => {
   });
 
   it("writes the skin onto the document when a trial theme is chosen", () => {
-    applyTheme("gta-vi-vice-birthday");
-    expect(document.documentElement.dataset.theme).toBe("gta-vi-vice-birthday");
+    applyTheme("gta-vi-vice-night");
+    expect(document.documentElement.dataset.theme).toBe("gta-vi-vice-night");
     expect(document.documentElement.dataset.skin).toBe("vice");
     expect(document.documentElement.dataset.ground).toBe("sunset");
     expect(document.documentElement.dataset.shape).toBe("cut");

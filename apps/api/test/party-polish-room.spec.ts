@@ -4,7 +4,7 @@ import { payloadDigest } from "../src/room/digest.ts";
 import { createSqlStore } from "../src/room/sql-store.ts";
 import { advance, onAlarm, type GameStore } from "../src/room/lifecycle.ts";
 import { toPlayable } from "../src/questions/authoring.ts";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
 import type { Question } from "../src/questions/definition.ts";
 import { acceptTypedAnswer, typedScores, typedReveal } from "../src/questions/typed.ts";
 import { acceptEstimate, sliderScores, sliderReveal } from "../src/questions/slider.ts";
@@ -23,7 +23,7 @@ import { readRoundState } from "../src/questions/round-state.ts";
 import type { PartyVoteFlow } from "../../../packages/shared/src/party-scoring.ts";
 
 function question(id: string): Question {
-  const q = toPlayable(birthdayPack.catalogue.find((q) => q.id === id));
+  const q = toPlayable(examplePack.catalogue.find((q) => q.id === id));
   if (!q) throw new Error(`${id} must be ready`);
   return q;
 }
@@ -152,14 +152,14 @@ it("persists password matches, scores ties once and freezes the result across ev
 
 it("persists exact-set choices and rejects forged, duplicate or paused submissions", async () => {
   const { stub, players } = await setup();
-  const q = question("christianity-branches");
+  const q = question("true-fruits");
   if (q.kind !== "choice" || q.outcome.kind !== "multiple")
     throw new Error("Multiple round");
   const now = Date.now();
   await runInDurableObject(stub, (_instance, state) => {
     const sql = state.storage.sql,
       store = collect(sql, q, now);
-    expect(checkedChoices(q, '["ranters","ranters"]')).toBeNull();
+    expect(checkedChoices(q, '["apple","apple"]')).toBeNull();
     expect(checkedChoices(q, '["forged"]')).toBeNull();
     expect(checkedChoices(q, "bad-json")).toBeNull();
     store.writeRoom({ ...store.readRoom(), paused: true });
@@ -174,7 +174,7 @@ it("persists exact-set choices and rejects forged, duplicate or paused submissio
       ).ok,
     ).toBe(false);
     store.writeRoom({ ...store.readRoom(), paused: false });
-    const body = '["ranters","muggletonians","the-jumpers"]';
+    const body = '["apple","banana","cherry"]';
     expect(acceptMultiple(sql, store, players[0]!, body, now, q).ok).toBe(true);
     expect(acceptMultiple(sql, store, players[0]!, body, now, q).ok).toBe(false);
     const row = sql
@@ -188,7 +188,7 @@ it("persists exact-set choices and rejects forged, duplicate or paused submissio
       }).points,
     ).toBe(100);
     expect(
-      pointsFor(q, { optionId: "ranters", receivedAt: now, deadlineAt: now + 20_000 })
+      pointsFor(q, { optionId: "apple", receivedAt: now, deadlineAt: now + 20_000 })
         .points,
     ).toBe(0);
     expect(
@@ -208,7 +208,7 @@ it("persists exact-set choices and rejects forged, duplicate or paused submissio
 });
 
 it("awards only the highest underbid and freezes consensus across later revocations", async () => {
-  for (const id of ["guess-tab-soho-pint", "dial-pop-culture"]) {
+  for (const id of ["underbid-price", "room-median"]) {
     const { stub, players } = await setup();
     const q = question(id);
     if (q.kind !== "slider") throw new Error("Estimate round");
@@ -246,7 +246,7 @@ it("awards only the highest underbid and freezes consensus across later revocati
   }
 });
 
-it.each(["dating-exit-excuse", "heathrow-search-query", "apology-video-auction"])(
+it.each(["knockout-caption"])(
   "%s persists successive ballots and rejects stale epochs after recovery",
   async (id) => {
     const { stub, players } = await setup();
@@ -290,7 +290,7 @@ it.each(["dating-exit-excuse", "heathrow-search-query", "apology-video-auction"]
         expect(view.ballot.instruction).toBe(
           `${q.flow.pick ?? "Pick the winner of this match."} No self-votes. Ties use the frozen random draw.`,
         );
-        if (q.id !== "heathrow-search-query")
+        if (q.id !== "knockout-caption")
           expect(view.ballot.instruction).not.toMatch(/search/i);
         expect(
           ballotPlayFields(
@@ -397,27 +397,24 @@ it.each(["dating-exit-excuse", "heathrow-search-query", "apology-video-auction"]
 
 it("scores partial multi-select choices across exact, one-right, and decoy picks", async () => {
   const { stub, players } = await setup();
-  const q = question("humza-ethnicity");
+  const q = question("prime-picks");
   if (q.kind !== "choice" || q.outcome.kind !== "multiple") {
-    throw new Error("Expected humza-ethnicity multiple round");
+    throw new Error("Expected prime-picks multiple round");
   }
   const now = Date.now();
   await runInDurableObject(stub, (_instance, state) => {
     const sql = state.storage.sql;
     const store = collect(sql, q, now);
-    expect(
-      acceptMultiple(sql, store, players[0]!, '["pakistan","tanzania"]', now, q).ok,
-    ).toBe(true);
-    expect(acceptMultiple(sql, store, players[1]!, '["pakistan"]', now, q).ok).toBe(
+    expect(acceptMultiple(sql, store, players[0]!, '["two","three"]', now, q).ok).toBe(
       true,
     );
+    expect(acceptMultiple(sql, store, players[1]!, '["two"]', now, q).ok).toBe(true);
     expect(
-      acceptMultiple(sql, store, players[2]!, '["pakistan","tanzania","india"]', now, q)
-        .ok,
+      acceptMultiple(sql, store, players[2]!, '["two","three","four"]', now, q).ok,
     ).toBe(true);
-    expect(
-      acceptMultiple(sql, store, players[3]!, '["pakistan","india"]', now, q).ok,
-    ).toBe(true);
+    expect(acceptMultiple(sql, store, players[3]!, '["two","four"]', now, q).ok).toBe(
+      true,
+    );
     const rows = sql
       .exec<{ player_id: string; option_id: string }>(
         "SELECT player_id, option_id FROM choice_answer WHERE question_id = ?",

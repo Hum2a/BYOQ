@@ -4,9 +4,9 @@ test("both original-name questions rehearse privately in the existing case-file 
   page,
 }) => {
   test.setTimeout(120_000);
-  await page.goto("/admin/phone-preview/birthday-draft/real-name-vin-diesel");
+  await page.goto("/admin/phone-preview/example-draft/real-name-vin-diesel");
   await page.getByRole("link", { name: "Admin sign in →" }).click();
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -21,13 +21,13 @@ test("both original-name questions rehearse privately in the existing case-file 
     ["real-name-vin-diesel", "Vin Diesel"],
     ["real-name-jamie-foxx", "Jamie Foxx"],
   ] as const) {
-    await page.goto(`/admin/phone-preview/birthday-draft/${id}`);
+    await page.goto(`/admin/phone-preview/example-draft/${id}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       `What was their original name? ${subject}`,
     );
     await expect(page.locator(".dossier-fields dd").first()).toHaveText(subject);
     const payload = await page.request.get(
-      `/api/admin/content/birthday-draft/questions/${id}/preview`,
+      `/api/admin/content/example-draft/questions/${id}/preview`,
     );
     const body = await payload.json();
     expect(body.question).toMatchObject({
@@ -46,9 +46,9 @@ test("both original-name questions rehearse privately in the existing case-file 
         await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
       ).toBe(false);
     }
-    await page.goto(`/admin/phone-preview/birthday-draft/${id}?phase=prompt`);
+    await page.goto(`/admin/phone-preview/example-draft/${id}?phase=prompt`);
     await expect(field).toBeDisabled();
-    await page.goto(`/admin/phone-preview/birthday-draft/${id}?phase=collect`);
+    await page.goto(`/admin/phone-preview/example-draft/${id}?phase=collect`);
     await page.getByRole("button", { name: "Pause preview" }).click();
     await expect(field).toBeDisabled();
     await page.getByRole("button", { name: "Resume preview" }).click();

@@ -1,4 +1,4 @@
-import type { VoterDisplayMode } from "@26/shared";
+import type { VoterDisplayMode } from "@byoq/shared";
 import type { RoomClock, RoomPhase } from "../room/lifecycle.ts";
 import type { ChoiceQuestion } from "./definition.ts";
 

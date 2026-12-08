@@ -1,5 +1,5 @@
 import { useState, type ReactElement } from "react";
-import type { DriverStyle, LobbyDriver } from "@26/shared";
+import type { DriverStyle, LobbyDriver } from "@byoq/shared";
 import { evictMediaUrl, useCachedMediaSrc } from "../media/media-cache";
 import { driverFaceUrl } from "./driver-face";
 import "./driver.css";

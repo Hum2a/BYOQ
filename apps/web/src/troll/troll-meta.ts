@@ -1,4 +1,4 @@
-import type { TrollKindName } from "@26/shared";
+import type { TrollKindName } from "@byoq/shared";
 import type { IconifyIcon } from "@iconify/react/dist/offline";
 import smartphone from "@iconify-icons/lucide/smartphone";
 import shuffle from "@iconify-icons/lucide/shuffle";
@@ -135,7 +135,7 @@ export const trollMeta: Record<TrollKindName, TrollMeta> = {
     icon: bell,
     blurb: "Endless fake notifications.",
   },
-  confetti: { group: "chaos", icon: partyPopper, blurb: "A birthday confetti blast." },
+  confetti: { group: "chaos", icon: partyPopper, blurb: "A confetti blast." },
   dvd: { group: "chaos", icon: disc, blurb: "Catch the bouncing logo." },
   "screen-recording": {
     group: "chaos",

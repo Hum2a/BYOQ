@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { adminFeatures, featurePath, roomFeatures } from "./features";
 import { KartLobbyCreate } from "./kart-lobby-create";
-import type { AdminRoomList, LobbySnapshot } from "@26/shared";
+import type { AdminRoomList, LobbySnapshot } from "@byoq/shared";
 import {
   Button,
   ConfirmDialog,

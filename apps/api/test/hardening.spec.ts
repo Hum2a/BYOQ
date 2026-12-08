@@ -304,7 +304,7 @@ describe("failure and access hardening", () => {
           headers: {
             Upgrade: "websocket",
             Origin: "http://example.com",
-            Cookie: `26_room_presentation=${created.presentation.credentialId}.${created.presentation.secret}`,
+            Cookie: `byoq_room_presentation=${created.presentation.credentialId}.${created.presentation.secret}`,
           },
         },
       ),
@@ -480,7 +480,7 @@ function control(created: Awaited<ReturnType<typeof createRoom>>) {
 }
 
 function guestCookie(joined: { gameId: string; playerId: string; secret: string }) {
-  return `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
+  return `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
 }
 
 function socketRequest(gameId: string, cookie: string, role: string): Request {

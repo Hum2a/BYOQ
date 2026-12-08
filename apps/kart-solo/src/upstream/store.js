@@ -1,4 +1,4 @@
-import { createKartPowers, defaultCourseSettings } from "@26/shared";
+import { createKartPowers, defaultCourseSettings } from "@byoq/shared";
 // Adapted from mario-kart-js 0f7a430. See UPSTREAM.md and THIRD_PARTY_NOTICES.md.
 import { create } from "zustand";
 import {
@@ -21,10 +21,10 @@ export const useGameStore = create((set) => ({
   soloHandling: "slide-v1",
   soloMode: "free",
   soloBots: 0,
-  soloStandings: /** @type {import('@26/shared').PracticeStanding[]} */ ([]),
+  soloStandings: /** @type {import('@byoq/shared').PracticeStanding[]} */ ([]),
   soloSlipstream: /** @type {"charging" | "active" | undefined} */ (undefined),
   soloItemsEnabled: true,
-  soloTrial: /** @type {import('@26/shared').KartTrial | null} */ (null),
+  soloTrial: /** @type {import('@byoq/shared').KartTrial | null} */ (null),
   soloRecords: records.data,
   soloRecordNotice: records.notice,
   soloStunMs: 0,

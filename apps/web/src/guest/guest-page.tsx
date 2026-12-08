@@ -9,7 +9,7 @@ import {
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
-import type { GuestSession, LobbySnapshot, MapPin } from "@26/shared";
+import type { GuestSession, LobbySnapshot, MapPin } from "@byoq/shared";
 import {
   Button,
   Dialog,
@@ -46,7 +46,7 @@ import { ReconnectBanner } from "../live/ReconnectBanner";
 import { deadlinePassed } from "../live/server-clock";
 import { usePreloadQuestion } from "../play/preload";
 import { DriverPicker } from "../kart/DriverPicker";
-import type { DriverStyle } from "@26/shared";
+import type { DriverStyle } from "@byoq/shared";
 import { PhoneShell, type PhoneTab } from "./phone-shell";
 import { PhoneTimer } from "./phone-timer";
 import { RanksTab } from "./ranks-tab";
@@ -1214,7 +1214,7 @@ function TransferPhone({
           >
             <TextField
               label="Transfer code"
-              hint="Humza can read you a one-use code if you change phones."
+              hint="The host can read you a one-use code if you change phones."
               value={code}
               onChange={(event) => onCode(event.target.value)}
               autoComplete="off"

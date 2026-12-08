@@ -1,6 +1,6 @@
-import { kartLookPresets } from "@26/shared";
+import { kartLookPresets } from "@byoq/shared";
 import { expect, it } from "vitest";
-import { defaultKartVfxPreset } from "@26/shared";
+import { defaultKartVfxPreset } from "@byoq/shared";
 it("allows metadata-only updates to preserve a face but requires explicit null to clear it", () => {
   const metadata = {
     kind: practicePresentationKind,

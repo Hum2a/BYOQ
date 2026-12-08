@@ -6,7 +6,7 @@ import {
   readFreshKartEvents,
   type KartVfxKind,
   type KartPresentation,
-} from "@26/shared";
+} from "@byoq/shared";
 import type { GraphicsTier } from "./graphics";
 
 export type VfxTone = "accent" | "highlight" | "muted" | "ink";

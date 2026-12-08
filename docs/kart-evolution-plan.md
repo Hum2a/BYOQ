@@ -8,13 +8,13 @@ Implementation was subsequently approved in chat, including automatic continuati
 
 ## What we are building
 
-Evolve The 26 Grand Prix into a complete arcade kart experience: detailed vehicles and drivers, layered drift/exhaust/terrain effects, a convincing environment, visible opponents, reliable controls, proper time trials, a wider item set and a broadcast-quality projector view. Keep the birthday game easy to operate and capable of hosting its existing 80-player race.
+Evolve The kart circuit into a complete arcade kart experience: detailed vehicles and drivers, layered drift/exhaust/terrain effects, a convincing environment, visible opponents, reliable controls, proper time trials, a wider item set and a broadcast-quality projector view. Keep the party pack easy to operate and capable of hosting its existing 80-player race.
 
 “Everything” means a disposition for every feature in the upstream source, our imported fork and their written roadmaps. A disposition can be retain, port, finish, adapt to the party architecture, or replace an upstream supporting system with the equivalent we already own. It does not mean installing every dependency or importing a second multiplayer backend. Features mentioned only on a wishlist are explicitly new work.
 
 The final result has three related experiences:
 
-- **Party race:** guests race on phones in an existing room; Humza manages it and Baseer presents. Default remains one lap, three minutes, quiz-seeded grid, existing points and ghost karts.
+- **Party race:** guests race on phones in an existing room; the host manages it and the presenter presents. Default remains one lap, three minutes, quiz-seeded grid, existing points and ghost karts.
 - **Practice and time trial:** solo free driving, validated laps, best times, controls help and all applicable features, using the existing practice adapter. No party scores or guest accounts.
 - **Admin rehearsal and broadcast:** try every interaction without guests, manage the live race and choose a safe projector presentation.
 

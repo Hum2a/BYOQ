@@ -1,5 +1,5 @@
 import { KartIngressCache, type KartIngressClock } from "./kart/kart-ingress.ts";
-import { kartRaceRecap } from "@26/shared";
+import { kartRaceRecap } from "@byoq/shared";
 import {
   kartRehearsalVersion,
   requirePlayable as requireKartRehearsal,
@@ -42,7 +42,7 @@ import {
   readKartLobby,
 } from "./kart/kart-lobby.ts";
 import { writeRoundState } from "../questions/round-state.ts";
-import { freezeBirthdayOrder } from "../questions/birthday-order.ts";
+import { freezePartyOrder } from "../questions/party-order.ts";
 import { DurableObject } from "cloudflare:workers";
 import { createRealtimeMeter } from "./realtime-meter.ts";
 import { photoBiasDetails, photoBiasState, roughPhoto } from "../media/photo-bias.ts";
@@ -55,7 +55,7 @@ import {
   rehearsalOutage,
   isRehearsalPhone,
 } from "../developer/rehearsal.ts";
-import { rehearsalConfigSchema } from "@26/shared";
+import { rehearsalConfigSchema } from "@byoq/shared";
 import { adminPlayerRows } from "./admin-players.ts";
 import {
   guestSessionSchema,
@@ -75,14 +75,14 @@ import {
   takeToken,
   telemetryRateLimit,
   timeRateLimit,
-} from "@26/shared";
+} from "@byoq/shared";
 import {
   readCredentialCookie,
   readGuestCookie,
   sameOriginRejection,
 } from "../credentials/cookies.ts";
 import { rejectUnlessClientApiKey } from "../security/client-api-key.ts";
-import type { RoomCredentialRole, TrollKindName } from "@26/shared";
+import type { RoomCredentialRole, TrollKindName } from "@byoq/shared";
 import {
   createCredentialSecret,
   credentialLifetimeMs,
@@ -280,7 +280,7 @@ import {
   sqliteDelivery,
   sqliteOutbox,
 } from "../results/sqlite-delivery.ts";
-import type { PersonalResults, PublicResults } from "@26/shared";
+import type { PersonalResults, PublicResults } from "@byoq/shared";
 import {
   acceptTroll,
   displayNickname,
@@ -554,12 +554,7 @@ export class PartyRoom extends DurableObject<Env> {
           input.now,
         );
         if (kartScript) {
-          writeRoundState(
-            this.ctx.storage.sql,
-            "__pack",
-            "birthday-script",
-            kartScript,
-          );
+          writeRoundState(this.ctx.storage.sql, "__pack", "party-script", kartScript);
           writeRoundState(this.ctx.storage.sql, "__room", "kart-lobby", {
             createdAt: now.getTime(),
           });
@@ -1645,7 +1640,7 @@ export class PartyRoom extends DurableObject<Env> {
               )
               .toArray().length > 0;
           if (!active) throw new Error("Presenter access has ended.");
-          if (current.paused) throw new Error("Humza has paused the room.");
+          if (current.paused) throw new Error("The host has paused the room.");
           if (current.phaseGeneration !== input.expectedPhaseGeneration)
             throw new Error("The room has already moved. Check the current cue.");
           if (!advance(store, input.nowMs))
@@ -1668,7 +1663,7 @@ export class PartyRoom extends DurableObject<Env> {
     );
   }
 
-  async startBirthday(input: {
+  async startParty(input: {
     credentialId: string;
     secret: string;
     requestId: string;
@@ -1681,11 +1676,11 @@ export class PartyRoom extends DurableObject<Env> {
     );
     if (!allowed.ok) return allowed;
     if (this.readReceipt("control", input.requestId))
-      return this.phaseCommand(input.requestId, { action: "start-birthday" }, () => {});
-    const order = await this.env.ROOM_CODE_REGISTRY.getByName("codes").birthdayOrder();
+      return this.phaseCommand(input.requestId, { action: "start-party" }, () => {});
+    const order = await this.env.ROOM_CODE_REGISTRY.getByName("codes").partyOrder();
     let script;
     try {
-      script = await freezeBirthdayOrder(order);
+      script = await freezePartyOrder(order);
     } catch (error) {
       return {
         ok: false,
@@ -1693,15 +1688,15 @@ export class PartyRoom extends DurableObject<Env> {
         message:
           error instanceof Error
             ? error.message
-            : "The birthday running order is unavailable.",
+            : "The party running order is unavailable.",
       };
     }
-    return this.phaseCommand(input.requestId, { action: "start-birthday" }, (sql) => {
+    return this.phaseCommand(input.requestId, { action: "start-party" }, (sql) => {
       if (createSqlStore(sql).readRoom().phase !== "lobby")
         throw new Error("This game has already started.");
       if (developerDetails(sql).bots.length > 0)
-        throw new Error("Remove rehearsal bots before starting the birthday game.");
-      writeRoundState(sql, "__pack", "birthday-script", script);
+        throw new Error("Remove rehearsal bots before starting the party pack.");
+      writeRoundState(sql, "__pack", "party-script", script);
       sql.exec(
         "UPDATE room SET question_set_version = ?, scoring_version = ?, opening = 'done'",
         script.version,
@@ -2120,7 +2115,7 @@ export class PartyRoom extends DurableObject<Env> {
       payload.rehearsalConfig = JSON.stringify(input.rehearsalConfig);
     if (input.questionIndex !== undefined) payload.questionIndex = input.questionIndex;
     if (input.scenario !== undefined) payload.scenario = String(input.scenario);
-    let rehearsalScript: Awaited<ReturnType<typeof freezeBirthdayOrder>> | undefined;
+    let rehearsalScript: Awaited<ReturnType<typeof freezePartyOrder>> | undefined;
     if (
       input.action === "developer-configure" &&
       !readRehearsal(this.ctx.storage.sql)
@@ -2132,16 +2127,16 @@ export class PartyRoom extends DurableObject<Env> {
           error: "invalid",
           message: "Choose valid rehearsal settings.",
         };
-      if (parsed.data.pack === "birthday") {
+      if (parsed.data.pack === "example") {
         try {
-          rehearsalScript = await freezeBirthdayOrder(
-            await this.env.ROOM_CODE_REGISTRY.getByName("codes").birthdayOrder(),
+          rehearsalScript = await freezePartyOrder(
+            await this.env.ROOM_CODE_REGISTRY.getByName("codes").partyOrder(),
           );
         } catch {
           return {
             ok: false,
             error: "invalid",
-            message: "The birthday pack is not ready for rehearsal.",
+            message: "The party pack is not ready for rehearsal.",
           };
         }
       }
@@ -2230,7 +2225,7 @@ export class PartyRoom extends DurableObject<Env> {
         appliedNew = true;
         if (input.action === "developer-configure" && !readRehearsal(sql)) {
           if (rehearsalScript)
-            writeRoundState(sql, "__pack", "birthday-script", rehearsalScript);
+            writeRoundState(sql, "__pack", "party-script", rehearsalScript);
           sql.exec(
             `UPDATE room SET question_set_version=?,scoring_version=?`,
             rehearsalScript?.version ?? demoQuestionSetVersion,
@@ -3433,7 +3428,7 @@ export class PartyRoom extends DurableObject<Env> {
         assertRoomNotSaved(sql, String(payload.action));
         if (
           readRehearsal(sql) &&
-          ["start-demo", "start-birthday", "start-kart-rehearsal"].includes(
+          ["start-demo", "start-party", "start-kart-rehearsal"].includes(
             String(payload.action),
           )
         )
@@ -5136,7 +5131,7 @@ export class PartyRoom extends DurableObject<Env> {
           socket,
           attachment,
           frames.full.presentation?.version === 3,
-          frames.full.trackId === "26-park-v1" ||
+          frames.full.trackId === "park-v1" ||
             (attachment.role === "control" &&
               readKartLobby(this.ctx.storage.sql)?.trackId !== undefined),
         )
@@ -5332,9 +5327,9 @@ export class PartyRoom extends DurableObject<Env> {
         ws,
         attachment,
         snapshot.play?.kart?.presentation?.version === 3,
-        snapshot.play?.kart?.trackId === "26-park-v1" ||
+        snapshot.play?.kart?.trackId === "park-v1" ||
           (snapshot.play?.question.kind === "kart" &&
-            snapshot.play.question.trackId === "26-park-v1") ||
+            snapshot.play.question.trackId === "park-v1") ||
           (attachment.role === "control" && snapshot.kartLobby?.trackId !== undefined),
       )
     )
@@ -5463,7 +5458,7 @@ export class PartyRoom extends DurableObject<Env> {
     }
     const message =
       attachment.role === "presenter"
-        ? "Presenter access ended. Ask Humza for a new code."
+        ? "Presenter access ended. Ask the host for a new code."
         : "Room access expired or changed. Reopen the room from admin.";
     this.send(ws, { kind: "replaced", scope: "private", message });
     ws.close(4000, message);

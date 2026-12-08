@@ -1,4 +1,4 @@
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { phaseLabel } from "./phase-label";
 
 const nameCap = 24;

@@ -3,7 +3,7 @@ import {
   screenGroupVersion,
   widerScreenShortEdge,
   type StatCard,
-} from "@26/shared";
+} from "@byoq/shared";
 
 export type ClientClass = "guest" | "synthetic" | "test" | "host";
 

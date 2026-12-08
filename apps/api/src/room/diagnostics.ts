@@ -1,5 +1,5 @@
 import { createSqlStore } from "./sql-store.ts";
-import { roomDiagnosticsSchema, type RoomDiagnostics } from "@26/shared";
+import { roomDiagnosticsSchema, type RoomDiagnostics } from "@byoq/shared";
 import { questionFor } from "../questions/registry.ts";
 import { recentScriptErrors } from "../device/store.ts";
 

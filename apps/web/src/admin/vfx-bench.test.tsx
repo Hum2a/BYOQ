@@ -5,7 +5,7 @@ import {
   projectKartRace,
   defaultKartVfxPreset,
   kartVfxPresetSchema,
-} from "@26/shared";
+} from "@byoq/shared";
 vi.mock("./sections-api", () => ({ readKartPreview: vi.fn() }));
 vi.mock("../kart/SoloPracticeFrame", () => ({
   SoloPracticeFrame: ({

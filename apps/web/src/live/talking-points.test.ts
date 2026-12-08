@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { talkingPoints } from "./talking-points";
 
 const amina = "00000000-0000-4000-8000-000000000001";
@@ -60,7 +60,7 @@ function snapshot(extra: Partial<LobbySnapshot> = {}): LobbySnapshot {
       attributions: null,
       explanation: null,
     },
-    nextQuestion: { title: "Ed or Humza?", kind: "rank" },
+    nextQuestion: { title: "Who said it?", kind: "rank" },
     adminPlayers: [
       {
         playerId: amina,
@@ -118,7 +118,7 @@ describe("talkingPoints", () => {
   it("names the round, who is still thinking, the top three and the closest race", () => {
     const points = talkingPoints(snapshot());
     expect(points.roundLine).toBe("Round 4 of 12");
-    expect(points.nextLine).toBe("Coming up: Ed or Humza?");
+    expect(points.nextLine).toBe("Coming up: Who said it?");
     expect(points.phaseLine).toBe("Answers open");
     expect(points.answeredLine).toBe("1 of 2 answered");
     expect(points.waiting.map((guest) => guest.nickname)).toEqual(["Sam"]);

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeEach, expect, it, vi } from "vitest";
-import { publicQuestionSchema, type AdminQuestionPreview } from "@26/shared";
+import { publicQuestionSchema, type AdminQuestionPreview } from "@byoq/shared";
 import { QuestionStagePreview } from "./question-stage-preview";
 import { rehearsalPlay } from "./question-rehearsal";
 import { readQuestionPreview } from "./sections-api";

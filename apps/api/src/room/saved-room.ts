@@ -1,4 +1,4 @@
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { voidPairingCode } from "../credentials/pairing.ts";
 import { readRoundState, writeRoundState } from "../questions/round-state.ts";
 import { changeAdmission } from "./admission.ts";

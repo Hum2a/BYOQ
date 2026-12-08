@@ -11,15 +11,15 @@ it("hosts the isolated engine on this site without requiring room credentials", 
   expect(document.title).toBe("26 · Solo kart practice");
 });
 it("links kart rehearsal to playable solo practice without changing its preview contract", () => {
-  render(<PhonePreviewPanel version="birthday-draft" questionId="kart-sprint" />);
+  render(<PhonePreviewPanel version="example-draft" questionId="kart-sprint" />);
   const link = screen.getByRole("link", { name: "Play standalone kart ↗" });
   expect(link.getAttribute("href")).toBe("/kart");
   expect(link.getAttribute("target")).toBe("_blank");
   expect(screen.getByTitle("Interactive phone preview").getAttribute("src")).toContain(
-    "/admin/phone-preview/birthday-draft/kart-sprint",
+    "/admin/phone-preview/example-draft/kart-sprint",
   );
 });
 it("keeps solo kart out of other question rehearsals", () => {
-  render(<PhonePreviewPanel version="birthday-draft" questionId="favourite-pokemon" />);
+  render(<PhonePreviewPanel version="example-draft" questionId="favourite-pokemon" />);
   expect(screen.queryByRole("link", { name: "Play standalone kart ↗" })).toBeNull();
 });

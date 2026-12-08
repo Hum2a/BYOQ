@@ -93,14 +93,14 @@ export async function measureDist(distRoot) {
     html = await readFile(htmlPath, "utf8");
   } catch (error) {
     if (error && error.code === "ENOENT") {
-      throw new Error(`${htmlPath} is missing. Run npm run build -w @26/web first.`);
+      throw new Error(`${htmlPath} is missing. Run npm run build -w @byoq/web first.`);
     }
     throw error;
   }
   const assetsRoot = path.join(distRoot, "assets");
   const walked = await walk(assetsRoot);
   if (walked.missing) {
-    throw new Error(`${assetsRoot} is missing. Run npm run build -w @26/web first.`);
+    throw new Error(`${assetsRoot} is missing. Run npm run build -w @byoq/web first.`);
   }
   const files = [];
   for (const filePath of walked.files) {

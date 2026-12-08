@@ -83,11 +83,11 @@ if (tool === "NPM" && args[0] === "run") {
     log("BUILD " + target);
     const production = target === "production";
     const config = {
-      name: production ? "26-humza-website" : "26-humza-website-staging",
+      name: production ? "byoq" : "byoq-staging",
       targetEnvironment: target,
       routes: [
         {
-          pattern: production ? "26.humza.website" : "26-staging.humza.website",
+          pattern: production ? "byoq.example.com" : "byoq-staging.example.com",
           custom_domain: true,
         },
       ],
@@ -472,8 +472,8 @@ describe("release.ts validation and approved deploys with fakes", () => {
     assert.deepEqual(loggedCommands(result.log, "NPM"), ["run build"]);
     assert.deepEqual(loggedCommands(result.log, "BUILD"), ["staging"]);
     assert.deepEqual(loggedCommands(result.log, "WRANGLER_DEPLOY"), [
-      "staging 26-humza-website-staging",
-      "production 26-humza-website",
+      "staging byoq-staging",
+      "production byoq",
     ]);
     assert.equal(loggedCommands(result.log, "NPX").length, 2);
     assert.doesNotMatch(result.log, /deploy:|release\.sh|secret bulk/);
@@ -485,7 +485,7 @@ describe("release.ts validation and approved deploys with fakes", () => {
     assert.equal(loggedCommands(result.log, "GIT").length, 2);
     assert.deepEqual(loggedCommands(result.log, "NPM"), [
       ...checkSteps,
-      "run test -w @26/api",
+      "run test -w @byoq/api",
       "run auth:migrate -- --env staging",
       "run archive:migrate -- --env staging",
       "run auth:migrate -- --env production",
@@ -494,8 +494,8 @@ describe("release.ts validation and approved deploys with fakes", () => {
     ]);
     assert.deepEqual(loggedCommands(result.log, "BUILD"), ["staging"]);
     assert.deepEqual(loggedCommands(result.log, "WRANGLER_DEPLOY"), [
-      "staging 26-humza-website-staging",
-      "production 26-humza-website",
+      "staging byoq-staging",
+      "production byoq",
     ]);
     const npx = loggedCommands(result.log, "NPX");
     assert.equal(npx.length, 2);
@@ -521,7 +521,7 @@ describe("release.ts validation and approved deploys with fakes", () => {
     assert.equal(withApi.status, 0, withApi.stderr);
     assert.deepEqual(loggedCommands(withApi.log, "NPM"), [
       ...checkSteps,
-      "run test -w @26/api",
+      "run test -w @byoq/api",
       "run build",
     ]);
   });
@@ -593,7 +593,7 @@ function releaseFixture(): Fixture {
   for (const file of ["release-support.ts", "env-files.ts"]) {
     copyFileSync(path.join(root, "scripts", file), path.join(work, "scripts", file));
   }
-  const name = "26-humza-website";
+  const name = "byoq";
   writeFileSync(
     path.join(work, "package.json"),
     `${JSON.stringify({ name, version: "0.0.5", private: true }, null, 2)}\n`,

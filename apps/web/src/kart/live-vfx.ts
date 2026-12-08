@@ -1,4 +1,4 @@
-import { defaultKartVfxPreset } from "@26/shared";
+import { defaultKartVfxPreset } from "@byoq/shared";
 const disabled = { ...defaultKartVfxPreset, enabled: false };
 /** Absent flags keep older races on their legacy presentation. Explicit off clears decoration. */
 export const liveKartVfxPreset = (enabled: boolean | undefined) =>

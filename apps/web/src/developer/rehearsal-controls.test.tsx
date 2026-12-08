@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
-import { defaultRehearsalConfig } from "@26/shared";
+import { defaultRehearsalConfig } from "@byoq/shared";
 vi.mock("../admin/rooms-api", () => ({ readAdminRoom: vi.fn() }));
 vi.mock("../live/room-socket", () => ({ openRoomSocket: vi.fn() }));
 vi.mock("../live/room-api", () => ({

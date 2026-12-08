@@ -1,4 +1,4 @@
-import { kartSprint } from "./packs/birthday/kart-sprint.ts";
+import { kartSprint } from "./packs/example/kart-sprint.ts";
 import {
   contentUnavailableMessage,
   demoQuestionSetVersion,
@@ -6,10 +6,10 @@ import {
 } from "../room/limits.ts";
 import { toPlayable } from "./authoring.ts";
 import type { PackProfile, Question, QuestionPack } from "./definition.ts";
-import { birthdayPack } from "./packs/birthday/manifest.ts";
+import { examplePack } from "./packs/example/manifest.ts";
 import { demoPack } from "./packs/demo/manifest.ts";
 import { answerWindowMs } from "./answer-window.ts";
-import type { BirthdayScript } from "./birthday-order.ts";
+import type { PartyScript } from "./party-order.ts";
 
 export type ResolvedPack = {
   packId: string;
@@ -24,7 +24,7 @@ export type ContentResolution =
   | { status: "playable"; pack: ResolvedPack }
   | { status: "unavailable"; version: string; reason: "draft" | "unknown" };
 
-export const questionPacks = [demoPack, birthdayPack] as const;
+export const questionPacks = [demoPack, examplePack] as const;
 
 const released = new Map<string, ResolvedPack>();
 const drafts = new Map<string, QuestionPack>();
@@ -121,13 +121,13 @@ export function playableQuestions(pack: QuestionPack): Question[] {
 
 export function resolveContent(
   version: string,
-  script?: BirthdayScript,
+  script?: PartyScript,
 ): ContentResolution {
   if (script && script.version === version)
     return {
       status: "playable",
       pack: {
-        packId: "birthday",
+        packId: "example",
         version,
         illustrative: false,
         profile: "party",
@@ -150,7 +150,7 @@ export function resolveContent(
 export function questionFor(room: {
   questionSetVersion: string;
   questionIndex: number;
-  questionScript?: BirthdayScript;
+  questionScript?: PartyScript;
 }): Question | undefined {
   const resolved = resolveContent(room.questionSetVersion, room.questionScript);
   if (resolved.status !== "playable") {
@@ -171,7 +171,7 @@ export function unavailableContentMessage(room: {
   phase: string;
   questionCount: number;
   questionSetVersion: string;
-  questionScript?: BirthdayScript;
+  questionScript?: PartyScript;
 }): string | undefined {
   if (room.phase === "lobby" || room.questionCount <= 0) {
     return undefined;

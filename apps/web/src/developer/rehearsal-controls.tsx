@@ -5,7 +5,7 @@ import {
   rehearsalConfigSchema,
   type RehearsalScenario,
   type RehearsalConfig,
-} from "@26/shared";
+} from "@byoq/shared";
 import { useAdminRoom } from "../admin/room-provider";
 import { Button, Disclosure } from "../ui/primitives";
 import { RehearsalFields, RehearsalSetup } from "./rehearsal-setup";

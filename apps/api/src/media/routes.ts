@@ -1,4 +1,4 @@
-import { gameIdSchema, mediaFinalSchema, mediaSlotSchema } from "@26/shared";
+import { gameIdSchema, mediaFinalSchema, mediaSlotSchema } from "@byoq/shared";
 import type { Hono } from "hono";
 import { z } from "zod";
 import { authFailure } from "../auth/http.ts";

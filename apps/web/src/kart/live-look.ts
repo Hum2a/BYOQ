@@ -1,4 +1,4 @@
-import { kartLookPresets, type KartLookName } from "@26/shared";
+import { kartLookPresets, type KartLookName } from "@byoq/shared";
 
 /** Optional cosmetics only. Old races and explicit off retain their source render. */
 export function liveKartLookPreset(name: KartLookName | undefined) {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { kartRaceRecap, projectKartRace, type LobbySnapshot } from "@26/shared";
+import { kartRaceRecap, projectKartRace, type LobbySnapshot } from "@byoq/shared";
 import { KartRecapPanel } from "../kart/KartRecapPanel";
 import KartGameWrapper from "../kart/KartGameWrapper";
 import { GuestKart } from "../kart/GuestKart";

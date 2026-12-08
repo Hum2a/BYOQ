@@ -2,8 +2,8 @@ import { env, runInDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { withClientApiQuery } from "./client-api-key.ts";
 import { toPlayable } from "../src/questions/authoring.ts";
-import { bestDressed } from "../src/questions/packs/birthday/best-dressed.ts";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
+import { bestDressed } from "../src/questions/packs/example/best-dressed.ts";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
 import { validatePack } from "../src/questions/validate.ts";
 import { adminQuestion } from "../src/room/admin-question.ts";
 import { questionPreview } from "../src/room/question-preview.ts";
@@ -17,7 +17,7 @@ function guestCookie(joined: {
   playerId: string;
   secret: string;
 }): string {
-  return `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
+  return `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
 }
 
 async function connectGuest(
@@ -79,8 +79,8 @@ function sendCommand(
 
 describe("best dressed round", () => {
   it("sits at the end of the birthday order after kart-sprint and exposes clean admin details", () => {
-    expect(birthdayPack.order.slice(-2)).toEqual(["kart-sprint", "best-dressed"]);
-    expect(validatePack(birthdayPack).filter((i) => i.level === "error")).toEqual([]);
+    expect(examplePack.order.slice(-2)).toEqual(["kart-sprint", "best-dressed"]);
+    expect(validatePack(examplePack).filter((i) => i.level === "error")).toEqual([]);
     expect(toPlayable(bestDressed)).toMatchObject({
       id: "best-dressed",
       kind: "guess",
@@ -91,7 +91,7 @@ describe("best dressed round", () => {
       points: 100,
       collectMs: 30_000,
     });
-    const detail = adminQuestion(birthdayPack, bestDressed);
+    const detail = adminQuestion(examplePack, bestDressed);
     expect(detail?.question.settings).toEqual(
       expect.arrayContaining([
         { label: "Award", value: "nominees" },
@@ -101,7 +101,7 @@ describe("best dressed round", () => {
     expect(detail?.question.answer.lines).toContain(
       "Most-voted player receives the full points; each tied winner receives the full points (not split).",
     );
-    const preview = questionPreview(birthdayPack, bestDressed);
+    const preview = questionPreview(examplePack, bestDressed);
     expect(preview.interactive).toBe(true);
     expect(preview.question).toMatchObject({
       kind: "guess",
@@ -112,8 +112,8 @@ describe("best dressed round", () => {
 
   it("lets every guest vote (including self-votes) and awards points to the most-voted nominee", async () => {
     const registry = env.ROOM_CODE_REGISTRY.getByName("codes");
-    const order = await registry.birthdayOrder();
-    const saved = await registry.updateBirthdayOrder(
+    const order = await registry.partyOrder();
+    const saved = await registry.updatePartyOrder(
       {
         requestId: crypto.randomUUID(),
         expectedRevision: order.revision,
@@ -154,7 +154,7 @@ describe("best dressed round", () => {
 
     expect(
       (
-        await stub.startBirthday({
+        await stub.startParty({
           ...control,
           requestId: crypto.randomUUID(),
           nowMs: now,

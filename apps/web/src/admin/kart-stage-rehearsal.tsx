@@ -1,5 +1,9 @@
 import { useCallback, useState } from "react";
-import { kartSpectatorView, kartStageModeSchema, type KartStageMode } from "@26/shared";
+import {
+  kartSpectatorView,
+  kartStageModeSchema,
+  type KartStageMode,
+} from "@byoq/shared";
 import KartGameWrapper from "../kart/KartGameWrapper";
 import { Button } from "../ui/primitives";
 import { EntryNotice } from "../ui/entry-frame";

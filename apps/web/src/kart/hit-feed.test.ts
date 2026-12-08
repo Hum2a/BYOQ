@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import type { KartHit, KartRaceView } from "@26/shared";
+import type { KartHit, KartRaceView } from "@byoq/shared";
 import { hitTickerLines, itemWord, selfHitCues } from "./hit-feed";
 
 function race(hits: KartHit[], self = "b"): KartRaceView {

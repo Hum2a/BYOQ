@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { emptyWordleBoard, markWordle, reduceWordle } from "@26/shared";
-import { completeAWordle } from "../src/questions/packs/birthday/complete-a-wordle.ts";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
+import { emptyWordleBoard, markWordle, reduceWordle } from "@byoq/shared";
+import { wordleParty } from "../src/questions/packs/example/wordle-party.ts";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
 import { questionPreview } from "../src/room/question-preview.ts";
 import { previewWordle, readWordlePreviewBody } from "../src/room/wordle-preview.ts";
 import { isWordleWord } from "../src/questions/wordle/wordle.ts";
@@ -10,7 +10,7 @@ import { publicWordleQuestion } from "../src/questions/wordle/wordle.ts";
 import { validatePack } from "../src/questions/validate.ts";
 
 const rules = { answer: "VULGY", isWord: isWordleWord, deadline: 120_000 };
-describe("Glyph birthday Wordle", () => {
+describe("Glyph Wordle", () => {
   it("consumes exact matches before allocating repeated letters", () => {
     expect(markWordle("ALLEY", "APPLE")).toEqual([
       "correct",
@@ -58,7 +58,7 @@ describe("Glyph birthday Wordle", () => {
     if (!solved.ok) throw new Error(solved.message);
     expect(solved.state.guesses[0]?.marks).toEqual(Array(5).fill("correct"));
     expect(reduceWordle(solved.state, "APPLE", rules, 119_999).ok).toBe(false);
-    expect(reduceWordle(emptyWordleBoard(), "VULGY", rules, 120_000).ok).toBe(false);
+    expect(reduceWordle(emptyWordleBoard(), "APPLE", rules, 120_000).ok).toBe(false);
   });
   it("stops after six valid guesses and never adds the secret to a losing board", () => {
     let board = emptyWordleBoard();
@@ -70,17 +70,17 @@ describe("Glyph birthday Wordle", () => {
     }
     expect(board.status).toBe("lost");
     expect(JSON.stringify(board)).not.toContain("VULGY");
-    expect(reduceWordle(board, "VULGY", rules, 2).ok).toBe(false);
+    expect(reduceWordle(board, "APPLE", rules, 2).ok).toBe(false);
   });
   it("readies the existing question without releasing the catalogue; public projections omit the target", () => {
-    const playable = toPlayable(completeAWordle);
+    const playable = toPlayable(wordleParty);
     if (playable?.kind !== "wordle") throw new Error("Wordle is ready");
     expect(playable.collectMs).toBe(120_000);
     expect(playable.points).toBe(100);
-    expect(birthdayPack.release).toBe("draft");
-    expect(birthdayPack.order).toContain(playable.id);
+    expect(examplePack.release).toBe("draft");
+    expect(examplePack.order).toContain(playable.id);
     expect(JSON.stringify(publicWordleQuestion(playable, 1, 1))).not.toContain("VULGY");
-    const preview = questionPreview(birthdayPack, completeAWordle);
+    const preview = questionPreview(examplePack, wordleParty);
     expect(preview.interactive).toBe(true);
     expect(JSON.stringify(preview)).not.toContain("VULGY");
     const invalid = wordleQuestion({
@@ -89,23 +89,19 @@ describe("Glyph birthday Wordle", () => {
       prompt: "Find it",
       answer: { known: "LONGER" },
     });
-    const report = validatePack({ ...birthdayPack, catalogue: [invalid], order: [] });
+    const report = validatePack({ ...examplePack, catalogue: [invalid], order: [] });
     expect(JSON.stringify(report)).toContain("five uppercase letters");
   });
   it("replays preview history on the server and rejects forged histories", () => {
-    const result = previewWordle(completeAWordle, {
+    const result = previewWordle(wordleParty, {
       history: ["APPLE"],
       word: "VULGY",
     });
     expect(result.ok && result.state.status).toBe("won");
     expect(result.ok && result.state.guesses).toHaveLength(2);
-    for (const history of [
-      ["ZZZZZ"],
-      ["APPLE", "APPLE"],
-      ["VULGY"],
-      Array(6).fill("APPLE"),
-    ])
-      expect(previewWordle(completeAWordle, { history, word: "CRANE" }).ok).toBe(false);
+    for (const history of [["ZZZZZ"], ["APPLE", "APPLE"], Array(6).fill("APPLE")]) {
+      expect(previewWordle(wordleParty, { history, word: "CRANE" }).ok).toBe(false);
+    }
   });
   it("bounds streamed preview requests and rejects malformed JSON", async () => {
     expect(

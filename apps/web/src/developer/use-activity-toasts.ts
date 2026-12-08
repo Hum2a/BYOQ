@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { RehearsalState } from "@26/shared";
+import type { RehearsalState } from "@byoq/shared";
 import { toast } from "sonner";
 import { activityToasterId } from "../ui/activity-notices";
 

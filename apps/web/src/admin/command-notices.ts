@@ -1,4 +1,4 @@
-import type { RoomPhaseName } from "@26/shared";
+import type { RoomPhaseName } from "@byoq/shared";
 import type { PlayAction } from "../live/room-api";
 
 export function playNotice(action: PlayAction, phase: RoomPhaseName): string {
@@ -30,8 +30,8 @@ export function playNotice(action: PlayAction, phase: RoomPhaseName): string {
     return "Photo bias is on. iPhone uploads get the rough display treatment; clean copies are kept.";
   if (action === "photo-bias-off")
     return "Photo bias is off. Clean photos are shown again.";
-  if (action === "start-birthday")
-    return "The birthday game has started with its saved running order.";
+  if (action === "start-party")
+    return "The party pack has started with its saved running order.";
   if (action === "kart-course-on") return "Floor boosts, ramps and sweepers are on.";
   if (action === "kart-opponents-on") return "Nearby racers are visible on phones.";
   if (action === "kart-effects-on") return "New kart effects are on.";

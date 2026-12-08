@@ -9,7 +9,7 @@ import {
   stepPracticeBots,
   stepPracticePlayerLap,
   stepSlipstream,
-} from "@26/shared";
+} from "@byoq/shared";
 import { importedSurfaceAt } from "../../../packages/shared/src/kart/kart-track.ts";
 
 it("places up to 7 bots on clear road grid slots without overlapping the player", () => {

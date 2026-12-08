@@ -3,11 +3,11 @@ import { beforeEach, expect, it, vi } from "vitest";
 vi.mock("./rooms-api", () => ({ readAdminRoom: vi.fn() }));
 vi.mock("../live/room-socket", () => ({ openRoomSocket: vi.fn() }));
 vi.mock("../live/room-api", () => ({ playRoom: vi.fn(), issueTransfer: vi.fn() }));
-import { createKartRace, projectKartRace } from "@26/shared";
+import { createKartRace, projectKartRace } from "@byoq/shared";
 import { playRoom } from "../live/room-api";
 import { setupControls, mountControls, playingFixture } from "./controls.test-support";
 import { KartCourseControls } from "./kart-course-controls";
-import { kartRaceRecap, reduceKart } from "@26/shared";
+import { kartRaceRecap, reduceKart } from "@byoq/shared";
 
 beforeEach(() => setupControls());
 it("shows the authenticated accepted recap and links to real result rehearsal", async () => {

@@ -1,4 +1,4 @@
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 
 export function guestRoundCopy(snapshot: LobbySnapshot): string {
   if (snapshot.held && snapshot.phase !== "reveal" && snapshot.phase !== "scores") {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { trollKinds } from "@26/shared";
+import { trollKinds } from "@byoq/shared";
 import { sponsorLine } from "../src/troll/engine.ts";
 import { adminTrollCatalogue } from "../src/room/admin-content.ts";
 import { applyPointTransfers, trollDefinitions } from "../src/troll/catalogue.ts";

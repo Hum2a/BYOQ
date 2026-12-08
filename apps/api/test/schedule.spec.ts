@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatPhaseClock, remainingUntil } from "@26/shared";
+import { formatPhaseClock, remainingUntil } from "@byoq/shared";
 import { isLocalApp } from "../src/room/limits.ts";
 import {
   acceptAnswer,

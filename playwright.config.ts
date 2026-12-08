@@ -12,7 +12,7 @@ export default defineConfig({
     ...devices["Desktop Chrome"],
   },
   webServer: {
-    command: "npm run preview -w @26/web",
+    command: "npm run preview -w @byoq/web",
     url: "http://localhost:4173",
     reuseExistingServer: false,
     // Explicit ephemeral local auth: no personal development database is changed.

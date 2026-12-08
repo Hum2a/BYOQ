@@ -4,9 +4,9 @@ test("three escalating trolley polls rehearse with explicit consequences on phon
   page,
 }) => {
   test.setTimeout(150_000);
-  await page.goto("/admin/phone-preview/birthday-draft/trolley-your-mum");
+  await page.goto("/admin/phone-preview/example-draft/trolley-your-mum");
   await page.getByRole("link", { name: "Admin sign in →" }).click();
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -18,13 +18,13 @@ test("three escalating trolley polls rehearse with explicit consequences on phon
     "trolley-mamdani-africa",
     "trolley-freddo-multiverse",
   ]) {
-    await page.goto(`/admin/phone-preview/birthday-draft/${id}`);
+    await page.goto(`/admin/phone-preview/example-draft/${id}`);
     const choices = page.locator(".trolley-choice");
     await expect(choices).toHaveCount(2);
     await expect(choices.first()).toContainText("Pull: save");
     await expect(choices.last()).toContainText("Leave: save");
     const payload = await page.request.get(
-      `/api/admin/content/birthday-draft/questions/${id}/preview`,
+      `/api/admin/content/example-draft/questions/${id}/preview`,
     );
     const body = await payload.json();
     expect(body.question.outcome).toBe("poll");
@@ -72,9 +72,9 @@ test("three escalating trolley polls rehearse with explicit consequences on phon
       await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
     ).toBe(false);
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`/admin/phone-preview/birthday-draft/${id}?phase=prompt`);
+    await page.goto(`/admin/phone-preview/example-draft/${id}?phase=prompt`);
     await expect(choices.first()).toBeDisabled();
-    await page.goto(`/admin/phone-preview/birthday-draft/${id}?phase=collect`);
+    await page.goto(`/admin/phone-preview/example-draft/${id}?phase=collect`);
     await page.getByRole("button", { name: "Pause preview" }).click();
     await expect(choices.last()).toBeDisabled();
     await page.getByRole("button", { name: "Resume preview" }).click();

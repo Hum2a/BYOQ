@@ -1,4 +1,4 @@
-import type { RoomPhaseName } from "@26/shared";
+import type { RoomPhaseName } from "@byoq/shared";
 
 const labels: Record<RoomPhaseName, string> = {
   lobby: "Lobby",

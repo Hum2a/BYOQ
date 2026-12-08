@@ -15,7 +15,7 @@ kart-only rooms skip the birthday phone-facts interlude.
 
 This is a real room mode available in deployed environments, separate from the
 development-only ring rehearsal. Creation freezes the existing `kart-sprint`
-question in that room, without saving or replacing the birthday running order.
+question in that room, without saving or replacing the party running order.
 The lobby cannot be switched into a quiz or developer rehearsal. Ordinary rooms
 keep their existing start options. A retry reuses the same creation request;
 reopening a room preserves its type and frozen script.
@@ -55,9 +55,9 @@ Each phone has its own playable 3D chase view, touch controls and local driver H
 
 Run `npm run dev`. Sign in, create a fresh lobby, connect a presentation screen and join from phones using its room code. In Admin → Live controls, choose **Start local kart rehearsal**. Advance through the illustrative quiz question, then the kart get-ready and prompt beats. The answering beat is the race. The server reveals the sprint podium, then the existing scores/final/podium flow continues. Pause and Resume work on the same saved scheduler. Closing/reloading a phone releases the throttle after its last input expires; reconnect restores its kart.
 
-This is an explicit local development start action. The button is development-only and the server requires `APP_ENV=local` as well as a valid control credential. Staging/production reject it. It pins `kart-rehearsal-v2` (the stored v1 fixture remains resolvable with its original wording), containing an existing illustrative quiz fixture and the kart round; it does not edit the demo version or release a birthday running order. The normal authenticated Question packs preview rehearses the controller layout only, with no room, simulation or fabricated result.
+This is an explicit local development start action. The button is development-only and the server requires `APP_ENV=local` as well as a valid control credential. Staging/production reject it. It pins `kart-rehearsal-v2` (the stored v1 fixture remains resolvable with its original wording), containing an existing illustrative quiz fixture and the kart round; it does not edit the demo version or release a party running order. The normal authenticated Question packs preview rehearses the controller layout only, with no room, simulation or fabricated result.
 
-`kart-sprint` is last in the default birthday running order. Reorder it in Admin → Question packs, then use Start birthday game in a fresh room. The room freezes that script; existing games keep their stored version.
+`kart-sprint` is last in the default party running order. Reorder it in Admin → Question packs, then use Start party pack in a fresh room. The room freezes that script; existing games keep their stored version.
 
 ## Deliverables
 
@@ -114,7 +114,7 @@ The connected party adaptation ports the driving model's damped acceleration/tur
 
 Three.js is pinned to `0.186.1` and its types to `0.186.0`. WebGL is lazy-loaded on participating phones. The stage map is SVG and needs no WebGL context. Rendering has no shadow maps, bloom or post-processing. Drift feedback uses a bounded instanced spark batch. Low-poly trees, tiered stands, a raised plinth, lane markings and a themed 26 infield mark form the venue. Static scenery and kart bodies/wheels use shared/instanced meshes, with a phone scene bounded to one kart even if a full-room snapshot is supplied. The phone renderer caps DPR at 1 and frame rate at 30fps on Low and 60fps on Balanced/High, disables antialiasing and requests low power. Theme variables supply all colours. The phone camera follows behind its own kart, drawn from cosmetic local prediction (below). Reduced motion uses a north-up overhead camera without rotating behind the kart, removes position smoothing and keeps leaderboard changes to short fades. Render resources and listeners are disposed on unmount. A lost/unavailable WebGL context offers Retry circuit while authoritative timing and the text leaderboard continue. Context restoration and theme changes rebuild and dispose the scene; hidden tabs stop the rendering loop. Position and heading smoothing are frame-rate independent and use the shortest turn. Other racers are carried forward along their heading at their reported speed for at most 250 ms between 5 Hz frames, so they glide rather than stall; reduced motion keeps exact server poses. Existing optional stage audio remains controlled by the show audio adapter; no copyrighted soundtrack or phone audio is added.
 
-Browser tests verify actual WebGL and cross-session input/score flow. Physical iOS/Android thermal behaviour and a 50-device venue network remain separate verification. This presentation change is local; the birthday running order remains unreleased.
+Browser tests verify actual WebGL and cross-session input/score flow. Physical iOS/Android thermal behaviour and a 50-device venue network remain separate verification. This presentation change is local; the party running order remains unreleased.
 
 ## Enhanced driving feedback and input replay
 
@@ -142,7 +142,7 @@ Run `npm install` if dependencies changed, then `npm run dev` and open [solo pra
 
 Press **Start driving**. On a keyboard, use the arrow keys to accelerate/reverse/steer and Space to hop/drift. On a phone held sideways, one thumb slides the pad to steer and pushes up to accelerate or down to brake/reverse, while the other holds R to hop/drift. Upright phones use the slider with A and B. Hold a turn and drift at speed, then release drift for the upstream charged boost. Switch between the steering slider and thumb pad, or swap control sides. Pause and Reset kart are always available after loading. Hiding/leaving the game pauses it and releases controls; Resume requires a deliberate action. A lost WebGL context or failed model download offers Retry circuit.
 
-`apps/kart-solo` is a separate static Vite/React Three Fiber bundle embedded by the public `/kart` route. Web development and production builds run its build first; generated files live under the ignored `apps/web/public/kart-engine/`. Rebuild with `npm run build -w @26/kart-solo` and refresh after editing engine source during web development. The same Worker serves the generated assets in production. No additional hosting service is needed.
+`apps/kart-solo` is a separate static Vite/React Three Fiber bundle embedded by the public `/kart` route. Web development and production builds run its build first; generated files live under the ignored `apps/web/public/kart-engine/`. Rebuild with `npm run build -w @byoq/kart-solo` and refresh after editing engine source during web development. The same Worker serves the generated assets in production. No additional hosting service is needed.
 
 This copies the pinned upstream kart and circuit GLBs and adapts its real ground-following/wheel, steering, drift and chase-camera code. Draco decoding stays on the site's own origin. The bundle pins Three 0.176.0, Fiber 9.1.2 and Drei 10.0.7 independently of the existing party renderer. Mobile settings use DPR 1, low-power rendering, no shadows or post-processing; drift feedback uses bounded instanced sparks. Copyright/provenance notices are retained in `THIRD_PARTY_NOTICES.md`, [apps/kart-solo/UPSTREAM.md](../apps/kart-solo/UPSTREAM.md) and the served bundle.
 
@@ -222,8 +222,8 @@ The ring has one boost pad, one ramp and one moving sweeper, with the same pure 
 
 ### Verification entry points
 
-- API pure suites: `npm run test -w @26/api -- --project auth test/kart-driving.spec.ts test/kart-score.spec.ts test/kart-powers.spec.ts test/kart-guard.spec.ts`
-- Room persistence/receipts: `npm run test -w @26/api -- --project room test/kart-room.spec.ts`
+- API pure suites: `npm run test -w @byoq/api -- --project auth test/kart-driving.spec.ts test/kart-score.spec.ts test/kart-powers.spec.ts test/kart-guard.spec.ts`
+- Room persistence/receipts: `npm run test -w @byoq/api -- --project room test/kart-room.spec.ts`
 - Real solo browser rehearsals: `npx playwright test --config playwright.kart.config.ts --workers=1`
 
 The imported solo circuit and multiplayer ring remain separate tracks. Gliding is ramp-launched flight with automatic landing; it does not add an unrestricted free-flight mode.

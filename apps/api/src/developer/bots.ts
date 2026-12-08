@@ -1,4 +1,4 @@
-import { botCountSchema, roomPlayerLimit } from "@26/shared";
+import { botCountSchema, roomPlayerLimit } from "@byoq/shared";
 import { markKicked } from "../room/names.ts";
 import { declineWaitingFor } from "../wall/moderation.ts";
 import { syncWall } from "../wall/queue.ts";
@@ -23,11 +23,11 @@ export function developerDetails(sql: SqlStorage) {
 }
 
 /** Called inside the existing receipted host transaction. Target count, never additive. */
-/** The room is running Humza's birthday script outside a dedicated rehearsal room. */
+/** The room is running the party pack outside a dedicated rehearsal room. */
 export function liveBirthdayGame(sql: SqlStorage): boolean {
   const script = sql
     .exec(
-      `SELECT 1 FROM round_state WHERE question_id = '__pack' AND state_key = 'birthday-script'`,
+      `SELECT 1 FROM round_state WHERE question_id = '__pack' AND state_key = 'party-script'`,
     )
     .toArray().length;
   const rehearsal = sql
@@ -63,10 +63,10 @@ export function setBotCount(sql: SqlStorage, value: unknown, now: number) {
     .toArray()[0]?.phase;
   if (count > 0 && (phase === "podium" || phase === "final" || phase === "facts"))
     throw new Error("Use a fresh room for another rehearsal.");
-  // The real birthday game never takes bots; a dedicated rehearsal room may.
+  // The real party pack never takes bots; a dedicated rehearsal room may.
   if (count > previous.bots.length && liveBirthdayGame(sql))
     throw new Error(
-      "Bots cannot join the live birthday game. Use a rehearsal room to test with bots.",
+      "Bots cannot join the live party pack. Use a rehearsal room to test with bots.",
     );
   for (const bot of previous.bots.slice(count)) {
     markKicked(sql, bot.playerId, new Date(now).toISOString());

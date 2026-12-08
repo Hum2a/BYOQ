@@ -22,7 +22,7 @@ import {
   type KartLookName,
   type KartHandling,
   type KartItemRules,
-} from "@26/shared";
+} from "@byoq/shared";
 import { clientApiHeaders } from "../api/client-key.ts";
 
 export async function createLobby(
@@ -183,7 +183,7 @@ export type PlayAction =
   | "developer-repeat"
   | "developer-scenario"
   | "developer-bots"
-  | "start-birthday"
+  | "start-party"
   | "start-kart"
   | "restart-kart"
   | "start-kart-rehearsal"
@@ -268,8 +268,8 @@ export type PlayIntent = {
   lookPreset?: KartLookName;
   handlingPreset?: KartHandling;
   itemRules?: KartItemRules;
-  kartTrack?: import("@26/shared").KartTrackId;
-  kartLaps?: import("@26/shared").KartLaps;
+  kartTrack?: import("@byoq/shared").KartTrackId;
+  kartLaps?: import("@byoq/shared").KartLaps;
   kartCpu?: number;
   gameId: string;
   action: PlayAction;

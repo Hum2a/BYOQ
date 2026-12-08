@@ -16,8 +16,8 @@ import type {
   KartInput,
   ChessMoveParams,
   ChessResignParams,
-} from "@26/shared";
-import type { LobbySnapshot, MapPin } from "@26/shared";
+} from "@byoq/shared";
+import type { LobbySnapshot, MapPin } from "@byoq/shared";
 import { QuestionOptionImage } from "./question-option-image";
 import { OptionText } from "./controls/OptionText";
 import { SubmitButton } from "./controls/SubmitButton";

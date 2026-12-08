@@ -1,4 +1,4 @@
-import { entertainmentCueDecision } from "@26/shared";
+import { entertainmentCueDecision } from "@byoq/shared";
 import { describe, expect, it } from "vitest";
 
 describe("stage cue playback", () => {

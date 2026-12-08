@@ -1,4 +1,4 @@
-import type { RoomAnalytics } from "@26/shared";
+import type { RoomAnalytics } from "@byoq/shared";
 
 export const analyticsRehearsal: RoomAnalytics = {
   gameId: "REHEARSAL",

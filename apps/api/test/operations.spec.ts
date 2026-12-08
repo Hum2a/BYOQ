@@ -92,7 +92,7 @@ describe("event operations", () => {
       {
         headers: {
           origin: "http://example.com",
-          cookie: `26_guest=${created.gameId}.${amina.playerId}.${amina.secret}`,
+          cookie: `byoq_guest=${created.gameId}.${amina.playerId}.${amina.secret}`,
         },
       },
     );
@@ -368,11 +368,11 @@ function control(created: Awaited<ReturnType<typeof createRoom>>) {
 }
 
 function controlCookie(created: Awaited<ReturnType<typeof createRoom>>): string {
-  return `26_room_control=${created.control.credentialId}.${created.control.secret}`;
+  return `byoq_room_control=${created.control.credentialId}.${created.control.secret}`;
 }
 
 function guestCookie(joined: { gameId: string; playerId: string; secret: string }) {
-  return `26_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
+  return `byoq_guest=${joined.gameId}.${joined.playerId}.${joined.secret}`;
 }
 
 async function connect(

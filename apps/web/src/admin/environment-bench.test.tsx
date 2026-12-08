@@ -5,7 +5,7 @@ import {
   projectKartRace,
   kartLookPresetSchema,
   type KartLookPreset,
-} from "@26/shared";
+} from "@byoq/shared";
 vi.mock("./sections-api", () => ({ readKartPreview: vi.fn() }));
 vi.mock("../kart/KartCanvas", () => ({
   default: ({

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import type { KartRaceView, KartVfxPreset } from "@26/shared";
+import type { KartRaceView, KartVfxPreset } from "@byoq/shared";
 import { importedRoute } from "../../../../packages/shared/src/kart/kart-route";
 import { createCircuit } from "./circuit";
 import type { SelfPrediction } from "./self-prediction";
@@ -15,7 +15,7 @@ import {
   parkTrackId,
   parkRoute,
   type KartLookPreset,
-} from "@26/shared";
+} from "@byoq/shared";
 import { createNativeKartLook, type KartLookStats } from "./look-renderer";
 import { getCachedMediaUrl } from "../media/media-cache";
 import { driverFaceUrl } from "./driver-face";

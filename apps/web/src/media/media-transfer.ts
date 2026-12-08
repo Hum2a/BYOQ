@@ -1,4 +1,4 @@
-import { mediaFinalSchema, mediaSlotSchema, roomClientErrorSchema } from "@26/shared";
+import { mediaFinalSchema, mediaSlotSchema, roomClientErrorSchema } from "@byoq/shared";
 import { clientApiHeaders } from "../api/client-key.ts";
 import { noteUpload } from "../device/connection-log";
 

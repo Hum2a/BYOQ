@@ -1,5 +1,5 @@
 import type * as Native from "three";
-import type { KartVfxPreset } from "@26/shared";
+import type { KartVfxPreset } from "@byoq/shared";
 import type { createKartVfxPool, VfxTone } from "./vfx-budget";
 
 /** Original alpha masks. Neutral texels are tinted only by theme palette roles. */

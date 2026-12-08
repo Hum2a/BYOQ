@@ -293,7 +293,7 @@ function control(created: Awaited<ReturnType<typeof createRoom>>) {
 }
 
 function controlCookie(created: Awaited<ReturnType<typeof createRoom>>): string {
-  return `26_room_control=${created.control.credentialId}.${created.control.secret}`;
+  return `byoq_room_control=${created.control.credentialId}.${created.control.secret}`;
 }
 
 async function makeDue(stub: ReturnType<typeof room>): Promise<void> {

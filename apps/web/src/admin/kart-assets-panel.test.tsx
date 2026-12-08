@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
-import { kartAssetManifest } from "@26/shared";
+import { kartAssetManifest } from "@byoq/shared";
 vi.mock("./sections-api", () => ({ readKartAssets: vi.fn() }));
 vi.mock("../kart/asset-readiness", () => ({ checkKartAssets: vi.fn() }));
 import { readKartAssets } from "./sections-api";

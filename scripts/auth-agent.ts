@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { clientApiKeyHeader } from "@26/shared";
+import { clientApiKeyHeader } from "@byoq/shared";
 import { agentAdminEmail } from "../apps/api/src/auth/agent-identity.ts";
 import { createAuth } from "../apps/api/src/auth/create-auth.ts";
 import { createDatabase } from "../apps/api/src/auth/create-database.ts";

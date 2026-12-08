@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { LobbyDriver } from "@26/shared";
+import type { LobbyDriver } from "@byoq/shared";
 import { DriverPicker } from "./DriverPicker";
 import { KartLeaderboard } from "./KartLeaderboard";
 import { KartDriversProvider } from "./KartDriversProvider";
-import { createKartRace, projectKartRace } from "@26/shared";
+import { createKartRace, projectKartRace } from "@byoq/shared";
 import { roomFixture } from "../admin/room-fixture.test-support";
 
 vi.mock("../photo/CaptureFlow", () => ({ CaptureFlow: () => <p>Camera</p> }));

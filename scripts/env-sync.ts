@@ -18,10 +18,10 @@ const devDefaults: Record<TargetEnvironment, Record<string, string>> = {
     ADMIN_EMAIL: defaultLocalAdminEmails,
   },
   staging: {
-    BETTER_AUTH_URL: "https://26-staging.humza.website",
+    BETTER_AUTH_URL: "https://byoq-staging.example.com",
   },
   production: {
-    BETTER_AUTH_URL: "https://26.humza.website",
+    BETTER_AUTH_URL: "https://byoq.example.com",
   },
 };
 

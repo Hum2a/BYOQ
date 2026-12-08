@@ -2,7 +2,7 @@ import { phaseLabel } from "../live/phase-label";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 import { Button, TextField } from "../ui/primitives";
 import { EntryFrame, EntryNotice } from "../ui/entry-frame";
 import { lookupStage } from "../live/room-api";
@@ -253,11 +253,11 @@ export function StagePage() {
         >
           <section className="projector-setup">
             <header>
-              <p className="entry-eyebrow">Baseer’s screen</p>
+              <p className="entry-eyebrow">Presenter screen</p>
               <h1>Projector setup</h1>
               <p>
-                Connect the room, choose sound and get the display ready. Humza’s
-                controls stay in admin.
+                Connect the room, choose sound and get the display ready. Host controls
+                stay in admin.
               </p>
             </header>
             <EntryNotice message={notice} />

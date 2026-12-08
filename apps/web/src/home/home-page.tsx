@@ -13,7 +13,7 @@ export function HomePage() {
   const adminPath = signedIn ? "/admin" : "/admin/login";
   const adminLabel = signedIn ? "Open admin" : "Admin sign in";
   useEffect(() => {
-    document.title = "26 · The birthday quiz";
+    document.title = "BYOQ · Bring Your Own Questions";
     let active = true;
     void resumeGuest()
       .then((session) => {
@@ -35,11 +35,11 @@ export function HomePage() {
     >
       <div className="home-layout">
         <section className="home-intro">
-          <p className="entry-eyebrow">The birthday quiz</p>
+          <p className="entry-eyebrow">Bring Your Own Questions</p>
           <h1>
-            A little older.
+            Your questions.
             <br />
-            <em>A lot to answer for.</em>
+            <em>Their phones.</em>
           </h1>
           <p>
             One room. Everyone playing. Bring your opinions, your best guesses, and your
@@ -60,7 +60,7 @@ export function HomePage() {
         </section>
         <section className="home-ticket skin-panel" aria-label="Your way in">
           <div className="home-ticket-top" aria-hidden="true">
-            <p className="home-ticket-number">26</p>
+            <p className="home-ticket-number">Q</p>
             <span>Good company · Questionable answers</span>
           </div>
           <div className="home-destination">
@@ -73,7 +73,7 @@ export function HomePage() {
             <div>
               <p className="entry-eyebrow">While you wait</p>
               <h2>Fancy a lap?</h2>
-              <p>Drive the 26 Grand Prix solo or with CPU bots. No code needed.</p>
+              <p>Drive the kart circuit solo or with CPU bots. No code needed.</p>
             </div>
             <LinkButton to="/kart" variant="secondary">
               Practise kart solo →
@@ -83,7 +83,7 @@ export function HomePage() {
             <div>
               <p className="entry-eyebrow">While you wait</p>
               <h2>Fancy a game?</h2>
-              <p>Play White against the Humza bot. No code needed.</p>
+              <p>Play White against the house bot. No code needed.</p>
             </div>
             <LinkButton to="/chess" variant="secondary">
               Practise chess solo →

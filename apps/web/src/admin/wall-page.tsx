@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { wallFrames, type LobbySnapshot } from "@26/shared";
+import { wallFrames, type LobbySnapshot } from "@byoq/shared";
 import { Button, Disclosure } from "../ui/primitives";
 import { FramedPhoto, frameLabels } from "../wall/framed-photo";
 import type { PlayIntent } from "../live/room-api";

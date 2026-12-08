@@ -90,7 +90,7 @@ function readRoom(sql: SqlStorage): RoomClock {
               stage_present, hold, round_id, phases_json, durations_json, fault,
               question_index, question_count, collect_windows_json, finish_after,
               fun_fact_index, question_set_version,
-              (SELECT payload FROM round_state WHERE question_id = '__pack' AND state_key = 'birthday-script') AS question_script_json
+              (SELECT payload FROM round_state WHERE question_id = '__pack' AND state_key = 'party-script') AS question_script_json
        FROM room`,
     )
     .toArray()[0];

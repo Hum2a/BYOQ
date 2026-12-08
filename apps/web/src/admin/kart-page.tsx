@@ -47,7 +47,7 @@ export function AdminKartPage() {
     <section className="admin-section">
       <header className="admin-page-heading">
         <div>
-          <p className="entry-eyebrow">The 26 Grand Prix</p>
+          <p className="entry-eyebrow">The kart circuit</p>
           <h1>Kart</h1>
         </div>
         <LinkButton to="/kart" target="_blank" rel="noreferrer">
@@ -216,7 +216,7 @@ function KartLayouts() {
   const pack =
     packs.find(
       (item) =>
-        item.id === "birthday" && item.questions.some((q) => q.mechanic === "kart"),
+        item.id === "example" && item.questions.some((q) => q.mechanic === "kart"),
     ) ?? packs.find((item) => item.questions.some((q) => q.mechanic === "kart"));
   const question = pack?.questions.find((item) => item.mechanic === "kart");
   return (

@@ -3,7 +3,7 @@ import {
   pickStageCards,
   publicTrendCard,
   type RoomAnalytics,
-} from "@26/shared";
+} from "@byoq/shared";
 import { resolveContent } from "../questions/registry.ts";
 import { createSqlStore } from "../room/sql-store.ts";
 import { aggregateFacts } from "./aggregate.ts";

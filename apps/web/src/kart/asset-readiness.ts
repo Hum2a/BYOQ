@@ -1,4 +1,4 @@
-import { kartAssetManifestSchema, type KartAssetManifest } from "@26/shared";
+import { kartAssetManifestSchema, type KartAssetManifest } from "@byoq/shared";
 
 export type AssetCheck = { id: string; status: "verified" | "failed"; detail: string };
 /** Availability/integrity only; a verified download never claims GPU decode readiness. */

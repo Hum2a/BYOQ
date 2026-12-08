@@ -7,7 +7,7 @@ export default defineConfig({
   reporter: "list",
   outputDir: "artifacts/browser-checks",
   webServer: {
-    command: "npm run dev -w @26/web -- --port 4173",
+    command: "npm run dev -w @byoq/web -- --port 4173",
     env: { LOCAL_DATABASE_ID: "browser-checks" },
     url: "http://localhost:4173",
     reuseExistingServer: process.env.REUSE_DEV_SERVER === "1",

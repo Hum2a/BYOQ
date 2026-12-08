@@ -10,7 +10,7 @@ import {
   kartPresentationV1Schema,
   kartFinishPresentation,
   type KartRace,
-} from "@26/shared";
+} from "@byoq/shared";
 
 function drive(count = 1, endAt = 45000) {
   let race = createKartRace(

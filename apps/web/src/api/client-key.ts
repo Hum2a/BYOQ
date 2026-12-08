@@ -1,4 +1,4 @@
-import { clientApiKeyHeader, clientApiKeyQueryParam } from "@26/shared";
+import { clientApiKeyHeader, clientApiKeyQueryParam } from "@byoq/shared";
 
 export function resolveConfiguredClientKey(
   hostname = typeof window !== "undefined" ? window.location.hostname : "",
@@ -8,13 +8,13 @@ export function resolveConfiguredClientKey(
     readonly VITE_CLIENT_API_KEY_PRODUCTION?: string;
   } = import.meta.env,
 ): string {
-  if (hostname === "26-staging.humza.website") {
+  if (hostname === "byoq-staging.example.com") {
     const stagingKey = env.VITE_CLIENT_API_KEY_STAGING?.trim();
     if (stagingKey) {
       return stagingKey;
     }
   }
-  if (hostname === "26.humza.website") {
+  if (hostname === "byoq.example.com") {
     const productionKey = env.VITE_CLIENT_API_KEY_PRODUCTION?.trim();
     if (productionKey) {
       return productionKey;

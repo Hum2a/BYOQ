@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Documentation](../README.md) · [Event runbook](../event-runbook.md)
 
-All fifteen entries from the supplied mini-game concepts are now ready, alongside the ten sourced Who Said It replacements. They remain in the unreleased `birthday-draft` catalogue, outside the running order.
+All fifteen entries from the supplied mini-game concepts are now ready, alongside the ten sourced Who Said It replacements. They remain in the unreleased `example-draft` catalogue, outside the running order.
 
 | Id                                 | Implemented mechanic                           | Status / reference                                                                                                                                         |
 | ---------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -18,11 +18,11 @@ All fifteen entries from the supplied mini-game concepts are now ready, alongsid
 | `subculture-puddle-stompers`       | Choice: Real/Made up                           | Ready: user-supplied fiction.                                                                                                                              |
 | `subculture-ranters-muggletonians` | Choice: Real/Made up                           | Ready: historical names, without claiming one coherent organised Ranter sect.                                                                              |
 | `dating-exit-excuse`               | One writing phase, three award ballots         | Ready: Most Smooth, Most Brutal and Instantly Causes a Scene; independent category winners.                                                                |
-| `dial-pop-culture`                 | Slider, room-median precision                  | Ready: supplied endpoints, no invented Humza position.                                                                                                     |
-| `dial-london-geography`            | Slider, room-median precision                  | Ready: supplied endpoints, no invented Humza position.                                                                                                     |
-| `dial-british-politics`            | Slider, room-median precision                  | Ready: supplied endpoints, no invented Humza position.                                                                                                     |
+| `dial-pop-culture`                 | Slider, room-median precision                  | Ready: supplied endpoints, no invented the host position.                                                                                                     |
+| `dial-london-geography`            | Slider, room-median precision                  | Ready: supplied endpoints, no invented the host position.                                                                                                     |
+| `dial-british-politics`            | Slider, room-median precision                  | Ready: supplied endpoints, no invented the host position.                                                                                                     |
 
-[Completion sources, scoring and material wording decisions](party-polish-sources.md) explain the price references, genuine Humza source, scoring schedules and persistent ballot flow. [Who Said It source audit](who-said-it-sources.md) records all ten verified replacements. The introductory “True equality…” example was not added as an eleventh round.
+[Completion sources, scoring and material wording decisions](party-polish-sources.md) explain the price references, genuine the host source, scoring schedules and persistent ballot flow. [Who Said It source audit](who-said-it-sources.md) records all ten verified replacements. The introductory “True equality…” example was not added as an eleventh round.
 
 ## Subculture references
 

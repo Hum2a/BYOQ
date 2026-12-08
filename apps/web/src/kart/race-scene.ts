@@ -1,4 +1,4 @@
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 
 const racePhases: ReadonlySet<string> = new Set(["intro", "prompt", "collect"]);
 

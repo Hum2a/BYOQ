@@ -9,8 +9,8 @@ import {
   kartInputSchema,
   kartNeutral,
   type KartRace,
-} from "@26/shared";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
+} from "@byoq/shared";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
 import { questionPreview } from "../src/room/question-preview.ts";
 import { toPlayable } from "../src/questions/authoring.ts";
 import { kartRehearsalVersion, questionFor } from "../src/questions/registry.ts";
@@ -127,21 +127,21 @@ it("ranks finished times before DNFs, shares tied prizes and reveals no control 
     expect(view.participants[0]).not.toHaveProperty(key);
 });
 it("registers the imported birthday race at the end without inventing a preview race", () => {
-  const q = birthdayPack.catalogue.find((q) => q.id === "kart-sprint")!;
+  const q = examplePack.catalogue.find((q) => q.id === "kart-sprint")!;
   expect(toPlayable(q)).toMatchObject({
     kind: "kart",
     collectMs: 180_000,
     timeLimitMs: 180_000,
     attribution: "live",
   });
-  expect(questionPreview(birthdayPack, q)).toMatchObject({
+  expect(questionPreview(examplePack, q)).toMatchObject({
     interactive: true,
     limitation: expect.stringContaining("Controller layout rehearsal only"),
   });
-  expect(questionPreview(birthdayPack, q).question).not.toHaveProperty("kart");
-  expect(validatePack(birthdayPack).filter((i) => i.level === "error")).toEqual([]);
-  expect(birthdayPack.order.slice(-2)).toEqual(["kart-sprint", "best-dressed"]);
-  expect(birthdayPack.release).toBe("draft");
+  expect(questionPreview(examplePack, q).question).not.toHaveProperty("kart");
+  expect(validatePack(examplePack).filter((i) => i.level === "error")).toEqual([]);
+  expect(examplePack.order.slice(-2)).toEqual(["kart-sprint", "best-dressed"]);
+  expect(examplePack.release).toBe("draft");
 });
 
 it("keeps a consistent turn radius through intermittent throttle and a pause-shaped coast", () => {

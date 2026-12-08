@@ -1,7 +1,7 @@
 import "../results/results.css";
 import { useCallback, useState } from "react";
 import { Link } from "react-router";
-import { publicResultsSchema } from "@26/shared";
+import { publicResultsSchema } from "@byoq/shared";
 import { Button, ConfirmDialog } from "../ui/primitives";
 import { EntryNotice } from "../ui/entry-frame";
 import { downloadScoreSummary } from "../live/room-api";

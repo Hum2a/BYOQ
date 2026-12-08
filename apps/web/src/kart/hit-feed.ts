@@ -1,4 +1,4 @@
-import type { KartHit, KartRaceView } from "@26/shared";
+import type { KartHit, KartRaceView } from "@byoq/shared";
 
 /** The landed items the room sent with this frame (item rules v2 only). */
 export function raceHits(race: KartRaceView | undefined): readonly KartHit[] {

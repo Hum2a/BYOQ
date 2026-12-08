@@ -1,4 +1,4 @@
-import { adminQuestionDetailSchema, type AdminQuestionDetail } from "@26/shared";
+import { adminQuestionDetailSchema, type AdminQuestionDetail } from "@byoq/shared";
 import {
   isKnown,
   missingRequirements,

@@ -15,7 +15,7 @@ import {
   kartHandlingSchema,
   kartHandlingNames,
   type KartHandling,
-} from "@26/shared";
+} from "@byoq/shared";
 import { Button } from "../ui/primitives";
 
 const ringRoute = Array.from({ length: 129 }, (_, index) => {
@@ -43,7 +43,7 @@ function layer(walls: readonly Wall[], route: readonly (readonly number[])[]) {
 const layers = {
   "party-ring-v1": layer(ringWalls, ringRoute),
   "mario-circuit-v1": layer(importedWalls, importedRoute),
-  "26-park-v1": layer(parkWalls, parkRoute.points),
+  "park-v1": layer(parkWalls, parkRoute.points),
 };
 
 /** Real server solver data; this is an admin drawing, never browser collision authority. */
@@ -65,7 +65,7 @@ export function KartCollisionOverlay({
       <h3>Collision boundaries</h3>
       <p>
         {data.walls.length} boundary segments ·{" "}
-        {trackId === "26-park-v1"
+        {trackId === "park-v1"
           ? "26 Park"
           : trackId === "mario-circuit-v1"
             ? "Imported circuit"
@@ -210,7 +210,7 @@ export function KartCollisionBench() {
         >
           <option value="mario-circuit-v1">Imported circuit</option>
           <option value="party-ring-v1">Party ring</option>
-          <option value="26-park-v1">26 Park</option>
+          <option value="park-v1">26 Park</option>
         </select>
       </label>
       <div className="flex flex-wrap gap-3">

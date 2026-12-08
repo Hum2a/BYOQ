@@ -1,4 +1,4 @@
-import type { PracticeMode, PracticeStanding } from "@26/shared";
+import type { PracticeMode, PracticeStanding } from "@byoq/shared";
 import { ordinal } from "./race-callouts";
 import { trialTime } from "./trial-time";
 

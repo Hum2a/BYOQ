@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import WebSocket from "ws";
-import type { KartRaceView } from "@26/shared";
+import type { KartRaceView } from "@byoq/shared";
 import { expect, test, type Page } from "@playwright/test";
 
 type ProbeSample = {
@@ -24,7 +24,7 @@ for (const size of [1, 16, 21, 50, 80]) {
     async ({ page, browser }, testInfo) => {
       test.setTimeout(180_000);
       await page.goto("/admin");
-      await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+      await page.getByLabel("Administrator email").fill("admin@example.com");
       await page.getByRole("button", { name: "Email me a code and link" }).click();
       await page
         .getByRole("link", { name: "Open the sign-in confirmation" })

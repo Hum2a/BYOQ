@@ -1,4 +1,4 @@
-import type { FunFactCard, StatCard } from "@26/shared";
+import type { FunFactCard, StatCard } from "@byoq/shared";
 import { aggregateFacts, presentStats, type StatFact } from "../stats/aggregate.ts";
 import { readFunFactSelection } from "../stats/fun-source.ts";
 import { readStatsSource } from "../stats/source.ts";

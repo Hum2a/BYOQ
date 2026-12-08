@@ -1,4 +1,4 @@
-import { botSessionsSchema, type BotSession, type LobbySnapshot } from "@26/shared";
+import { botSessionsSchema, type BotSession, type LobbySnapshot } from "@byoq/shared";
 import { clientApiHeaders } from "../api/client-key";
 import { openRoomSocket } from "../live/room-socket";
 import { planBot } from "./bot-plan";

@@ -5,7 +5,7 @@ import { pairProjector } from "../live/room-api";
 import { cleanPairingCode, pairingCodePattern } from "./pairing-code";
 
 /**
- * Pairs a projector laptop that has no admin login. Humza shows a one-time
+ * Pairs a projector laptop that has no admin login. The host shows a one-time
  * code in Live controls; this screen sends it with the room's join code and
  * the room sets this browser's presentation credential.
  */

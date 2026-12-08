@@ -94,7 +94,7 @@ test("a phone sends a photo, the stage shows it, and hiding stops later access",
 
 async function signIn(page: Page) {
   await page.goto("/admin");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -103,7 +103,7 @@ async function signIn(page: Page) {
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(
     page.getByRole("status").filter({ hasText: "You are signed in as" }),
-  ).toContainText("You are signed in as humzab1711@hotmail.com.");
+  ).toContainText("You are signed in as admin@example.com.");
 }
 
 async function join(page: Page, code: string, nickname: string) {

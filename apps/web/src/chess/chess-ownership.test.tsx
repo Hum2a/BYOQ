@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import type { ChessGuestSnapshot } from "@26/shared";
+import type { ChessGuestSnapshot } from "@byoq/shared";
 
 /**
  * CRITICAL OWNERSHIP CONTRACT TEST

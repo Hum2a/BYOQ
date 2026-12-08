@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { publicResultsSchema, roomAnalyticsSchema } from "@26/shared";
+import { publicResultsSchema, roomAnalyticsSchema } from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { AnalyticsExplorer } from "./analytics-explorer";
 import { ArchiveMetrics } from "./analytics-insights";

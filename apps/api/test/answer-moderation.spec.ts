@@ -1,6 +1,6 @@
 import { env, evictDurableObject, runInDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
-import type { LobbySnapshot, PlaySnapshot } from "@26/shared";
+import type { LobbySnapshot, PlaySnapshot } from "@byoq/shared";
 import { phone, type Player } from "./wall-support.ts";
 import { payloadDigest } from "../src/room/digest.ts";
 import {
@@ -13,7 +13,7 @@ import {
   shortlistClosedMessage,
 } from "../src/room/limits.ts";
 import { toPlayable } from "../src/questions/authoring.ts";
-import { birthdayPack } from "../src/questions/packs/birthday/manifest.ts";
+import { examplePack } from "../src/questions/packs/example/manifest.ts";
 import type { Question } from "../src/questions/definition.ts";
 import { writeRoundState } from "../src/questions/round-state.ts";
 import { acceptTypedAnswer, typedScores } from "../src/questions/typed.ts";
@@ -42,7 +42,7 @@ describe("written answer screening", () => {
     expect(refused.error).not.toContain(slurAnswer);
     // Still open: the same phone can send something else.
     expect(
-      (await amina.send({ name: "text", body: "Humza's mum, obviously. Cheers!" }))
+      (await amina.send({ name: "text", body: "The host's mum, obviously. Cheers!" }))
         .accepted,
     ).toBe(true);
     amina.socket.close();
@@ -55,7 +55,7 @@ describe("written answer screening", () => {
         sql.exec("SELECT * FROM developer_event").toArray(),
       ]);
       expect(stored).not.toContain(slurAnswer);
-      expect(stored).toContain("Humza's mum, obviously. Cheers!");
+      expect(stored).toContain("The host's mum, obviously. Cheers!");
     });
   });
 
@@ -263,17 +263,17 @@ describe("host moderation on an all-answer vote", () => {
   }, 30_000);
 
   it("refuses to change a bracket vote once voting has started", async () => {
-    const { stub, players } = await scriptRoom("heathrow-search-query", "vote");
+    const { stub, players } = await scriptRoom("knockout-caption", "vote");
     await runInDurableObject(stub, (_instance, state) => {
       const sql = state.storage.sql;
       sql.exec(
         `INSERT INTO text_response (player_id, question_id, body, received_at, deadline_at)
-         VALUES (?, 'heathrow-search-query', 'how to look busy', 1, 2)`,
+         VALUES (?, 'knockout-caption', 'how to look busy', 1, 2)`,
         players[0]!,
       );
       sql.exec(
         `INSERT INTO vote_freeze (question_id, seed, truth_id, frozen_at)
-         VALUES ('heathrow-search-query', 'seed', NULL, 1)`,
+         VALUES ('knockout-caption', 'seed', NULL, 1)`,
       );
     });
     const refused = await scriptHost(stub, "exclude", players[0]!);
@@ -332,7 +332,7 @@ describe("host moderation on a typed commonness reveal", () => {
   });
 
   it("explains that an ordinary typed question shows no answers to hide", async () => {
-    const typed = birthdayPack.catalogue
+    const typed = examplePack.catalogue
       .map((q) => toPlayable(q))
       .find((q) => q?.kind === "typed" && q.scoring !== "commonness");
     if (!typed) throw new Error("The birthday pack needs an ordinary typed question.");
@@ -346,7 +346,7 @@ describe("host moderation on a typed commonness reveal", () => {
 /* ---------- helpers ---------- */
 
 function birthdayQuestion(id: string): Question {
-  const q = toPlayable(birthdayPack.catalogue.find((item) => item.id === id));
+  const q = toPlayable(examplePack.catalogue.find((item) => item.id === id));
   if (!q) throw new Error(`${id} must be ready.`);
   return q;
 }
@@ -365,7 +365,7 @@ async function scriptRoom(id: string, phase: string) {
   const q = birthdayQuestion(id);
   await runInDurableObject(stub, (_instance, state) => {
     const sql = state.storage.sql;
-    writeRoundState(sql, "__pack", "birthday-script", {
+    writeRoundState(sql, "__pack", "party-script", {
       version: "moderation-test",
       revision: 1,
       questions: [q],

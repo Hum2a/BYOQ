@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { InstancedMesh, Mesh, Object3D } from "three";
-import { soloItemBoxes } from "@26/shared";
+import { soloItemBoxes } from "@byoq/shared";
 import { themes, DEFAULT_THEME_ID } from "../../web/src/theme/themes";
 import { useGameStore } from "./upstream/store.js";
 export function TrackItems() {

@@ -6,7 +6,7 @@ import {
   projectKartRace,
   reduceKart,
   type KartRace,
-} from "@26/shared";
+} from "@byoq/shared";
 import {
   isKartCpuId,
   kartCpuInput,

@@ -22,7 +22,7 @@ Prepared: 18 October 2026. Updated: 19 October 2026. Status: Stages A and B impl
 
 ## Outcome
 
-Give 26 a proper front door and make it straightforward for Humza to prepare, run and recover the party. The home page offers **Join the party** and **Admin sign in**. Once signed in, Humza lands in a spacious workspace with a visible route back to the current room. Baseer's projector stays a separate presentation surface.
+Give 26 a proper front door and make it straightforward for the host to prepare, run and recover the party. The home page offers **Join the party** and **Admin sign in**. Once signed in, the host lands in a spacious workspace with a visible route back to the current room. the presenter's projector stays a separate presentation surface.
 
 The goal is deliberate use of space, not making every element fill it. Small forms should stay comfortable to read; complex operator tasks should use desktop width. Pages share accessible controls and themes, but have compositions suited to their purpose. Retain the existing question-specific designs.
 
@@ -243,7 +243,7 @@ Done when existing capabilities are discoverable in their own sections and every
 
 ### Stage E — Projector and whole-site polish
 
-Separate setup from presentation, maintain `/host` compatibility, and verify each page's responsive composition with actual screenshots. Rehearse Humza controlling while Baseer presents.
+Separate setup from presentation, maintain `/host` compatibility, and verify each page's responsive composition with actual screenshots. Rehearse the host controlling while the presenter presents.
 
 Tests: `apps/web/src/stage/stage-page.test.tsx`, `e2e/admin-stage-flow.spec.ts`, and targeted existing stage/phone tests. Check 390×844, 768px, 1280×800, 1440×900 and 1920×1080; also 320px, 200% zoom, keyboard navigation and reduced motion. Verify all question designs retain readable prompts/options/reveals.
 
@@ -264,4 +264,4 @@ Each stage updates [docs/build-progress.md](build-progress.md) with exact comman
 
 ## Decisions to revisit only if needed
 
-The plan assumes keeping email-link authentication, one current control room per browser, a read-only content area and the existing default theme. These are implementation defaults, not reasons to block Stage A. Alternative login methods, remote projector pairing and browser-based question editing are separate scope decisions. No decision is required from Humza before the first access/layout stage can be implemented.
+The plan assumes keeping email-link authentication, one current control room per browser, a read-only content area and the existing default theme. These are implementation defaults, not reasons to block Stage A. Alternative login methods, remote projector pairing and browser-based question editing are separate scope decisions. No decision is required from the host before the first access/layout stage can be implemented.

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { createKartRace, projectKartRace, type KartLookPreset } from "@26/shared";
+import { createKartRace, projectKartRace, type KartLookPreset } from "@byoq/shared";
 import KartGameWrapper from "./KartGameWrapper";
 vi.mock("./KartCanvas", () => ({
   default: ({

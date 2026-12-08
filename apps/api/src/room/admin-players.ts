@@ -1,4 +1,4 @@
-import type { LobbySnapshot, PlaySnapshot } from "@26/shared";
+import type { LobbySnapshot, PlaySnapshot } from "@byoq/shared";
 
 /** Read accepted records, including removed players so the operator can recover
  * them. No score rules or identity heuristics live in this projection. */

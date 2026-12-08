@@ -1,4 +1,4 @@
-import type { RoomCredentialRole } from "@26/shared";
+import type { RoomCredentialRole } from "@byoq/shared";
 
 /**
  * Stored verifier for one room credential.

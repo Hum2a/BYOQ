@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { kartNeutral } from "@26/shared";
+import { kartNeutral } from "@byoq/shared";
 import { TouchController } from "./TouchController";
 import { testPad } from "./controls.test-support";
 import type { KartPad } from "./gamepad";

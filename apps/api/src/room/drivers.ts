@@ -1,4 +1,4 @@
-import { defaultDriverStyle, driverChoiceSchema, type LobbyDriver } from "@26/shared";
+import { defaultDriverStyle, driverChoiceSchema, type LobbyDriver } from "@byoq/shared";
 import {
   driverClosedMessage,
   driverFaceMessage,

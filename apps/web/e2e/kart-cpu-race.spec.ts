@@ -13,7 +13,7 @@ test("a lone guest races CPU racers, gets a boosted start and sees the CPU field
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/admin");
-  await page.getByLabel("Administrator email").fill("humzab1711@hotmail.com");
+  await page.getByLabel("Administrator email").fill("admin@example.com");
   await page.getByRole("button", { name: "Email me a code and link" }).click();
   await page
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -24,7 +24,7 @@ test("a lone guest races CPU racers, gets a boosted start and sees the CPU field
   await page.getByRole("button", { name: "Create kart lobby", exact: true }).click();
   await expect(page).toHaveURL(/\/admin\/rooms\/[A-Z0-9]+\/live/);
   const region = page.getByRole("region", { name: "Kart course selection" });
-  await region.getByLabel("Course for this race").selectOption("26-park-v1");
+  await region.getByLabel("Course for this race").selectOption("park-v1");
   await region.getByLabel("CPU racers").selectOption("3");
   await region.getByRole("button", { name: "Save course" }).click();
   await expect(region).toContainText("3 CPU racers");

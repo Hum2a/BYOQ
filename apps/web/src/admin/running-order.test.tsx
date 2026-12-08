@@ -33,8 +33,8 @@ it("moves and removes rounds, excludes drafts, and retries the same save receipt
     <MemoryRouter>
       <RunningOrder
         pack={{
-          id: "birthday",
-          version: "birthday-draft",
+          id: "example",
+          version: "example-draft",
           release: "draft",
           illustrative: false,
           questions,
@@ -102,8 +102,8 @@ it("shows the show length, flags clusters and suggests a mixed order without sav
     <MemoryRouter>
       <RunningOrder
         pack={{
-          id: "birthday",
-          version: "birthday-draft",
+          id: "example",
+          version: "example-draft",
           release: "draft",
           illustrative: false,
           questions,

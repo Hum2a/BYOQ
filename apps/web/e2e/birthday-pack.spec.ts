@@ -16,7 +16,7 @@ test("edits the birthday order and starts the imported room race on a phone", as
     retry = admin.getByRole("button", { name: "Try again", exact: true });
   await expect(email.or(retry)).toBeVisible({ timeout: 30000 });
   if (await retry.isVisible()) await retry.click();
-  await email.fill("humzab1711@hotmail.com");
+  await email.fill("admin@example.com");
   await admin.getByRole("button", { name: "Email me a code and link" }).click();
   await admin
     .getByRole("link", { name: "Open the sign-in confirmation" })
@@ -81,10 +81,10 @@ test("edits the birthday order and starts the imported room race on a phone", as
       (r) => r.url().includes("mario-circuit-test-transformed.glb") && r.ok(),
     );
     await admin.bringToFront();
-    await admin.getByRole("button", { name: "Start birthday game" }).click();
+    await admin.getByRole("button", { name: "Start party pack" }).click();
     await admin
       .getByRole("dialog")
-      .getByRole("button", { name: "Start birthday game", exact: true })
+      .getByRole("button", { name: "Start party pack", exact: true })
       .click();
     await expect(driver.getByText(/Starting grid/)).toBeVisible({ timeout: 20000 });
     await model;

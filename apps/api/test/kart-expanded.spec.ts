@@ -16,7 +16,7 @@ import {
   kartNeutral,
   type KartRace,
   type KartItem,
-} from "@26/shared";
+} from "@byoq/shared";
 function fixture() {
   const race = createKartRace(
     "expanded",

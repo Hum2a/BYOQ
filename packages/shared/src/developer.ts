@@ -4,7 +4,7 @@ export const roomPlayerLimit = 100;
 export const botCountSchema = z.number().int().min(0).max(roomPlayerLimit);
 export const rehearsalConfigSchema = z
   .object({
-    pack: z.enum(["demo", "birthday"]),
+    pack: z.enum(["demo", "example"]),
     botCount: botCountSchema,
     autoAnswers: z.boolean(),
     delayMs: z.number().int().min(0).max(8000),

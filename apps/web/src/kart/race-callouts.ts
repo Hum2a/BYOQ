@@ -1,4 +1,4 @@
-import type { KartRaceView } from "@26/shared";
+import type { KartRaceView } from "@byoq/shared";
 
 /** 1st, 2nd, 3rd, 4th … 11th, 12th, 13th, 21st. */
 export function ordinal(n: number): string {

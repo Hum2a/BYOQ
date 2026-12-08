@@ -6,8 +6,8 @@ interface __BaseEnv_Env {
 	IMAGES?: ImagesBinding;
 	ASSETS: Fetcher;
 	APP_ENV: "staging" | "production" | "local";
-	MEDIA_BUCKET_NAME: "26-humza-media-staging" | "26-humza-media" | "26-humza-media-local";
-	ADMIN_EMAIL: string | "humzab1711@hotmail.com,adenreh@gmail.com";
+	MEDIA_BUCKET_NAME: "byoq-media-staging" | "byoq-media" | "byoq-media-local";
+	ADMIN_EMAIL: string | "admin@example.com,admin@example.com";
 	BETTER_AUTH_SECRET: string | "";
 	BETTER_AUTH_URL: string | "";
 	DATABASE_URL: string | "";
@@ -31,7 +31,7 @@ declare namespace Cloudflare {
 		IMAGES: ImagesBinding;
 		ASSETS: Fetcher;
 		APP_ENV: "staging";
-		MEDIA_BUCKET_NAME: "26-humza-media-staging";
+		MEDIA_BUCKET_NAME: "byoq-media-staging";
 		ADMIN_EMAIL: string;
 		BETTER_AUTH_SECRET: string;
 		BETTER_AUTH_URL: string;
@@ -51,7 +51,7 @@ declare namespace Cloudflare {
 		IMAGES: ImagesBinding;
 		ASSETS: Fetcher;
 		APP_ENV: "production";
-		MEDIA_BUCKET_NAME: "26-humza-media";
+		MEDIA_BUCKET_NAME: "byoq-media";
 		ADMIN_EMAIL: string;
 		BETTER_AUTH_SECRET: string;
 		BETTER_AUTH_URL: string;

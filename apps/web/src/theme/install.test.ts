@@ -14,7 +14,7 @@ describe("browser chrome", () => {
 
   it("publishes the default background for light and dark browser chrome", () => {
     const { chrome, themeColor } = themeDocumentHead();
-    const background = themes["26-basic"].colors.background;
+    const background = themes["byoq-basic"].colors.background;
     expect(themeColor).toBe(background);
     expect(chrome.match(/name="theme-color"/g)).toHaveLength(3);
     expect(chrome).toContain(`name="theme-color" content="${background}"`);
@@ -34,8 +34,8 @@ describe("browser chrome", () => {
       `<meta name="theme-color" content="#000000" />`,
     );
 
-    applyTheme("26-basic");
-    const dark = themes["26-basic"].colors.background;
+    applyTheme("byoq-basic");
+    const dark = themes["byoq-basic"].colors.background;
     expect(themeColors()).toEqual([dark, dark, dark]);
     expect(scheme()).toBe("dark");
     expect(document.querySelectorAll('meta[name="theme-color"]')).toHaveLength(3);
@@ -55,7 +55,7 @@ describe("browser chrome", () => {
       ),
     ).toEqual([null, "(prefers-color-scheme: light)", "(prefers-color-scheme: dark)"]);
 
-    applyTheme("26-basic");
+    applyTheme("byoq-basic");
     expect(document.querySelectorAll('meta[name="theme-color"]')).toHaveLength(3);
     expect(themeColors()).toEqual([dark, dark, dark]);
   });
@@ -79,14 +79,14 @@ describe("theme identity", () => {
       ornament: "moon",
       strength: "bold",
     });
-    applyTheme("26-basic");
+    applyTheme("byoq-basic");
     expect(document.documentElement.dataset).toMatchObject({
       scene: "none",
       marks: "classic",
       ornament: "none",
     });
     window.removeEventListener(themeChangeEvent, listener);
-    expect(seen).toEqual(["persona-3-midnight-hour", "26-basic"]);
+    expect(seen).toEqual(["persona-3-midnight-hour", "byoq-basic"]);
   });
 });
 

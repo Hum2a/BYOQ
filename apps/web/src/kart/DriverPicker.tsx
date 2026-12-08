@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { driverStyles, type DriverStyle, type LobbyDriver } from "@26/shared";
+import { driverStyles, type DriverStyle, type LobbyDriver } from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { CaptureFlow } from "../photo/CaptureFlow";
 import { sendFacePhoto } from "../media/face-upload";

@@ -51,7 +51,7 @@ export function EntryFrame({
         {children}
       </motion.main>
       <footer className="entry-footer">
-        <span>A birthday. A room full of opinions.</span>
+        <span>A quiz night. A room full of opinions.</span>
         <span>26 · Play individually, celebrate together.</span>
       </footer>
     </div>

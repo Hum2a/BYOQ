@@ -10,7 +10,7 @@ globs:
 
 # Question experience
 
-- This is a hosted Kahoot/Jackbox-style party game: Baseer presents, Humza advances the show, guests act on their phones. Design each round as a short presentation with get-ready, answer, sending, locked-in, reveal and score beats. The server owns when each beat occurs.
+- This is a hosted Kahoot/Jackbox-style party game: the presenter talks to the room, the host advances the show, guests act on their phones. Design each round as a short presentation with get-ready, answer, sending, locked-in, reveal and score beats. The server owns when each beat occurs.
 - Phone questions occupy the usable screen, with one unmistakable instruction, the question and generous answer controls. Keep the primary send action in the existing phone dock. Use the shared `QuestionExperience` frame and real `GuestPlay` renderer; bespoke designs keep their own identity inside that frame.
 - Make the next action explicit: “Pick one, then send”, “Slide to your estimate”, or “Locked in — watch the stage”. Clearly distinguish selected, sending and server-accepted answers. Do not label an optimistic selection accepted in a live game.
 - Use deliberate space and large type. Ordinary two-to-six-option questions should fit a phone screen; long ballots, long wording, keyboard entry and enlarged text may scroll vertically. Never clip an answer or shrink essential text just to fit. Check 320, 390 and 430px widths, a short landscape viewport, safe areas and zoom.

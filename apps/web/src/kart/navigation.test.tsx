@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
-import { createKartRace, projectKartRace, parkRoute, parkTrackId } from "@26/shared";
+import { createKartRace, projectKartRace, parkRoute, parkTrackId } from "@byoq/shared";
 import { KartMap } from "./KartMap";
 import { KartDriverView } from "./KartDriverView";
 import { mapHeadingPath, mapSectorPoint, nextMapSector } from "./navigation";
@@ -46,7 +46,7 @@ it("maps original park gates onto the same shared route used by driving", () => 
     0,
   );
   const view = render(<KartMap race={race} personal />);
-  expect(view.container.querySelector('[data-track-road="26-park-v1"]')).toBeTruthy();
+  expect(view.container.querySelector('[data-track-road="park-v1"]')).toBeTruthy();
   expect(view.container.querySelectorAll(".kart-map-checkpoint")).toHaveLength(8);
   expect(screen.getByLabelText("Next sector: 1")).toBeTruthy();
 });

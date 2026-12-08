@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { kartNeutral } from "@26/shared";
+import { kartNeutral } from "@byoq/shared";
 import {
   controlSteering,
   kartControlPreferences,

@@ -13,7 +13,7 @@ export const finale = finaleQuestion({
   minimum: 0,
   maximum: 50,
   step: 1,
-  target: 26,
+  target: 10,
   within: 2,
   tieBreak: "tied",
   contestants: { known: ["Amina", "Bilal"] },

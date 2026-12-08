@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import type { LobbySnapshot } from "@26/shared";
+import type { LobbySnapshot } from "@byoq/shared";
 
 const participantCount = process.env.KART_REHEARSAL_PLAYERS === "2" ? 2 : 50;
 
@@ -91,7 +91,7 @@ test("a quiz transitions to personal phone driving views, a spectator map and a 
   const retry = admin.getByRole("button", { name: "Try again", exact: true });
   await expect(email.or(retry)).toBeVisible({ timeout: 20_000 });
   if (await retry.isVisible()) await retry.click();
-  await email.fill("humzab1711@hotmail.com");
+  await email.fill("admin@example.com");
   await admin.getByRole("button", { name: "Email me a code and link" }).click();
   await admin
     .getByRole("link", { name: "Open the sign-in confirmation" })

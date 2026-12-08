@@ -7,7 +7,7 @@ import {
   type TrendPlayer,
   type TrendQuestion,
   type TrendResponse,
-} from "@26/shared";
+} from "@byoq/shared";
 import { passwordKey } from "../../../../packages/shared/src/party-scoring.ts";
 import type { Question } from "../questions/definition.ts";
 import { hiddenAuthors } from "../questions/hidden-answers.ts";

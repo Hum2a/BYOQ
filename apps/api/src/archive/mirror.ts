@@ -1,4 +1,4 @@
-import { analyticsFactSchema } from "@26/shared";
+import { analyticsFactSchema } from "@byoq/shared";
 import type { ScheduleStorage } from "../room/scheduler.ts";
 import type { ArchiveDocument, PersonalArchive, PublicArchive } from "./document.ts";
 import type { ArchiveWriteResult, ArchiveWriter } from "./store.ts";

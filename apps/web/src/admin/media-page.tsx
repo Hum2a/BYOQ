@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import type { AdminMedia } from "@26/shared";
+import type { AdminMedia } from "@byoq/shared";
 import { Button } from "../ui/primitives";
 import { EntryNotice } from "../ui/entry-frame";
 import { MediaPreview } from "../ui/media-preview";

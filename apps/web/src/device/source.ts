@@ -1,4 +1,4 @@
-import { guarded } from "@26/shared";
+import { guarded } from "@byoq/shared";
 
 type Brand = { brand?: string; version?: string };
 
