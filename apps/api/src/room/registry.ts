@@ -1,7 +1,21 @@
 import { DurableObject } from "cloudflare:workers";
-import { joinCodeSchema, lobbyCreatedSchema, type LobbyCreated } from "@byoq/shared";
+import {
+  joinCodeSchema,
+  lobbyCreatedSchema,
+  takeToken,
+  type LobbyCreated,
+  type RateBucket,
+} from "@byoq/shared";
 import { randomToken } from "./codes.ts";
-import { digestMismatchMessage } from "./limits.ts";
+import {
+  demoCreateRateLimit,
+  demoCreateRateMessage,
+  demoGlobalCreateRateLimit,
+  demoMaxRooms,
+  demoRoomCapMessage,
+  digestMismatchMessage,
+  isPublicLiveDemo,
+} from "./limits.ts";
 import { ensureRegistrySchema } from "./schema.ts";
 import { readPartyOrder, savePartyOrder } from "../questions/party-order.ts";
 import { savePartyOrderSchema } from "@byoq/shared";
@@ -21,6 +35,9 @@ type StoredCreate =
  * A join code maps to a game id after this isolate has slept.
  */
 export class RoomCodeRegistry extends DurableObject<Env> {
+  private demoCreateBuckets = new Map<string, RateBucket>();
+  private demoGlobalCreateBucket: RateBucket | undefined;
+
   async partyOrder() {
     return readPartyOrder(this.ctx.storage.sql);
   }
@@ -276,6 +293,43 @@ export class RoomCodeRegistry extends DurableObject<Env> {
       )
       .toArray()[0];
     return row ? { gameId: row.game_id } : null;
+  }
+
+  async admitPublicDemo(input: {
+    nowMs: number;
+    clientKey: string;
+  }): Promise<
+    { ok: true } | { ok: false; error: "full" | "conflict"; message: string }
+  > {
+    if (!isPublicLiveDemo(this.env.APP_ENV)) {
+      return { ok: true };
+    }
+    const occupied = this.ctx.storage.sql
+      .exec<{ n: number }>("SELECT COUNT(*) AS n FROM code")
+      .toArray()[0]?.n;
+    if ((occupied ?? 0) >= demoMaxRooms) {
+      return { ok: false, error: "full", message: demoRoomCapMessage };
+    }
+    const global = takeToken(
+      this.demoGlobalCreateBucket,
+      demoGlobalCreateRateLimit,
+      input.nowMs,
+    );
+    this.demoGlobalCreateBucket = global.bucket;
+    const perClient = takeToken(
+      this.demoCreateBuckets.get(input.clientKey),
+      demoCreateRateLimit,
+      input.nowMs,
+    );
+    this.demoCreateBuckets.set(input.clientKey, perClient.bucket);
+    if (this.demoCreateBuckets.size > 400) {
+      this.demoCreateBuckets.clear();
+      this.demoCreateBuckets.set(input.clientKey, perClient.bucket);
+    }
+    if (!global.allowed || !perClient.allowed) {
+      return { ok: false, error: "conflict", message: demoCreateRateMessage };
+    }
+    return { ok: true };
   }
 
   async createLobby(input: {

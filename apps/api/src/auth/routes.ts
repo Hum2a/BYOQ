@@ -23,11 +23,12 @@ import type { AppDatabase } from "./create-database.ts";
 import { listLocalInbox, type EmailSender } from "./create-email.ts";
 import { authFailure, copyCookies, jsonData, logAuthFailure } from "./http.ts";
 import { authForRequest } from "./prepare.ts";
-import { sameOriginRejection } from "../credentials/cookies.ts";
+import { demoHostEmail, demoLockedMessage, isPublicLiveDemo } from "../room/limits.ts";
 import { createSqlRoomCredentialDirectory } from "../credentials/directory.ts";
 import { issueRoomCredential } from "../credentials/issue.ts";
 import {
   readCredentialCookie,
+  sameOriginRejection,
   serializeCredentialCookie,
 } from "../credentials/cookies.ts";
 import { credentialLifetimeMs, verifyRoomCredential } from "../credentials/verify.ts";
@@ -44,6 +45,12 @@ type ReadyAuth = {
 
 export function registerAuthRoutes(app: Hono<{ Bindings: Env }>): void {
   app.on(["GET", "POST"], "/api/auth/*", async (c) => {
+    if (isPublicLiveDemo(c.env.APP_ENV)) {
+      return Response.json(
+        { error: "forbidden", message: demoLockedMessage },
+        { status: 403, headers: { "cache-control": "no-store" } },
+      );
+    }
     const ready = await readyAuth(c.env, c.req.url);
     if (ready instanceof Response) {
       return ready;
@@ -52,6 +59,14 @@ export function registerAuthRoutes(app: Hono<{ Bindings: Env }>): void {
   });
 
   app.get("/api/admin/session", async (c) => {
+    if (isPublicLiveDemo(c.env.APP_ENV)) {
+      const control = readCredentialCookie(c.req.header("cookie"), "control");
+      return jsonData(
+        adminSessionSchema.parse(
+          control ? { signedIn: true, email: demoHostEmail } : { signedIn: false },
+        ),
+      );
+    }
     const ready = await readyAuth(c.env, c.req.url);
     if (ready instanceof Response) {
       return ready;
@@ -61,6 +76,12 @@ export function registerAuthRoutes(app: Hono<{ Bindings: Env }>): void {
   });
 
   app.post("/api/admin/magic-link", async (c) => {
+    if (isPublicLiveDemo(c.env.APP_ENV)) {
+      return Response.json(
+        { error: "forbidden", message: demoLockedMessage },
+        { status: 403, headers: { "cache-control": "no-store" } },
+      );
+    }
     const rejected = rejectCrossSite(c.req.raw);
     if (rejected) {
       return rejected;

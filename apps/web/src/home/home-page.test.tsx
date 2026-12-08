@@ -6,7 +6,10 @@ import { fetchAdminSession } from "../admin/admin-api";
 import { resumeGuest } from "../live/room-api";
 
 vi.mock("../admin/admin-api", () => ({ fetchAdminSession: vi.fn() }));
-vi.mock("../live/room-api", () => ({ resumeGuest: vi.fn() }));
+vi.mock("../live/room-api", () => ({
+  resumeGuest: vi.fn(),
+  createLobby: vi.fn(),
+}));
 
 beforeEach(() => {
   vi.resetAllMocks();

@@ -585,3 +585,71 @@ it("authenticates order writes, bounds chunked bodies and returns revision confl
   );
   expect((await post(JSON.stringify(input))).status).toBe(401);
 });
+
+it("lets a demo host open their room and refuses the catalogue", async () => {
+  const snapshot: shared.LobbySnapshot = {
+    gameId: "ABCDEFGH",
+    joinCode: "ABCDEF",
+    phase: "lobby",
+    paused: false,
+    held: false,
+    deadlineAt: null,
+    remainingMs: null,
+    serverNow: 1,
+    stateVersion: 1,
+    questionSetVersion: "demo-2026-09-22",
+    scoringVersion: "demo-2026-09-22",
+    players: [],
+    play: null,
+    cloud: [],
+    namesReveal: null,
+    stageHidden: false,
+    finishAfterRound: false,
+    revealNonce: 0,
+    media: [],
+    trolls: {
+      token: "locked",
+      cooldownUntil: null,
+      offers: [],
+      active: [],
+      announcement: null,
+    },
+    connections: { guests: 0, stage: 0, control: 1 },
+    kartLobby: { createdAt: 1, trackId: "park-v1", history: [] },
+  };
+  const demo = {
+    ...bindings,
+    APP_ENV: "demo",
+    ROOM_CODE_REGISTRY: { getByName: () => ({ hasGame: async () => true }) },
+    PARTY_ROOM: {
+      getByName: () => ({ adminRoom: async () => ({ ok: true, snapshot }) }),
+    },
+  } as unknown as Env;
+  const origin = "https://example.com";
+  const cookie = "byoq_room_control=id.secret";
+  const headers = { origin, cookie, "x-26-kart-tracks": "2" };
+  const catalogue = await app.request(
+    "https://example.com/api/admin/content",
+    { headers },
+    demo,
+  );
+  expect(catalogue.status).toBe(403);
+  const listed = await app.request(
+    "https://example.com/api/admin/rooms",
+    { headers },
+    demo,
+  );
+  expect(listed.status).toBe(403);
+  const opened = await app.request(
+    "https://example.com/api/admin/rooms/ABCDEFGH",
+    { headers },
+    demo,
+  );
+  expect(opened.status).toBe(200);
+  const unsigned = await app.request(
+    "https://example.com/api/admin/rooms/ABCDEFGH",
+    { headers: { origin, "x-26-kart-tracks": "2" } },
+    demo,
+  );
+  expect(unsigned.status).toBe(401);
+});

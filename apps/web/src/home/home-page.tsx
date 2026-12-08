@@ -1,17 +1,34 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { motion } from "motion/react";
 import { useAdminSession } from "../admin/use-admin-session";
-import { resumeGuest } from "../live/room-api";
+import { isDemoBuild, sourceRepoUrl } from "../api/demo-mode";
+import { createLobby, resumeGuest } from "../live/room-api";
 import { EntryFrame } from "../ui/entry-frame";
-import { LinkButton } from "../ui/primitives";
+import { Button, LinkButton, StatusMessage } from "../ui/primitives";
 
 export function HomePage() {
   const admin = useAdminSession();
+  const navigate = useNavigate();
   const [hasGame, setHasGame] = useState(false);
+  const [hosting, setHosting] = useState(false);
+  const [hostNotice, setHostNotice] = useState("");
+  const createId = useRef<string | undefined>(undefined);
   const signedIn = admin.state === "ready" && admin.session.signedIn;
-  const adminPath = signedIn ? "/admin" : "/admin/login";
-  const adminLabel = signedIn ? "Open admin" : "Admin sign in";
+  const adminPath = isDemoBuild
+    ? signedIn
+      ? "/admin"
+      : "/"
+    : signedIn
+      ? "/admin"
+      : "/admin/login";
+  const adminLabel = isDemoBuild
+    ? signedIn
+      ? "Open host desk"
+      : "Host a demo room"
+    : signedIn
+      ? "Open admin"
+      : "Admin sign in";
   useEffect(() => {
     document.title = "BYOQ · Bring Your Own Questions";
     let active = true;
@@ -24,13 +41,50 @@ export function HomePage() {
       active = false;
     };
   }, []);
+  async function hostDemoRoom() {
+    setHosting(true);
+    setHostNotice("");
+    createId.current ??= crypto.randomUUID();
+    try {
+      const result = await createLobby(createId.current);
+      if ("error" in result) {
+        setHostNotice(result.error);
+        return;
+      }
+      createId.current = undefined;
+      await navigate(`/admin/rooms/${result.gameId}/live`);
+    } catch {
+      setHostNotice(
+        "We couldn’t confirm the room. Try again; the same request will be reused.",
+      );
+    } finally {
+      setHosting(false);
+    }
+  }
   return (
     <EntryFrame
       wide
       navigation={
-        <Link className="entry-text-link" to={adminPath}>
-          {adminLabel}
-        </Link>
+        isDemoBuild ? (
+          signedIn ? (
+            <Link className="entry-text-link" to={adminPath}>
+              {adminLabel}
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className="entry-text-link"
+              disabled={hosting}
+              onClick={() => void hostDemoRoom()}
+            >
+              {hosting ? "Opening…" : "Host a demo room"}
+            </button>
+          )
+        ) : (
+          <Link className="entry-text-link" to={adminPath}>
+            {adminLabel}
+          </Link>
+        )
       }
     >
       <div className="home-layout">
@@ -41,10 +95,18 @@ export function HomePage() {
             <br />
             <em>Their phones.</em>
           </h1>
-          <p>
-            One room. Everyone playing. Bring your opinions, your best guesses, and your
-            phone.
-          </p>
+          {isDemoBuild ? (
+            <p>
+              Public live demo of the example pack. Host a room from this page, then
+              join on your phone. No sign-in. Fork it if you want your own questions.
+            </p>
+          ) : (
+            <p>
+              One room. Everyone playing. Bring your opinions, your best guesses, and
+              your phone.
+            </p>
+          )}
+          {hostNotice ? <StatusMessage>{hostNotice}</StatusMessage> : null}
           {hasGame ? (
             <motion.div
               className="home-return"
@@ -90,10 +152,32 @@ export function HomePage() {
             </LinkButton>
           </div>
           <div className="home-admin">
-            <p>Running the night?</p>
-            <Link className="entry-text-link" to={adminPath}>
-              {adminLabel}
-            </Link>
+            {isDemoBuild ? (
+              <>
+                <p>Try hosting the example pack.</p>
+                {signedIn ? (
+                  <Link className="entry-text-link" to={adminPath}>
+                    {adminLabel}
+                  </Link>
+                ) : (
+                  <Button disabled={hosting} onClick={() => void hostDemoRoom()}>
+                    {hosting ? "Opening…" : "Host a demo room"}
+                  </Button>
+                )}
+                <p>
+                  <a className="entry-text-link" href={sourceRepoUrl}>
+                    Fork it / Use this template
+                  </a>
+                </p>
+              </>
+            ) : (
+              <>
+                <p>Running the night?</p>
+                <Link className="entry-text-link" to={adminPath}>
+                  {adminLabel}
+                </Link>
+              </>
+            )}
           </div>
         </section>
       </div>

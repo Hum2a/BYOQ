@@ -65,7 +65,9 @@ import {
   adjustmentReasonMessage,
   wallSettingsMessage,
   controlMissingMessage,
+  demoPartyOnlyMessage,
   isLocalApp,
+  isPublicLiveDemo,
   roomMissingMessage,
 } from "./limits.ts";
 import { rejectUnlessRoomCreator } from "./access.ts";
@@ -114,9 +116,14 @@ export function registerRoomRoutes(app: Hono<{ Bindings: Env }>): void {
     return jsonData(botSessionsSchema.parse({ sessions: result.sessions }));
   });
   app.post("/api/rooms", async (c) => {
-    const rejected = await rejectUnlessRoomCreator(c.req.raw, c.env);
-    if (rejected) {
-      return rejected;
+    const demo = isPublicLiveDemo(c.env.APP_ENV);
+    if (!demo) {
+      const rejected = await rejectUnlessRoomCreator(c.req.raw, c.env);
+      if (rejected) {
+        return rejected;
+      }
+    } else if (sameOriginRejection(c.req.raw)) {
+      return authFailure("forbidden", 403);
     }
     const body = await readJson(c.req.raw);
     const requestId = readRequestId(body);
@@ -152,6 +159,26 @@ export function registerRoomRoutes(app: Hono<{ Bindings: Env }>): void {
       return roomFailure(400, "invalid", "Choose valid rehearsal settings.");
     if (!requestId) {
       return roomFailure(400, "invalid", "That request was not accepted.");
+    }
+    if (demo) {
+      if (kind !== "party" || rehearsalValue !== undefined || customCode) {
+        return roomFailure(400, "invalid", demoPartyOnlyMessage);
+      }
+      const clientKey =
+        c.req.header("cf-connecting-ip")?.trim() ||
+        c.req.header("x-forwarded-for")?.split(",")[0]?.trim() ||
+        "unknown";
+      const admitted = await codes(c.env).admitPublicDemo({
+        nowMs: Date.now(),
+        clientKey,
+      });
+      if (!admitted.ok) {
+        return roomFailure(
+          admitted.error === "full" ? 409 : 429,
+          admitted.error,
+          admitted.message,
+        );
+      }
     }
     const created = await codes(c.env).createLobby({
       requestId,

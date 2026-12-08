@@ -1,5 +1,6 @@
 import { logError } from "../log.ts";
 import { presentBinding } from "../auth/bindings.ts";
+import { isPublicLiveDemo } from "../room/limits.ts";
 import { openDatabase } from "../auth/create-database.ts";
 import { archiveExportJobId, archiveRetainJobId } from "../room/lifecycle.ts";
 import { commitAndArm, type ScheduleStorage } from "../room/scheduler.ts";
@@ -19,6 +20,9 @@ export async function archiveWriterFor(
   env: { APP_ENV?: string; DATABASE_URL?: string },
   storage: ScheduleStorage,
 ): Promise<ArchiveWriter> {
+  if (isPublicLiveDemo(env.APP_ENV ?? "")) {
+    return unavailableArchive();
+  }
   const databaseUrl = presentBinding(env.DATABASE_URL);
   if (databaseUrl) {
     const appEnv =

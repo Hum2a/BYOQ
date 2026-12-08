@@ -1,4 +1,5 @@
 import type { LobbySnapshot } from "@byoq/shared";
+import { isDemoBuild } from "../api/demo-mode";
 
 /**
  * Every feature of the app and where the host sees, controls and rehearses it.
@@ -313,11 +314,31 @@ export function featurePath(feature: AdminFeature, gameId?: string): string {
   return feature.path ? `/admin/${feature.path}` : "/admin";
 }
 
-export const globalFeatures = adminFeatures.filter(
+export const demoHiddenFeatureIds = [
+  "home",
+  "rooms",
+  "content",
+  "kart",
+  "troll-catalogue",
+  "developer",
+  "settings",
+  "media",
+  "wall",
+] as const;
+
+export function visibleAdminFeatures(): readonly AdminFeature[] {
+  if (!isDemoBuild) return adminFeatures;
+  const hidden = new Set<string>(demoHiddenFeatureIds);
+  return adminFeatures.filter((feature) => !hidden.has(feature.id));
+}
+
+export const globalFeatures = visibleAdminFeatures().filter(
   (feature) => feature.scope === "global",
 );
-export const roomFeatures = adminFeatures.filter((feature) => feature.scope === "room");
+export const roomFeatures = visibleAdminFeatures().filter(
+  (feature) => feature.scope === "room",
+);
 
 export function featuresInGroup(group: AdminNavGroup): AdminFeature[] {
-  return adminFeatures.filter((feature) => feature.group === group);
+  return visibleAdminFeatures().filter((feature) => feature.group === group);
 }

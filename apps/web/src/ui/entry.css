@@ -220,6 +220,18 @@
   color: var(--muted);
   line-height: 1.55;
 }
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 .home-admin {
   display: flex;
   flex-wrap: wrap;

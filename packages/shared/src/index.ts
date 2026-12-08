@@ -161,7 +161,7 @@ export type {
 } from "./device-context.ts";
 
 /** Runtime configuration supplied as a Worker var, not a process environment. */
-export const appEnvironmentSchema = z.enum(["local", "staging", "production"]);
+export const appEnvironmentSchema = z.enum(["local", "staging", "production", "demo"]);
 
 export type AppEnvironment = z.infer<typeof appEnvironmentSchema>;
 

@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const environments = ["local", "staging", "production"] as const;
+export const environments = ["local", "staging", "production", "demo"] as const;
 export type TargetEnvironment = (typeof environments)[number];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

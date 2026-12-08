@@ -5,8 +5,8 @@ interface __BaseEnv_Env {
 	MEDIA_BUCKET: R2Bucket;
 	IMAGES?: ImagesBinding;
 	ASSETS: Fetcher;
-	APP_ENV: "staging" | "production" | "local";
-	MEDIA_BUCKET_NAME: "byoq-media-staging" | "byoq-media" | "byoq-media-local";
+	APP_ENV: "staging" | "production" | "local" | "demo";
+	MEDIA_BUCKET_NAME: "byoq-media-staging" | "byoq-media" | "byoq-media-local" | "byoq-media-demo";
 	ADMIN_EMAIL: string | "admin@example.com,admin@example.com";
 	BETTER_AUTH_SECRET: string | "";
 	BETTER_AUTH_URL: string | "";
@@ -61,6 +61,15 @@ declare namespace Cloudflare {
 		R2_ACCOUNT_ID: string;
 		R2_ACCESS_KEY_ID: string;
 		R2_SECRET_ACCESS_KEY: string;
+		CLIENT_API_KEY: string;
+		PARTY_ROOM: DurableObjectNamespace<import("./src/index").PartyRoom>;
+		ROOM_CODE_REGISTRY: DurableObjectNamespace<import("./src/index").RoomCodeRegistry>;
+	}
+	interface DemoEnv {
+		MEDIA_BUCKET: R2Bucket;
+		ASSETS: Fetcher;
+		APP_ENV: "demo";
+		MEDIA_BUCKET_NAME: "byoq-media-demo";
 		CLIENT_API_KEY: string;
 		PARTY_ROOM: DurableObjectNamespace<import("./src/index").PartyRoom>;
 		ROOM_CODE_REGISTRY: DurableObjectNamespace<import("./src/index").RoomCodeRegistry>;

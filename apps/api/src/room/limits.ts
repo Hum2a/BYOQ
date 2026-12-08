@@ -177,3 +177,28 @@ export const mediaAttemptMessage = "That upload could not be checked again.";
 export function isLocalApp(appEnv: string): boolean {
   return appEnv === "local";
 }
+
+/** Public workers.dev demo: example pack, no admin login, no email. */
+export function isPublicLiveDemo(appEnv: string): boolean {
+  return appEnv === "demo";
+}
+
+export const demoMaxPlayers = 24;
+export const demoMaxRooms = 32;
+export const demoCreateRateLimit = { capacity: 4, refillPerSecond: 0.1 };
+export const demoGlobalCreateRateLimit = { capacity: 20, refillPerSecond: 1 };
+export const demoHostEmail = "demo-host@example.com";
+export const demoLockedMessage =
+  "This live demo does not include that host tool. Host a room from the home page.";
+export const demoMediaDisabledMessage =
+  "Photo and voice uploads are switched off on this live demo.";
+export const demoRoomCapMessage =
+  "This live demo is full. Try again in a few minutes, or fork the repo and deploy your own.";
+export const demoCreateRateMessage =
+  "Too many demo rooms from this network. Wait a moment and try again.";
+export const demoPartyOnlyMessage =
+  "This live demo only hosts the example pack. Kart lobbies, rehearsals and custom join codes are switched off.";
+
+export function playerCapForApp(appEnv: string): number {
+  return isPublicLiveDemo(appEnv) ? demoMaxPlayers : maxPlayers;
+}

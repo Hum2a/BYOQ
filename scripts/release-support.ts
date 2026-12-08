@@ -6,7 +6,7 @@ import {
   type TargetEnvironment,
 } from "./env-files.ts";
 
-export const deployableEnvironments = ["staging", "production"] as const;
+export const deployableEnvironments = ["staging", "production", "demo"] as const;
 export type DeployableEnvironment = (typeof deployableEnvironments)[number];
 
 export type WorkerRelease = {
@@ -21,6 +21,7 @@ export type WorkerRelease = {
 export type GeneratedWorkerConfig = {
   name?: string;
   targetEnvironment?: string;
+  workers_dev?: boolean;
   routes?: Array<{ pattern?: string; custom_domain?: boolean }>;
   [key: string]: unknown;
 };
@@ -38,11 +39,11 @@ export function resolveDeployableEnvironment(
   if (value === "prod") {
     return "production";
   }
-  if (value === "staging" || value === "production") {
+  if (value === "staging" || value === "production" || value === "demo") {
     return value;
   }
   throw new Error(
-    "Pass --env staging or --env production. The local Worker is not deployable.",
+    "Pass --env staging, --env production, or --env demo. The local Worker is not deployable.",
   );
 }
 
@@ -71,7 +72,9 @@ export function resolveReleaseTargets(
 }
 
 export function publicHostname(environment: DeployableEnvironment): string {
-  return environment === "staging" ? "byoq-staging.example.com" : "byoq.example.com";
+  if (environment === "staging") return "byoq-staging.example.com";
+  if (environment === "demo") return "byoq-demo.<your-subdomain>.workers.dev";
+  return "byoq.example.com";
 }
 
 export function publicOrigin(environment: DeployableEnvironment): string {
@@ -85,7 +88,12 @@ export function workerRelease(
   return {
     environment,
     cloudflareEnv: environment,
-    workerName: environment === "staging" ? "byoq-staging" : "byoq",
+    workerName:
+      environment === "staging"
+        ? "byoq-staging"
+        : environment === "demo"
+          ? "byoq-demo"
+          : "byoq",
     hostname: publicHostname(environment),
     origin: publicOrigin(environment),
     generatedConfigPath: path.join(
@@ -164,7 +172,8 @@ export function retargetGeneratedWorkerConfig(
   if (
     config.name === "byoq-local" ||
     (config.targetEnvironment !== "staging" &&
-      config.targetEnvironment !== "production")
+      config.targetEnvironment !== "production" &&
+      config.targetEnvironment !== "demo")
   ) {
     throw new Error(
       "The generated Worker is still byoq-local. Build with CLOUDFLARE_ENV set before deploying.",
@@ -208,6 +217,20 @@ export function assertGeneratedWorkerConfig(
     throw new Error(
       `Generated targetEnvironment is ${config.targetEnvironment ?? "(missing)"}, expected ${release.environment}.`,
     );
+  }
+  if (release.environment === "demo") {
+    if (config.workers_dev === false) {
+      throw new Error(
+        "Generated demo Worker must keep workers_dev enabled. It is served on workers.dev, not a custom domain.",
+      );
+    }
+    const customDomain = config.routes?.some((route) => route.custom_domain === true);
+    if (customDomain) {
+      throw new Error(
+        "Generated demo Worker must not attach a custom domain. Serve it on workers.dev.",
+      );
+    }
+    return;
   }
   const attached = config.routes?.some(
     (route) => route.pattern === release.hostname && route.custom_domain === true,

@@ -6,6 +6,7 @@ import { LiquidGround } from "./liquid-ground";
 import { ThemePicker } from "../theme/theme-picker";
 import { Wordmark } from "../theme/wordmark";
 import "./entry.css";
+import { isDemoBuild, sourceRepoUrl } from "../api/demo-mode";
 import { StatusMessage } from "./primitives";
 
 export function EntryFrame({
@@ -37,6 +38,11 @@ export function EntryFrame({
           <Wordmark />
         </Link>
         <nav aria-label="Main" className="entry-nav">
+          {isDemoBuild ? (
+            <span className="demo-badge" title="Public live demo of the example pack">
+              Demo
+            </span>
+          ) : null}
           {navigation}
           <ThemePicker />
         </nav>
@@ -51,8 +57,19 @@ export function EntryFrame({
         {children}
       </motion.main>
       <footer className="entry-footer">
-        <span>A quiz night. A room full of opinions.</span>
-        <span>26 · Play individually, celebrate together.</span>
+        {isDemoBuild ? (
+          <>
+            <span>Public live demo · example pack</span>
+            <a className="entry-text-link" href={sourceRepoUrl}>
+              Fork it / Use this template
+            </a>
+          </>
+        ) : (
+          <>
+            <span>A quiz night. A room full of opinions.</span>
+            <span>26 · Play individually, celebrate together.</span>
+          </>
+        )}
       </footer>
     </div>
   );

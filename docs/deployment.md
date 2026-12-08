@@ -4,26 +4,27 @@
 
 This file is the deployable configuration for byoq.example.com. One Worker serves the React assets and the API. A staging or production deploy publishes both in one `wrangler deploy`.
 
-| Environment | Public origin                    | Worker name    |
-| ----------- | -------------------------------- | -------------- |
-| Staging     | https://byoq-staging.example.com | `byoq-staging` |
-| Production  | https://byoq.example.com         | `byoq`         |
+| Environment | Public origin                                    | Worker name    |
+| ----------- | ------------------------------------------------ | -------------- |
+| Staging     | https://byoq-staging.example.com                 | `byoq-staging` |
+| Production  | https://byoq.example.com                         | `byoq`         |
+| Demo        | `https://byoq-demo.<your-subdomain>.workers.dev` | `byoq-demo`    |
 
-Those hostnames are Worker custom domains. Remote environments set `workers_dev` to false. Leave `account_id` unset in `apps/api/wrangler.jsonc` so Wrangler uses `wrangler login` or `CLOUDFLARE_ACCOUNT_ID`. Point the custom-domain patterns at your own zone.
+Staging and production hostnames are Worker custom domains (`workers_dev` false). The live demo Worker is `byoq-demo` on workers.dev with no custom domain; see [Live demo deployment](deploy-demo.md). Leave `account_id` unset in `apps/api/wrangler.jsonc` so Wrangler uses `wrangler login` or `CLOUDFLARE_ACCOUNT_ID`. Point the custom-domain patterns at your own zone.
 
 Pinned content for the current build:
 
-| Item                   | Value                                                             |
-| ---------------------- | ----------------------------------------------------------------- |
-| Compatibility date     | `2026-09-22`                                                      |
-| Wrangler migration tag | `v1`, classes `PartyRoom` and `RoomCodeRegistry`                  |
-| Room SQLite schema     | `schema_meta` version 14, applied inside the room                 |
-| Archive schema         | version 2                                                         |
-| Question set           | `demo-2026-09-22`                                                 |
-| Scoring version        | `unreleased`                                                      |
-| Worker names           | local `byoq-local`, staging `byoq-staging`, production `byoq`     |
-| Public hosts           | staging `byoq-staging.example.com`, production `byoq.example.com` |
-| Media buckets          | `byoq-media-local`, `byoq-media-staging`, `byoq-media`            |
+| Item                   | Value                                                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Compatibility date     | `2026-09-22`                                                                                                     |
+| Wrangler migration tag | `v1`, classes `PartyRoom` and `RoomCodeRegistry`                                                                 |
+| Room SQLite schema     | `schema_meta` version 14, applied inside the room                                                                |
+| Archive schema         | version 2                                                                                                        |
+| Question set           | `demo-2026-09-22`                                                                                                |
+| Scoring version        | `unreleased`                                                                                                     |
+| Worker names           | local `byoq-local`, staging `byoq-staging`, production `byoq`, demo `byoq-demo`                                  |
+| Public hosts           | staging `byoq-staging.example.com`, production `byoq.example.com`, demo `byoq-demo.<your-subdomain>.workers.dev` |
+| Media buckets          | `byoq-media-local`, `byoq-media-staging`, `byoq-media`, demo `byoq-media-demo`                                   |
 
 `vars`, Durable Object bindings, R2 bindings, `secrets`, and `images` are repeated on each Wrangler environment. The `v1` migration is inherited. A later migration tag may add a class. It must not delete or recreate `PartyRoom` or `RoomCodeRegistry`. Room table changes stay additive inside `ensurePartySchema`. An unknown schema version throws. Do not delete the Durable Object database to recover.
 
@@ -188,6 +189,8 @@ Names only. Prefer `npm run secrets-sync:staging` after filling `apps/api/.dev.v
 - `CLIENT_API_KEY`
 
 `CLIENT_API_KEY` must match `VITE_CLIENT_API_KEY` in the matching `.env.{env}` file used at build time. Rotate both together with `npm run client-api-key:rotate -- --env staging`, rebuild, then sync secrets. The SPA embeds the Vite value in the client bundle. This blocks casual direct API access; it is not a hidden server secret.
+
+The live demo Worker (`npm run deploy:demo`) requires only `CLIENT_API_KEY`. Postgres and email secrets stay unset. See [Live demo deployment](deploy-demo.md).
 
 `EMAIL_TEST_RECIPIENT` is required on staging. Results mail is sent only to that address; if the name is unset, delivery refuses to send. Local development can opt into the same restriction by setting it. Production always sends to the requested guest address, even if an old test-recipient binding remains. Admin sign-in is not limited by this setting. This source change takes effect when deployed; it does not inspect or remove any existing secret.
 

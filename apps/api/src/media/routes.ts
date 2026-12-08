@@ -18,6 +18,8 @@ import { createPhotoProcessor } from "./photo.ts";
 import { uploadTarget } from "./presign.ts";
 import { r2ObjectStore, readAcceptedBody } from "./store.ts";
 import {
+  demoMediaDisabledMessage,
+  isPublicLiveDemo,
   mediaLargeMessage,
   mediaMissingMessage,
   mediaTypeMessage,
@@ -46,6 +48,9 @@ export function registerMediaRoutes(app: Hono<{ Bindings: Env }>): void {
     return new Response(result.bytes, { headers: acceptedMediaHeaders("image/jpeg") });
   });
   app.post("/api/rooms/:gameId/media/slots", async (c) => {
+    if (isPublicLiveDemo(c.env.APP_ENV)) {
+      return roomFailure(403, "forbidden", demoMediaDisabledMessage);
+    }
     if (sameOriginRejection(c.req.raw)) {
       return authFailure("forbidden", 403);
     }

@@ -279,6 +279,7 @@ describe("phase lifecycle", () => {
     expect(isLocalApp("local")).toBe(true);
     expect(isLocalApp("staging")).toBe(false);
     expect(isLocalApp("production")).toBe(false);
+    expect(isLocalApp("demo")).toBe(false);
   });
 
   it("formats a countdown from the server deadline without a stored tick", () => {
