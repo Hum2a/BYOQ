@@ -94,12 +94,14 @@ if (command === "migrate") {
       syncSecrets(environment);
     }
   } else {
-    const preparedSecrets =
-      command === "full"
-        ? new Map(
-            targets.map((environment) => [environment, prepareSecrets(environment)]),
-          )
-        : undefined;
+    const preparedSecrets = new Map<DeployableEnvironment, SecretCollection>();
+    for (const environment of targets) {
+      // Demo attaches CLIENT_API_KEY on every deploy. The Worker often does
+      // not exist yet, so `wrangler secret put` cannot run first.
+      if (command === "full" || environment === "demo") {
+        preparedSecrets.set(environment, prepareSecrets(environment));
+      }
+    }
     if (command === "full" && !dryRun) {
       for (const environment of targets) {
         migrateEnvironment(environment);
@@ -108,7 +110,7 @@ if (command === "migrate") {
     buildRelease(targets);
     for (const environment of targets) {
       deployEnvironment(environment, {
-        prepared: preparedSecrets?.get(environment),
+        prepared: preparedSecrets.get(environment),
       });
     }
   }
@@ -216,6 +218,11 @@ function prepareSecrets(environment: DeployableEnvironment) {
   const filePath = devVarsPath(environment);
   const fileLabel = path.relative(root, filePath);
   if (!existsSync(filePath)) {
+    if (environment === "demo") {
+      throw new Error(
+        `Missing ${fileLabel}. Run npm run env:sync -- --env demo, then npm run client-api-key:rotate -- --env demo. Demo deploys attach CLIENT_API_KEY with --secrets-file because the Worker does not exist yet, so wrangler secret put cannot run first.`,
+      );
+    }
     throw new Error(
       `Missing ${fileLabel}. Run npm run env:sync, then fill in the required values.`,
     );

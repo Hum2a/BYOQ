@@ -1,8 +1,9 @@
+import { clientApiKeyHeader } from "@byoq/shared";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 vi.mock("../api/client-key.ts", () => ({
   clientApiHeaders: (extra: Record<string, string> = {}) => ({
-    "x-26-client-key": "test-key",
+    "x-byoq-client-key": "test-key",
     ...extra,
   }),
 }));
@@ -69,7 +70,7 @@ it("keeps the key header and cookies on a same-origin upload", async () => {
     () => {},
   );
   expect(sent[0]).toMatchObject({
-    headers: { "content-type": "image/jpeg", "x-26-client-key": "test-key" },
+    headers: { "content-type": "image/jpeg", [clientApiKeyHeader]: "test-key" },
     credentials: true,
   });
 });

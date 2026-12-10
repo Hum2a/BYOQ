@@ -4,11 +4,11 @@
 
 This is the public **workers.dev** demo: anyone can host and join a room that runs the example pack. It is not a private party environment. Do not attach a custom domain. Do not point it at Neon, Resend, or Better Auth.
 
-The Worker name is `byoq-demo`. After a first deploy, Cloudflare prints the workers.dev URL. Until you know your account subdomain, treat this as the placeholder:
+The Worker name is `byoq-demo`. This repository's live demo is:
 
-`https://byoq-demo.<your-subdomain>.workers.dev`
+`https://byoq-demo.humzab.workers.dev`
 
-Replace that in the README Live demo section once you have the real hostname.
+A fork on another Cloudflare account gets its own `https://byoq-demo.<your-subdomain>.workers.dev` URL. Cloudflare prints that hostname after the first deploy.
 
 ## What this environment is
 
@@ -50,22 +50,46 @@ Postgres (`DATABASE_URL`, `BETTER_AUTH_*`, `ADMIN_EMAIL`) and email (`RESEND_*`)
 
 ## Forker steps
 
-From a checkout of this repository, on an account you control:
+From a checkout of this repository, on an account you control. Commands are Node scripts and work on Windows (PowerShell or cmd) as well as macOS and Linux.
 
 ```bash
 npm install
 npx wrangler login
-npm run env:sync
+npm run env:sync -- --env demo
 npm run client-api-key:rotate -- --env demo
 npx wrangler r2 bucket create byoq-media-demo
-npx wrangler secret put CLIENT_API_KEY --config apps/api/wrangler.jsonc --env demo
-# paste the same value written to apps/api/.dev.vars.demo
 npm run deploy:demo
 ```
 
-`npm run secrets-sync:demo` uploads `CLIENT_API_KEY` from `apps/api/.dev.vars.demo` if you prefer bulk sync over `secret put`.
+If `wrangler login` can see more than one Cloudflare account, set `CLOUDFLARE_ACCOUNT_ID` first so Wrangler targets the right one:
 
-`npm run deploy:demo` builds with `CLOUDFLARE_ENV=demo` and deploys Worker `byoq-demo` with `workers_dev` enabled. It does not migrate Postgres. It does not require a clean `master` branch. It does not attach a custom domain.
+```powershell
+$env:CLOUDFLARE_ACCOUNT_ID = "<account id>"
+```
+
+```bash
+export CLOUDFLARE_ACCOUNT_ID=<account id>
+```
+
+`npm run deploy:demo` builds with `CLOUDFLARE_ENV=demo` and deploys Worker `byoq-demo` with `workers_dev` enabled. It attaches `CLIENT_API_KEY` from `apps/api/.dev.vars.demo` using Wrangler `--secrets-file` (a temporary file that contains only that name). It does not migrate Postgres. It does not require a clean `master` branch. It does not attach a custom domain.
+
+### First deploy and required secrets
+
+`env.demo.secrets.required` is `CLIENT_API_KEY`. Wrangler refuses a deploy while that secret is unset. On a brand-new account the Worker does not exist yet, so this also fails:
+
+```bash
+npx wrangler secret put CLIENT_API_KEY --config apps/api/wrangler.jsonc --env demo
+```
+
+The error looks like `required secrets have not been set: CLIENT_API_KEY`. `npm run secrets-sync:demo` (`wrangler secret bulk`) has the same problem until the Worker exists.
+
+The working first-deploy command (after `npm run build` with `CLOUDFLARE_ENV=demo`) is:
+
+```bash
+npx wrangler deploy --config apps/web/dist/byoq_local/wrangler.json --secrets-file <file containing only CLIENT_API_KEY=...>
+```
+
+`npm run deploy:demo` does that automatically: it reads `apps/api/.dev.vars.demo` and fails locally if that file is missing. Generate the key with `npm run env:sync -- --env demo` and then `npm run client-api-key:rotate -- --env demo` before the first deploy. Do not commit `.dev.vars.demo` or `.env.demo`.
 
 Confirm:
 
@@ -77,7 +101,6 @@ You should see `"environment":"demo"`. Open the origin on a phone, tap **Host a 
 
 ## After deploy
 
-- Put the real workers.dev URL in the README Live demo section.
 - Optional: set an R2 lifecycle on `byoq-media-demo` (expire after 1 day).
 - Do not run `npm run db:migrate:*` against demo. There is no database.
 - Do not run `npm run deploy:demo:full` — that command does not exist, because a “full” release migrates Neon.

@@ -70,7 +70,11 @@ export type {
   AdminTrolls,
 } from "./admin.ts";
 
-export { clientApiKeyHeader, clientApiKeyQueryParam } from "./client-api-key.ts";
+export {
+  clientApiKeyHeader,
+  clientApiKeyQueryParam,
+  legacyClientApiKeyHeader,
+} from "./client-api-key.ts";
 export {
   funFactCap,
   funFactCardSchema,

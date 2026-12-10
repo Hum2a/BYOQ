@@ -30,11 +30,11 @@ Open http://localhost:5173
 
 A public workers.dev deployment of the example pack, with no admin login and no email:
 
-`https://byoq-demo.<your-subdomain>.workers.dev`
+`https://byoq-demo.humzab.workers.dev`
 
 Host a room from the home page, then join on a phone with the code. Photo uploads, catalogue editing, and magic-link sign-in are switched off.
 
-[Fork it / Use this template](https://github.com/Hum2a/BYOQ) and follow [docs/deploy-demo.md](docs/deploy-demo.md) to put your own demo on your Cloudflare account (`npm run deploy:demo`). Postgres and Resend are not required for that environment.
+[Fork it / Use this template](https://github.com/Hum2a/BYOQ) and follow [docs/deploy-demo.md](docs/deploy-demo.md) to put your own demo on your Cloudflare account (`npm run deploy:demo`). Forks get their own `https://byoq-demo.<your-subdomain>.workers.dev` URL. Postgres and Resend are not required for that environment.
 
 ## Write questions
 
