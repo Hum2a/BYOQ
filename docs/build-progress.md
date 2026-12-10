@@ -27,7 +27,7 @@ Wrangler `env.demo` deploys Worker `byoq-demo` on workers.dev. Anyone can host t
 - `npm run format:check` — pass
 - `npm run test:unit` — 1028 passed
 - `npm run test -w @byoq/api` — 806 passed
-- `npm run test:release` — 90 passed
+- `npm run test:release` — 91 passed
 - `npm run content:check` — demo and example packs pass
 - `npm run build` — pass, web gzip budgets hold
 

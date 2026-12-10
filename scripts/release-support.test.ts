@@ -143,6 +143,16 @@ test("only required non-empty secrets are prepared", () => {
       }),
     /byoq-staging\.example\.com/,
   );
+  assert.throws(
+    () =>
+      collectWorkerSecrets({
+        required: ["CLIENT_API_KEY"],
+        values: { CLIENT_API_KEY: "" },
+        fileLabel: "apps/api/.dev.vars.demo",
+        emptyHint: "Run npm run client-api-key:rotate -- --env demo.",
+      }),
+    /client-api-key:rotate/,
+  );
 });
 
 test("wrangler.jsonc attaches one custom domain per remote Worker", () => {

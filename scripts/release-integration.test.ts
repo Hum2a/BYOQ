@@ -421,17 +421,28 @@ describe("release.ts guards with fake git/npm/npx", () => {
     assert.equal(result.status, 0, result.stderr);
     assert.equal(loggedCommands(result.log, "GIT").length, 0);
     assert.deepEqual(loggedCommands(result.log, "BUILD"), ["demo"]);
-    assert.deepEqual(loggedCommands(result.log, "WRANGLER_DEPLOY"), [
-      "demo byoq-demo",
-    ]);
+    assert.deepEqual(loggedCommands(result.log, "WRANGLER_DEPLOY"), ["demo byoq-demo"]);
     const npx = loggedCommands(result.log, "NPX");
     assert.equal(npx.length, 1);
     assert.match(npx[0] ?? "", /^wrangler deploy --config /);
     assert.match(npx[0] ?? "", /--secrets-file/);
+    assert.match(result.stdout, /Attaching 1 secrets: CLIENT_API_KEY\./);
     assert.doesNotMatch(
       result.stdout + result.stderr + result.log,
       /release-test-dummy-/,
     );
+  });
+
+  it("does not attach secrets on a demo packaging dry run", () => {
+    const result = runRelease(["deploy", "--env", "demo", "--dry-run"], {
+      FAKE_GIT_FAIL: "1",
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const npx = loggedCommands(result.log, "NPX");
+    assert.equal(npx.length, 1);
+    assert.match(npx[0] ?? "", /^wrangler deploy --config .* --dry-run$/);
+    assert.doesNotMatch(npx[0] ?? "", /--secrets-file/);
+    assert.doesNotMatch(result.stdout, /Attaching /);
   });
 
   it("does not apply git guards to secrets-sync", () => {

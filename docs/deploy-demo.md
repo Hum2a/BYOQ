@@ -52,16 +52,7 @@ Postgres (`DATABASE_URL`, `BETTER_AUTH_*`, `ADMIN_EMAIL`) and email (`RESEND_*`)
 
 From a checkout of this repository, on an account you control. Commands are Node scripts and work on Windows (PowerShell or cmd) as well as macOS and Linux.
 
-```bash
-npm install
-npx wrangler login
-npm run env:sync -- --env demo
-npm run client-api-key:rotate -- --env demo
-npx wrangler r2 bucket create byoq-media-demo
-npm run deploy:demo
-```
-
-If `wrangler login` can see more than one Cloudflare account, set `CLOUDFLARE_ACCOUNT_ID` first so Wrangler targets the right one:
+If `wrangler login` can see more than one Cloudflare account, set `CLOUDFLARE_ACCOUNT_ID` first so every Wrangler command targets the right one:
 
 ```powershell
 $env:CLOUDFLARE_ACCOUNT_ID = "<account id>"
@@ -69,6 +60,15 @@ $env:CLOUDFLARE_ACCOUNT_ID = "<account id>"
 
 ```bash
 export CLOUDFLARE_ACCOUNT_ID=<account id>
+```
+
+```bash
+npm install
+npx wrangler login
+npm run env:sync -- --env demo
+npm run client-api-key:rotate -- --env demo
+npx wrangler r2 bucket create byoq-media-demo
+npm run deploy:demo
 ```
 
 `npm run deploy:demo` builds with `CLOUDFLARE_ENV=demo` and deploys Worker `byoq-demo` with `workers_dev` enabled. It attaches `CLIENT_API_KEY` from `apps/api/.dev.vars.demo` using Wrangler `--secrets-file` (a temporary file that contains only that name). It does not migrate Postgres. It does not require a clean `master` branch. It does not attach a custom domain.
@@ -83,13 +83,13 @@ npx wrangler secret put CLIENT_API_KEY --config apps/api/wrangler.jsonc --env de
 
 The error looks like `required secrets have not been set: CLIENT_API_KEY`. `npm run secrets-sync:demo` (`wrangler secret bulk`) has the same problem until the Worker exists.
 
-The working first-deploy command (after `npm run build` with `CLOUDFLARE_ENV=demo`) is:
+`npm run deploy:demo` is the supported first-deploy path. It builds with `CLOUDFLARE_ENV=demo`, checks the generated Worker config, and attaches `CLIENT_API_KEY` from `apps/api/.dev.vars.demo` with `--secrets-file`. It fails locally if that file is missing or the key is blank. Generate the key with `npm run env:sync -- --env demo` and then `npm run client-api-key:rotate -- --env demo` before the first deploy. Do not commit `.dev.vars.demo` or `.env.demo`.
+
+If you must call Wrangler by hand after that build, a fallback is:
 
 ```bash
 npx wrangler deploy --config apps/web/dist/byoq_local/wrangler.json --secrets-file <file containing only CLIENT_API_KEY=...>
 ```
-
-`npm run deploy:demo` does that automatically: it reads `apps/api/.dev.vars.demo` and fails locally if that file is missing. Generate the key with `npm run env:sync -- --env demo` and then `npm run client-api-key:rotate -- --env demo` before the first deploy. Do not commit `.dev.vars.demo` or `.env.demo`.
 
 Confirm:
 
