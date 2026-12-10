@@ -1,4 +1,8 @@
-import { clientApiKeyHeader, clientApiKeyQueryParam } from "@byoq/shared";
+import {
+  clientApiKeyHeader,
+  clientApiKeyQueryParam,
+  legacyClientApiKeyHeader,
+} from "@byoq/shared";
 import { describe, expect, it } from "vitest";
 import { app } from "../src/index.ts";
 import {
@@ -52,6 +56,22 @@ describe("client API key", () => {
     );
     expect(readClientApiKey(header)).toBe("header-key");
     expect(readClientApiKey(query)).toBe("query-key");
+  });
+
+  it("accepts the previous client key header as a fallback", () => {
+    const legacy = new Request("http://example.com/api/rooms", {
+      headers: { [legacyClientApiKeyHeader]: "legacy-key" },
+    });
+    const both = new Request("http://example.com/api/rooms", {
+      headers: {
+        [clientApiKeyHeader]: "new-key",
+        [legacyClientApiKeyHeader]: "legacy-key",
+      },
+    });
+    expect(legacyClientApiKeyHeader).toBe("x-26-client-key");
+    expect(clientApiKeyHeader).toBe("x-byoq-client-key");
+    expect(readClientApiKey(legacy)).toBe("legacy-key");
+    expect(readClientApiKey(both)).toBe("new-key");
   });
 
   it("skips local checks when the binding is unset", () => {

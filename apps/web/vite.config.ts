@@ -23,7 +23,7 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import { DEFAULT_THEME_ID, themeDocumentHead } from "./src/theme/themes.ts";
 
 // Same value as `clientApiKeyHeader` in packages/shared/src/client-api-key.ts.
-const clientApiKeyHeader = "x-26-client-key";
+const clientApiKeyHeader = "x-byoq-client-key";
 
 const localAuthPrefixes = ["/api/auth", "/api/admin", "/api/dev", "/api/stage"];
 const browserChecks = process.env.PARTY_BROWSER_REHEARSAL === "1";

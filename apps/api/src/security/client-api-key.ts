@@ -1,4 +1,8 @@
-import { clientApiKeyHeader, clientApiKeyQueryParam } from "@byoq/shared";
+import {
+  clientApiKeyHeader,
+  clientApiKeyQueryParam,
+  legacyClientApiKeyHeader,
+} from "@byoq/shared";
 import { timingSafeEqual } from "node:crypto";
 import { presentBinding } from "../auth/bindings.ts";
 
@@ -13,6 +17,10 @@ export function readClientApiKey(request: Request): string | undefined {
   const header = request.headers.get(clientApiKeyHeader)?.trim();
   if (header) {
     return header;
+  }
+  const legacy = request.headers.get(legacyClientApiKeyHeader)?.trim();
+  if (legacy) {
+    return legacy;
   }
   const query = new URL(request.url).searchParams.get(clientApiKeyQueryParam)?.trim();
   return query || undefined;

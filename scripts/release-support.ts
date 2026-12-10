@@ -133,11 +133,13 @@ export function collectWorkerSecrets(input: {
   values: Record<string, string>;
   fileLabel: string;
   publicOrigin?: string;
+  emptyHint?: string;
 }): SecretCollection {
   const missing = input.required.filter((key) => !input.values[key]?.trim());
   if (missing.length > 0) {
+    const hint = input.emptyHint ? ` ${input.emptyHint}` : "";
     throw new Error(
-      `Missing required Worker secrets in ${input.fileLabel}: ${missing.join(", ")}.`,
+      `Missing required Worker secrets in ${input.fileLabel}: ${missing.join(", ")}.${hint}`,
     );
   }
   if (

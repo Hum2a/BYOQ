@@ -143,6 +143,16 @@ test("only required non-empty secrets are prepared", () => {
       }),
     /byoq-staging\.example\.com/,
   );
+  assert.throws(
+    () =>
+      collectWorkerSecrets({
+        required: ["CLIENT_API_KEY"],
+        values: { CLIENT_API_KEY: "" },
+        fileLabel: "apps/api/.dev.vars.demo",
+        emptyHint: "Run npm run client-api-key:rotate -- --env demo.",
+      }),
+    /client-api-key:rotate/,
+  );
 });
 
 test("wrangler.jsonc attaches one custom domain per remote Worker", () => {
@@ -152,14 +162,21 @@ test("wrangler.jsonc attaches one custom domain per remote Worker", () => {
       {
         name: string;
         workers_dev?: boolean;
+        preview_urls?: boolean;
         routes?: Array<{ pattern?: string; custom_domain?: boolean }>;
         secrets?: { required?: string[] };
       }
     >;
   }>(wranglerText);
+  assert.equal(
+    parseJsonc<{ preview_urls?: boolean }>(wranglerText).preview_urls,
+    false,
+  );
   assert.equal(config.env.staging.name, "byoq-staging");
   assert.equal(config.env.production.name, "byoq");
   assert.equal(config.env.staging.workers_dev, false);
+  assert.equal(config.env.staging.preview_urls, false);
+  assert.equal(config.env.production.preview_urls, false);
   // Workers Logs collect the room's structured error lines.
   for (const name of ["staging", "production"] as const)
     assert.deepEqual((config.env[name] as { observability?: unknown }).observability, {
@@ -189,6 +206,7 @@ test("demo Worker is workers.dev only and needs only a client API key", () => {
       {
         name: string;
         workers_dev?: boolean;
+        preview_urls?: boolean;
         routes?: Array<{ custom_domain?: boolean }>;
         vars?: { APP_ENV?: string; MEDIA_BUCKET_NAME?: string };
         secrets?: { required?: string[] };
@@ -198,6 +216,7 @@ test("demo Worker is workers.dev only and needs only a client API key", () => {
   }>(wranglerText);
   assert.equal(config.env.demo.name, "byoq-demo");
   assert.equal(config.env.demo.workers_dev, true);
+  assert.equal(config.env.demo.preview_urls, false);
   assert.equal(config.env.demo.vars?.APP_ENV, "demo");
   assert.equal(config.env.demo.vars?.MEDIA_BUCKET_NAME, "byoq-media-demo");
   assert.deepEqual(config.env.demo.secrets?.required, ["CLIENT_API_KEY"]);

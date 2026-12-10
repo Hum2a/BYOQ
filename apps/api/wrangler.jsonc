@@ -5,6 +5,9 @@
   "main": "./src/index.ts",
   "compatibility_date": "2026-09-22",
   "compatibility_flags": ["nodejs_compat"],
+  // Version/preview URLs are off in every environment. Demo stays on
+  // workers.dev; it should not also publish version preview hostnames.
+  "preview_urls": false,
   // Local development. Staging, production and demo override the name and APP_ENV.
   // The media bucket binding is local simulation. This stage does not create a
   // remote bucket. Blank strings are unset. A local .dev.vars file overrides them.
@@ -58,6 +61,7 @@
       "observability": { "enabled": true },
       "name": "byoq-staging",
       "workers_dev": false,
+      "preview_urls": false,
       "routes": [
         {
           "pattern": "byoq-staging.example.com",
@@ -103,6 +107,7 @@
       "observability": { "enabled": true },
       "name": "byoq",
       "workers_dev": false,
+      "preview_urls": false,
       "routes": [
         {
           "pattern": "byoq.example.com",
@@ -147,6 +152,7 @@
       "observability": { "enabled": true },
       "name": "byoq-demo",
       "workers_dev": true,
+      "preview_urls": false,
       "durable_objects": {
         "bindings": [
           { "name": "PARTY_ROOM", "class_name": "PartyRoom" },
